@@ -1,0 +1,3389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ruleta de la Fortuna Interactiva de Halloween - Confort Acuario</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Fredoka:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- PeerJS -->
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Supabase Client SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hwBg: '#0d021f',
+            hwOrange: '#ff7a00',
+            hwOrangeLight: '#ffa733',
+            hwPurpleDark: '#2a0a4b',
+            hwPurpleDeep: '#16052c',
+            hwGold: '#ffcc00',
+            hwGoldLight: '#ffe885'
+          },
+          fontFamily: {
+            halloween: ['Creepster', 'cursive'],
+            festive: ['Fredoka', 'sans-serif'],
+            sans: ['Poppins', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos generales y animaciones de Halloween */
+    body {
+      background-color: #0d021f;
+      background-image: 
+        radial-gradient(circle at 50% 20%, #2e0854 0%, #0d021f 75%),
+        radial-gradient(circle at 10% 90%, #20053b 0%, transparent 50%),
+        radial-gradient(circle at 90% 90%, #20053b 0%, transparent 50%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Título brillante de Halloween con relieve 3D */
+    .halloween-title {
+      font-family: 'Fredoka', cursive, sans-serif;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #ff9d00;
+      background: linear-gradient(180deg, #fff3a1 0%, #ff9400 45%, #e64a00 80%, #991b00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 10px rgba(255, 122, 0, 0.7)) drop-shadow(0 0 25px rgba(230, 74, 0, 0.5));
+    }
+
+    /* Brillo de estrellas parpadeantes */
+    .twinkle-star {
+      animation: pulseStar 3s ease-in-out infinite alternate;
+    }
+    @keyframes pulseStar {
+      0% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 8px #fffb91); }
+      100% { opacity: 0.3; transform: scale(0.8); }
+    }
+
+    /* Fantasma flotante */
+    .floating-ghost {
+      animation: floatGhost 4s ease-in-out infinite alternate;
+    }
+    @keyframes floatGhost {
+      0% { transform: translateY(0px) rotate(-3deg); }
+      100% { transform: translateY(-16px) rotate(4deg); }
+    }
+
+    /* Murciélagos aleteando */
+    .bat-fly {
+      animation: batHover 5s ease-in-out infinite alternate;
+    }
+    @keyframes batHover {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(10px, -12px) scale(1.05); }
+      100% { transform: translate(-10px, 8px) scale(0.95); }
+    }
+
+    /* Calabaza con brillo de vela interior */
+    .pumpkin-glow {
+      filter: drop-shadow(0 0 15px rgba(255, 140, 0, 0.8)) drop-shadow(0 0 35px rgba(255, 80, 0, 0.4));
+      animation: pumpkinFlicker 2.5s infinite;
+    }
+    @keyframes pumpkinFlicker {
+      0%, 100% { filter: drop-shadow(0 0 15px rgba(255, 140, 0, 0.8)) drop-shadow(0 0 35px rgba(255, 80, 0, 0.4)); }
+      25% { filter: drop-shadow(0 0 18px rgba(255, 160, 20, 0.9)) drop-shadow(0 0 40px rgba(255, 100, 0, 0.5)); }
+      60% { filter: drop-shadow(0 0 12px rgba(255, 120, 0, 0.7)) drop-shadow(0 0 28px rgba(255, 60, 0, 0.3)); }
+    }
+
+    /* Botón 3D Halloween Gigante */
+    .btn-halloween-3d {
+      background: linear-gradient(180deg, #ff9400 0%, #e65100 50%, #b32600 100%);
+      box-shadow: 0 8px 0 #6e1500, 0 12px 25px rgba(255, 102, 0, 0.6);
+      transition: all 0.15s ease-in-out;
+    }
+    .btn-halloween-3d:hover {
+      background: linear-gradient(180deg, #ffa726 0%, #f57c00 50%, #c43800 100%);
+      box-shadow: 0 6px 0 #6e1500, 0 10px 28px rgba(255, 120, 0, 0.75);
+      transform: translateY(2px);
+    }
+    .btn-halloween-3d:active {
+      box-shadow: 0 2px 0 #6e1500, 0 4px 15px rgba(255, 102, 0, 0.5);
+      transform: translateY(6px);
+    }
+    .btn-halloween-3d:disabled {
+      background: linear-gradient(180deg, #757575 0%, #424242 100%);
+      box-shadow: 0 4px 0 #212121;
+      transform: none;
+      cursor: not-allowed;
+      filter: grayscale(80%);
+      opacity: 0.7;
+    }
+
+    /* Marco dorado ornamental para el panel derecho */
+    .golden-frame {
+      border: 3px solid #e29b1d;
+      box-shadow: inset 0 0 20px rgba(255, 180, 0, 0.2), 0 0 25px rgba(255, 160, 0, 0.25);
+      position: relative;
+    }
+    .golden-frame::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* Telarañas en esquinas */
+    .corner-web {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      pointer-events: none;
+      opacity: 0.4;
+      z-index: 5;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(8, 1, 20, 0.90);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Scrollbar estilizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d021f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ff7a00;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col justify-between min-h-screen">
+
+  <!-- TELARAÑAS DECORATIVAS EN ESQUINAS -->
+  <svg class="corner-web top-0 left-0" viewBox="0 0 100 100" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="0.8">
+    <path d="M0,0 L100,0 M0,0 L85,25 M0,0 L65,55 M0,0 L45,75 M0,0 L0,100" />
+    <path d="M15,0 Q12,12 0,15" />
+    <path d="M35,0 Q28,28 0,35" />
+    <path d="M60,0 Q48,48 0,60" />
+    <path d="M85,0 Q68,68 0,85" />
+    <path d="M100,0 Q80,80 0,100" />
+  </svg>
+
+  <svg class="corner-web top-0 right-0 transform -scale-x-100" viewBox="0 0 100 100" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="0.8">
+    <path d="M0,0 L100,0 M0,0 L85,25 M0,0 L65,55 M0,0 L45,75 M0,0 L0,100" />
+    <path d="M15,0 Q12,12 0,15" />
+    <path d="M35,0 Q28,28 0,35" />
+    <path d="M60,0 Q48,48 0,60" />
+    <path d="M85,0 Q68,68 0,85" />
+    <path d="M100,0 Q80,80 0,100" />
+  </svg>
+
+  <!-- ELEMENTOS FLOTANTES DE FONDO -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="twinkle-star absolute top-20 left-16 text-yellow-200 text-lg">✦</div>
+    <div class="twinkle-star absolute top-12 left-1/3 text-yellow-300 text-2xl" style="animation-delay: 1.2s;">✦</div>
+    <div class="twinkle-star absolute top-28 right-1/4 text-yellow-100 text-base" style="animation-delay: 2s;">✦</div>
+    <div class="twinkle-star absolute bottom-36 left-28 text-yellow-300 text-xl" style="animation-delay: 0.7s;">✦</div>
+    <div class="twinkle-star absolute bottom-24 right-20 text-yellow-200 text-2xl" style="animation-delay: 1.6s;">✦</div>
+    <div class="twinkle-star absolute top-1/2 left-8 text-amber-200 text-sm" style="animation-delay: 2.3s;">✦</div>
+    <div class="twinkle-star absolute top-1/2 right-12 text-amber-300 text-lg" style="animation-delay: 0.4s;">✦</div>
+
+    <!-- Murciélagos voladores -->
+    <div class="bat-fly absolute top-24 left-24 text-purple-950/80 text-4xl transform -rotate-12">
+      <svg class="w-14 h-14 fill-purple-900/60" viewBox="0 0 24 24"><path d="M12 4c-1.5 3-4 5-7 5 1.5 2 1.5 4 0 6 3 0 5-2 7-5 2 3 4 5 7 5-1.5-2-1.5-4 0-6-3 0-5.5-2-7-5z"/></svg>
+    </div>
+    <div class="bat-fly absolute top-40 left-1/4 text-purple-900/70 text-3xl transform rotate-6" style="animation-delay: 2s;">
+      <svg class="w-10 h-10 fill-purple-900/50" viewBox="0 0 24 24"><path d="M12 4c-1.5 3-4 5-7 5 1.5 2 1.5 4 0 6 3 0 5-2 7-5 2 3 4 5 7 5-1.5-2-1.5-4 0-6-3 0-5.5-2-7-5z"/></svg>
+    </div>
+    <div class="bat-fly absolute top-16 right-1/3 text-purple-900/70 text-5xl transform -rotate-6" style="animation-delay: 1.5s;">
+      <svg class="w-16 h-16 fill-purple-900/55" viewBox="0 0 24 24"><path d="M12 4c-1.5 3-4 5-7 5 1.5 2 1.5 4 0 6 3 0 5-2 7-5 2 3 4 5 7 5-1.5-2-1.5-4 0-6-3 0-5.5-2-7-5z"/></svg>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- BARRA DE NAVEGACIÓN Y CONFIGURACIÓN GLOBAL -->
+  <!-- ========================================== -->
+  <header id="mainAdminHeader" class="relative z-20 px-4 py-3 bg-black/40 backdrop-blur-md border-b border-purple-900/50 flex flex-wrap items-center justify-between gap-3">
+    <!-- Identificador de Marca -->
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-600 to-amber-400 flex items-center justify-center text-xl shadow-lg shadow-orange-500/30">
+        <i class="fa-solid fa-store text-black"></i>
+      </div>
+      <div>
+        <div class="text-xs uppercase tracking-widest text-amber-400/80 font-bold">Confort Acuario</div>
+        <div class="text-sm font-extrabold text-white flex items-center gap-2">
+          <span>Ruleta de Fortuna</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-orange-600/40 text-orange-300 border border-orange-500/30">Halloween 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controles de Sucursal y Modo -->
+    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+      <!-- Selector de 12 Sucursales Reales -->
+      <div class="flex items-center space-x-2 bg-purple-950/80 border border-purple-700/60 rounded-xl px-3 py-1.5 shadow-inner">
+        <i class="fa-solid fa-location-dot text-orange-400 text-sm"></i>
+        <label for="branchSelect" class="text-xs text-purple-200 font-medium hidden sm:inline">Sucursal:</label>
+        <select id="branchSelect" class="bg-transparent text-white font-semibold text-xs sm:text-sm focus:outline-none cursor-pointer max-w-[190px] sm:max-w-[280px]">
+          <option value="suc_01" class="bg-slate-900">1. CENTRAL (Salta 1278)</option>
+          <option value="suc_02" class="bg-slate-900">2. COLCHONERIA AMENEDO (Salta 1298)</option>
+          <option value="suc_03" class="bg-slate-900">3. DECO (Salta 1219)</option>
+          <option value="suc_04" class="bg-slate-900">4. FRIAS (Salta 1065)</option>
+          <option value="suc_05" class="bg-slate-900">5. 245 (Salta 245)</option>
+          <option value="suc_06" class="bg-slate-900">6. HUDSON (Av. Otto Bemberg 5229)</option>
+          <option value="suc_07" class="bg-slate-900">7. RESTELLI (Restelli 1631)</option>
+          <option value="suc_08" class="bg-slate-900">8. BURZACO (Av. Espora 3105)</option>
+          <option value="suc_09" class="bg-slate-900">9. COLCHONERIA BURZACO (Av. Espora 3133)</option>
+          <option value="suc_10" class="bg-slate-900">10. VARELA (Av. Eva Perón 5685)</option>
+          <option value="suc_11" class="bg-slate-900">11. EZPELETA (Av. Centenario 5337)</option>
+          <option value="suc_12" class="bg-slate-900">12. RANELAGH (Av. Ranelagh 4083)</option>
+        </select>
+      </div>
+
+      <!-- Estado de Sincronización WebRTC / Fallback -->
+      <div id="syncBadge" class="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-purple-900/50 border border-purple-600/40 text-xs">
+        <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="syncText" class="text-purple-200 font-medium">Sincronizado</span>
+      </div>
+
+      <!-- Botones de Gestión de Vouchers y Conexión Supabase -->
+      <div class="flex items-center gap-2">
+        <button id="openRedeemModalBtn" class="px-3 py-1.5 rounded-xl bg-purple-900/80 hover:bg-purple-800 text-amber-300 hover:text-white border border-amber-500/40 font-bold text-xs flex items-center space-x-1.5 transition shadow">
+          <i class="fa-solid fa-ticket text-orange-400"></i>
+          <span>Canjear Rápido</span>
+        </button>
+
+        <button id="openSheetsModalBtn" title="Configuración de Base de Datos Supabase" class="px-2.5 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 hover:text-emerald-100 border border-emerald-500/40 font-bold text-xs flex items-center space-x-1.5 transition shadow">
+          <i class="fa-solid fa-database text-emerald-400"></i>
+          <span class="hidden md:inline">Supabase DB</span>
+        </button>
+      </div>
+
+      <!-- Toggle de Vistas: Pantalla TV vs Celular Remoto vs Admin Central -->
+      <div class="flex bg-black/60 p-1 rounded-xl border border-purple-800/60">
+        <button id="viewTvBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 bg-orange-600 text-white shadow-md">
+          <i class="fa-solid fa-tv"></i>
+          <span class="hidden sm:inline">PANTALLA TV</span>
+        </button>
+        <button id="viewMobileBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 text-purple-300 hover:text-white">
+          <i class="fa-solid fa-mobile-screen"></i>
+          <span class="hidden sm:inline">CONTROL MÓVIL</span>
+        </button>
+        <button id="viewAdminBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 text-amber-300 hover:text-white">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="hidden sm:inline">ADMIN / CAJA</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================== -->
+  <!-- VISTA 1: PANTALLA TV / TÓTEM PRINCIPAL (ESCENARIO DE LA RULETA) -->
+  <!-- ============================================================== -->
+  <main id="tvView" class="relative z-10 flex-1 flex flex-col justify-start lg:justify-center items-center px-3 sm:px-6 lg:px-8 py-2 sm:py-3 max-w-[1800px] mx-auto w-full">
+    
+    <!-- BARRA SUPERIOR EXCLUSIVA PARA CELULARES (MODO QR CLIENTE) -->
+    <div id="mobileClientTopBanner" class="hidden w-full max-w-md mb-1.5 px-3.5 py-2 rounded-2xl bg-purple-950/90 border border-amber-500/40 shadow-lg flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <img src="logo-centro.png" alt="Logo" class="w-6 h-6 object-contain shrink-0" />
+        <div class="truncate">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 leading-tight">Confort Acuario</div>
+          <div id="mobileClientTopBranch" class="text-[11px] font-bold text-white truncate leading-tight">Confort Central</div>
+        </div>
+      </div>
+      <span id="mobileClientSpinBadge" class="shrink-0 text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+        🎯 1 Giro Disponible
+      </span>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL TV 32" (70% RULETA / 30% PANEL DE GIRO) + MOBILE STACK -->
+    <div class="w-full flex flex-col lg:flex-row items-center justify-between gap-3 sm:gap-5 lg:gap-6">
+      
+      <!-- ZONA IZQUIERDA (70% EN TV 32"): TÍTULO + RULETA GIGANTE PROTAGONISTA -->
+      <div class="w-full lg:w-[70%] flex flex-col items-center justify-center relative">
+        
+        <!-- TÍTULO FESTIVO SUPERIOR -->
+        <div class="text-center mb-1 sm:mb-2 flex items-center justify-center gap-2 sm:gap-5 w-full">
+          <!-- Fantasmita izquierdo -->
+          <div class="floating-ghost w-8 h-8 xs:w-10 xs:h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 100 100" class="w-full h-full filter drop-shadow(0 0 12px rgba(255,255,255,0.7))">
+              <path d="M50 15 C30 15 20 35 20 60 C20 82 28 80 35 85 C42 80 48 85 55 85 C62 80 68 85 75 80 C82 85 85 75 85 60 C85 35 70 15 50 15 Z" fill="#ffffff" />
+              <ellipse cx="40" cy="45" rx="5" ry="7" fill="#1a0438"/>
+              <ellipse cx="60" cy="45" rx="5" ry="7" fill="#1a0438"/>
+              <ellipse cx="50" cy="58" rx="6" ry="7" fill="#1a0438"/>
+              <ellipse cx="32" cy="52" rx="4" ry="2" fill="#ffb4d6" opacity="0.8"/>
+              <ellipse cx="68" cy="52" rx="4" ry="2" fill="#ffb4d6" opacity="0.8"/>
+            </svg>
+          </div>
+
+          <!-- TÍTULO "¡FELIZ HALLOWEEN!" -->
+          <h1 class="halloween-title text-2xl xs:text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-black tracking-tight select-none whitespace-nowrap">
+            ¡FELIZ HALLOWEEN!
+          </h1>
+
+          <!-- Calabaza derecha -->
+          <div class="pumpkin-glow w-8 h-8 xs:w-10 xs:h-10 sm:w-14 sm:h-14 lg:w-16 lg:h-16 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <path d="M48 20 C48 10 56 6 62 4 C60 10 56 16 52 20 Z" fill="#388e3c"/>
+              <ellipse cx="50" cy="58" rx="44" ry="36" fill="#ff7a00"/>
+              <ellipse cx="50" cy="58" rx="34" ry="36" fill="#ff8c00"/>
+              <ellipse cx="50" cy="58" rx="20" ry="36" fill="#ffa000"/>
+              <polygon points="35,46 45,52 38,56" fill="#1f0238"/>
+              <polygon points="65,46 55,52 62,56" fill="#1f0238"/>
+              <polygon points="50,56 46,62 54,62" fill="#1f0238"/>
+              <path d="M30 68 Q50 86 70 68 Q65 78 50 78 Q35 78 30 68 Z" fill="#1f0238"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="relative flex items-center justify-center p-1 sm:p-2">
+          <div class="relative rounded-full shadow-[0_0_70px_rgba(255,140,0,0.4)] flex items-center justify-center">
+            
+            <!-- CANVAS DE LA RULETA (70% Protagonismo en TV 32" y Óptimo en Mobile) -->
+            <canvas id="rouletteCanvas" width="680" height="680" class="w-[280px] h-[280px] xs:w-[315px] xs:h-[315px] sm:w-[460px] sm:h-[460px] lg:w-[min(72vh,660px)] lg:h-[min(72vh,660px)] max-w-full drop-shadow-2xl"></canvas>
+
+            <!-- FLECHA / INDICADOR SUPERIOR (12 EN PUNTO) -->
+            <div class="absolute -top-2.5 sm:-top-5 left-1/2 transform -translate-x-1/2 z-30 filter drop-shadow(0 6px 12px rgba(0,0,0,0.8))">
+              <svg width="48" height="54" viewBox="0 0 48 54" class="w-8 h-10 sm:w-12 sm:h-14 lg:w-14 lg:h-16">
+                <defs>
+                  <linearGradient id="pointerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fff4b8"/>
+                    <stop offset="40%" stop-color="#ffb703"/>
+                    <stop offset="100%" stop-color="#d46b08"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="6,4 42,4 24,46" fill="url(#pointerGrad)" stroke="#522200" stroke-width="2.5"/>
+                <polygon points="14,9 34,9 24,34" fill="#ffffff" opacity="0.4"/>
+              </svg>
+            </div>
+
+            <!-- BOTÓN / LOGO CENTRAL DE LA RULETA -->
+            <div id="centerLogoBtn" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[21%] h-[21%] rounded-full bg-gradient-to-b from-[#ffea9f] via-[#c68a18] to-[#6d4304] p-1 sm:p-2 shadow-[0_0_30px_rgba(255,200,0,0.6)] cursor-pointer group hover:scale-105 active:scale-95 transition-transform z-20">
+              <div class="w-full h-full rounded-full bg-gradient-to-b from-[#2a0845] to-[#120224] border-2 border-amber-300 flex items-center justify-center p-2 sm:p-3.5 shadow-inner">
+                <img src="logo-centro.png" alt="Logo Central" class="w-full h-full object-contain filter drop-shadow-[0_0_8px_rgba(255,190,0,0.5)] select-none pointer-events-none" />
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center text-[11px] sm:text-xs text-amber-200/90 font-semibold mt-1 px-3 py-1 rounded-full bg-purple-950/60 border border-purple-700/40">
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-hand-pointer text-orange-400 animate-bounce"></i> Tocá el centro de la ruleta o el botón para girar</span>
+        </div>
+      </div>
+
+      <!-- ZONA DERECHA (30% EN TV 32"): PANEL DE GIRO, RESULTADOS Y QR -->
+      <div class="w-full max-w-md lg:max-w-none lg:w-[30%] flex flex-col gap-3">
+        <div class="golden-frame rounded-2xl bg-gradient-to-b from-[#1c0836] via-[#140428] to-[#0a0118] p-4 sm:p-5 lg:p-5 relative shadow-2xl overflow-hidden">
+          
+          <!-- Botón de Giro Destacado -->
+          <div class="mb-3">
+            <button id="spinBtnTv" class="btn-halloween-3d w-full py-3.5 px-4 rounded-2xl font-black text-white text-lg sm:text-xl uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-xl active:scale-95 transition-transform">
+              <span class="text-xl">🎃</span>
+              <span>GIRAR LA RULETA</span>
+            </button>
+          </div>
+
+          <!-- Grilla de premios disponibles -->
+          <div class="grid grid-cols-2 gap-1.5 mb-3">
+            <div class="bg-orange-600/30 border border-orange-400/40 rounded-xl p-1.5 sm:p-2 text-center">
+              <div class="text-sm sm:text-base font-black text-amber-300 font-festive leading-none">$10.000</div>
+              <div class="text-[9px] sm:text-[10px] text-orange-200 mt-0.5">En compras +$100.000</div>
+            </div>
+            <div class="bg-purple-800/40 border border-purple-400/40 rounded-xl p-1.5 sm:p-2 text-center">
+              <div class="text-sm sm:text-base font-black text-amber-300 font-festive leading-none">$50.000</div>
+              <div class="text-[9px] sm:text-[10px] text-purple-200 mt-0.5">En compras +$500.000</div>
+            </div>
+            <div class="bg-orange-600/30 border border-orange-400/40 rounded-xl p-1.5 sm:p-2 text-center">
+              <div class="text-sm sm:text-base font-black text-amber-300 font-festive leading-none">5% DESC.</div>
+              <div class="text-[9px] sm:text-[10px] text-orange-200 mt-0.5">Próxima compra</div>
+            </div>
+            <div class="bg-purple-800/40 border border-yellow-400/50 rounded-xl p-1.5 sm:p-2 text-center ring-1 ring-yellow-400/30">
+              <div class="text-sm sm:text-base font-black text-yellow-300 font-festive leading-none">$100.000</div>
+              <div class="text-[9px] sm:text-[10px] text-purple-200 mt-0.5">En compras +$1.000.000</div>
+            </div>
+          </div>
+
+          <!-- Contenedor de Resultado y Voucher (Se resalta al ganar) -->
+          <div id="prizeResultSection">
+            <!-- Encabezado de Premio -->
+            <div class="text-center mb-1">
+              <p class="text-base sm:text-lg font-extrabold text-amber-300 font-festive tracking-wide">
+                🎉 ¡Tu premio es!
+              </p>
+            </div>
+
+            <!-- Valor del Premio Principal -->
+            <div class="text-center my-2 py-2 px-3 bg-purple-950/60 rounded-xl border border-purple-700/50 shadow-inner">
+              <div id="prizeTitle" class="text-3xl sm:text-4xl font-black text-amber-300 tracking-tight font-festive filter drop-shadow(0 2px 8px rgba(255,190,0,0.5))">
+                $10.000
+              </div>
+              <div id="prizeSubtitle" class="text-xs sm:text-sm font-semibold text-white/95 mt-1">
+                En compras superiores a $100.000. Consultá cómo canjearlo.
+              </div>
+            </div>
+
+            <!-- Cupón de Voucher Oficial Generado -->
+            <div id="tvTicketContainer" class="my-2 p-2.5 rounded-xl bg-purple-950/80 border border-amber-500/50 flex flex-col items-center shadow-lg">
+              <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-amber-300 font-extrabold">
+                <i class="fa-solid fa-ticket text-orange-400"></i>
+                <span>CÓDIGO DE VOUCHER OFICIAL</span>
+              </div>
+              <div id="tvTicketCode" class="text-base sm:text-xl font-mono font-black text-amber-300 tracking-widest my-0.5 filter drop-shadow">
+                HW-CENTRAL-00000
+              </div>
+              <div id="tvTicketSyncStatus" class="text-[10px] text-emerald-300 font-medium flex items-center gap-1 mb-2">
+                <i class="fa-solid fa-database text-emerald-400"></i>
+                <span>Registrado en Base de Datos Supabase</span>
+              </div>
+              <button id="downloadVoucherTvBtn" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400 hover:from-amber-400 hover:to-orange-400 text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg transition active:scale-95">
+                <i class="fa-solid fa-download"></i>
+                <span>Descargar Voucher (PNG)</span>
+              </button>
+            </div>
+
+            <!-- Letra chica y condiciones del premio -->
+            <div class="text-center mt-2">
+              <p id="prizeDisclaimer" class="text-[10px] sm:text-[11px] text-purple-300/80 leading-snug">
+                Premio de $10.000 válido en compras superiores a $100.000. Consultá las condiciones de canje en el local.
+              </p>
+            </div>
+          </div>
+
+          <!-- Estado de conexión para clientes y datos de la sucursal -->
+          <div class="mt-3 pt-2.5 border-t border-purple-800/40 flex flex-row items-center justify-between gap-2 text-xs text-purple-300">
+            <div class="flex items-start gap-1.5 min-w-0">
+              <i class="fa-solid fa-store text-amber-400 mt-0.5 shrink-0"></i>
+              <div class="truncate">
+                <span id="tvBranchNameDisplay" class="font-bold text-white block truncate text-xs">Confort Central</span>
+                <span id="tvBranchDetailsDisplay" class="text-[10px] text-purple-300/80 block truncate">Salta 1278 • Tel: 11 7302-2222</span>
+              </div>
+            </div>
+            <span class="text-amber-400/90 font-medium flex items-center gap-1 shrink-0 text-[10px]">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse inline-block"></span>
+              <span>En Línea</span>
+            </span>
+          </div>
+
+        </div>
+
+        <!-- TARJETA QR INTEGRADA EN LA COLUMNA DEL 30% PARA TV 32" -->
+        <div id="bottomQrCard" class="w-full flex flex-col gap-2.5 p-3 rounded-2xl bg-black/60 border border-purple-800/60 backdrop-blur-md shadow-xl">
+          <div class="flex items-center space-x-3">
+            <div id="miniQrContainer" class="w-14 h-14 bg-white p-1 rounded-xl shadow-lg flex items-center justify-center overflow-hidden shrink-0"></div>
+            <div class="min-w-0">
+              <h4 class="text-xs font-bold text-amber-300 flex items-center flex-wrap gap-1.5">
+                <span>¡Girá desde tu celular!</span>
+                <span id="qrStatusBadgeMini" class="text-[9px] bg-emerald-600 text-white font-extrabold px-1.5 py-0.5 rounded uppercase">🟢 1 Uso</span>
+              </h4>
+              <p class="text-[10px] text-purple-200 mt-0.5 leading-snug">Escaneá con tu móvil (4G/5G). Límite: 1 giro por cliente.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="refreshQrTokenBtn" class="px-2 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[10px] shadow flex items-center justify-center gap-1 transition border border-emerald-400/40" title="Generar un nuevo código QR de 1 uso">
+              <i class="fa-solid fa-rotate text-amber-300"></i>
+              <span>Nuevo QR</span>
+            </button>
+
+            <button id="openGiantQrBtn" class="px-2 py-2 rounded-xl bg-gradient-to-r from-purple-700 to-indigo-700 hover:from-purple-600 hover:to-indigo-600 text-white font-bold text-[10px] shadow flex items-center justify-center gap-1 transition border border-purple-400/30">
+              <i class="fa-solid fa-qrcode text-amber-300"></i>
+              <span>QR Gigante</span>
+            </button>
+
+            <button id="openTestRemoteBtn" class="px-2 py-2 rounded-xl bg-purple-900/60 hover:bg-purple-800 text-purple-200 hover:text-white font-semibold text-[10px] border border-purple-700/50 flex items-center justify-center gap-1 transition">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <span>Probar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- =================================================================== -->
+  <!-- VISTA 2: CONTROL REMOTO MÓVIL (VISTA DEL CLIENTE EN TELÉFONO MÓVIL) -->
+  <!-- =================================================================== -->
+  <main id="mobileView" class="hidden relative z-10 flex-1 flex flex-col justify-between items-center px-4 py-6 max-w-md mx-auto w-full">
+    
+    <div class="w-full text-center">
+      <div class="flex items-center justify-center gap-3 mb-2">
+        <span class="text-2xl animate-bounce">👻</span>
+        <h2 class="halloween-title text-3xl font-extrabold tracking-wide">
+          CONTROL HALLOWEEN
+        </h2>
+        <span class="text-2xl animate-bounce" style="animation-delay: 0.3s;">🎃</span>
+      </div>
+
+      <!-- Sucursal Actual Vinculada -->
+      <div class="inline-flex flex-col items-center gap-0.5 px-5 py-2 rounded-2xl bg-purple-950/80 border border-amber-500/40 text-center shadow-lg">
+        <div class="flex items-center gap-1.5 text-xs text-amber-300 font-extrabold">
+          <i class="fa-solid fa-location-dot text-orange-400"></i>
+          <span id="mobileBranchName">Confort Central</span>
+        </div>
+        <div id="mobileBranchDetails" class="text-[10px] text-purple-200">
+          Salta 1278 • Tel: 11 7302-2222
+        </div>
+      </div>
+      <p class="text-xs text-purple-200/80 mt-1.5">Conectado a la pantalla de la sucursal</p>
+    </div>
+
+    <!-- BOTÓN CENTRAL GIGANTE DE CONTROL REMOTO -->
+    <div class="w-full my-auto py-6 flex flex-col items-center">
+      
+      <button id="spinBtnMobile" class="btn-halloween-3d w-full max-w-xs py-6 px-6 rounded-3xl font-black text-white text-2xl uppercase tracking-wider flex flex-col items-center justify-center gap-2 active:scale-95 shadow-2xl border-2 border-amber-300/40">
+        <span class="text-4xl filter drop-shadow">🎃</span>
+        <span class="text-xl sm:text-2xl">¡GIRAR LA RULETA!</span>
+        <span class="text-[11px] font-normal tracking-normal text-amber-200">Toca para lanzar la fortuna</span>
+      </button>
+
+      <!-- Caja de Estado / Feedback Inmediato -->
+      <div id="mobileStatusBox" class="w-full mt-6 p-4 rounded-2xl bg-purple-950/70 border border-purple-700/60 text-center transition-all">
+        <div id="mobileStatusIcon" class="text-2xl text-amber-400 mb-1">
+          <i class="fa-solid fa-mobile-screen"></i>
+        </div>
+        <div id="mobileStatusText" class="text-sm font-bold text-white">
+          Listo para jugar. Presiona el botón.
+        </div>
+        <div id="mobileStatusSub" class="text-xs text-purple-300 mt-1">
+          Tu toque activará la ruleta en la pantalla de la sucursal.
+        </div>
+      </div>
+
+      <!-- Tarjeta Revelación de Premio Obtenido en el Celular -->
+      <div id="mobileResultCard" class="hidden w-full mt-4 p-5 rounded-2xl bg-gradient-to-b from-orange-950/80 to-purple-950/90 border-2 border-amber-400 text-center shadow-2xl animate-fade-in">
+        <div class="text-xs uppercase font-extrabold tracking-widest text-amber-400 mb-1">
+          🎉 ¡FELICITACIONES! 🎉
+        </div>
+        <div class="text-xs text-purple-200 mb-2">Has ganado:</div>
+        <div id="mobilePrizeValue" class="text-3xl font-black text-amber-300 font-festive">
+          $10.000
+        </div>
+        <div id="mobilePrizeDesc" class="text-xs font-semibold text-white/90 mt-2">
+          En compras mayores a $100.000.
+        </div>
+
+        <!-- Código de Voucher Oficial para el Cliente -->
+        <div class="mt-3 p-3 rounded-xl bg-black/60 border border-amber-500/50 flex flex-col items-center">
+          <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">CÓDIGO DE VOUCHER OFICIAL</span>
+          <span id="mobileTicketCode" class="text-xl font-mono font-black text-amber-300 tracking-wider my-0.5">HW-CENTRAL-00000</span>
+          <span id="mobileTicketSyncStatus" class="text-[10px] text-emerald-400 mt-0.5 flex items-center gap-1 mb-2.5">
+            <i class="fa-solid fa-database"></i>
+            <span>Guardado en Base de Datos</span>
+          </span>
+          <button id="downloadVoucherMobileBtn" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition active:scale-95">
+            <i class="fa-solid fa-download text-sm"></i>
+            <span>DESCARGAR VOUCHER DE DESCUENTO</span>
+          </button>
+        </div>
+
+        <p class="text-[10px] text-amber-300/80 mt-3 border-t border-purple-800/60 pt-2">
+          Descargá tu voucher y mostrá el código al cajero de la sucursal para aplicar tu descuento.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Pie del Móvil -->
+    <div class="w-full text-center pb-2">
+      <button id="mobileReturnToTv" class="text-xs text-purple-400 hover:text-amber-300 underline font-medium transition">
+        <i class="fa-solid fa-arrow-left mr-1"></i> Volver a la Pantalla Principal (Modo TV)
+      </button>
+    </div>
+
+  </main>
+
+
+  <!-- =================================================================== -->
+  <!-- VISTA 3: PANEL ADMIN CENTRAL Y CAJA DE SUCURSALES (SUPABASE + LOCAL) -->
+  <!-- =================================================================== -->
+  <main id="adminView" class="hidden relative z-10 flex-1 flex flex-col px-4 py-6 max-w-7xl mx-auto w-full">
+    
+    <!-- Cabecera del Panel Admin / Caja -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 bg-purple-950/70 border border-amber-500/40 rounded-3xl p-5 shadow-2xl backdrop-blur-md">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-orange-600 to-amber-400 flex items-center justify-center text-2xl text-black shadow-lg">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-xl sm:text-2xl font-black text-white font-festive tracking-wide">
+              ADMIN CENTRAL Y CAJA POR SUCURSAL
+            </h2>
+            <span id="adminSupabaseBadge" class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">
+              Supabase Conectado
+            </span>
+          </div>
+          <p class="text-xs text-purple-200 mt-0.5">
+            Control unificado de vouchers emitidos en las 12 sucursales y validación de canjes en caja
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="refreshAdminBtn" class="px-3.5 py-2 rounded-xl bg-purple-900 hover:bg-purple-800 text-amber-300 border border-purple-600 text-xs font-bold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-rotate"></i>
+          <span>Actualizar</span>
+        </button>
+        <button id="exportCsvBtn" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5 transition shadow">
+          <i class="fa-solid fa-file-csv"></i>
+          <span>Exportar Excel (CSV)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tarjetas de Métricas KPI en Vivo -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="bg-purple-950/80 border border-purple-700/60 rounded-2xl p-4 shadow-lg">
+        <div class="text-[11px] uppercase font-bold text-purple-300 flex items-center justify-between">
+          <span>Total Vouchers Emitidos</span>
+          <i class="fa-solid fa-ticket text-orange-400 text-base"></i>
+        </div>
+        <div id="kpiTotalIssued" class="text-3xl font-black text-white font-festive mt-1">0</div>
+        <div class="text-[10px] text-purple-300/80 mt-0.5">Peticiones registradas</div>
+      </div>
+
+      <div class="bg-emerald-950/60 border border-emerald-600/50 rounded-2xl p-4 shadow-lg">
+        <div class="text-[11px] uppercase font-bold text-emerald-300 flex items-center justify-between">
+          <span>Vouchers Canjeados</span>
+          <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+        </div>
+        <div id="kpiTotalRedeemed" class="text-3xl font-black text-emerald-300 font-festive mt-1">0</div>
+        <div class="text-[10px] text-emerald-200/80 mt-0.5">Descuentos aplicados en caja</div>
+      </div>
+
+      <div class="bg-amber-950/50 border border-amber-600/50 rounded-2xl p-4 shadow-lg">
+        <div class="text-[11px] uppercase font-bold text-amber-300 flex items-center justify-between">
+          <span>Pendientes de Canje</span>
+          <i class="fa-solid fa-clock text-amber-400 text-base"></i>
+        </div>
+        <div id="kpiTotalPending" class="text-3xl font-black text-amber-300 font-festive mt-1">0</div>
+        <div class="text-[10px] text-amber-200/80 mt-0.5">Activos para canjear</div>
+      </div>
+
+      <div class="bg-indigo-950/70 border border-indigo-500/50 rounded-2xl p-4 shadow-lg">
+        <div class="text-[11px] uppercase font-bold text-indigo-300 flex items-center justify-between">
+          <span>Efectividad de Canje</span>
+          <i class="fa-solid fa-chart-pie text-indigo-400 text-base"></i>
+        </div>
+        <div id="kpiConversionRate" class="text-3xl font-black text-indigo-200 font-festive mt-1">0%</div>
+        <div class="text-[10px] text-indigo-300/80 mt-0.5">Tasa de conversión</div>
+      </div>
+    </div>
+
+    <!-- Barra de Filtros de Sucursal (Vista Admin vs Vista Sucursal) y Buscador de Cajero -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-6">
+      <!-- Filtro por Sucursal y Estado -->
+      <div class="lg:col-span-7 bg-purple-950/70 border border-purple-700/60 rounded-2xl p-4 flex flex-wrap items-center gap-3">
+        <div class="flex-1 min-w-[200px]">
+          <label class="block text-[10px] font-bold uppercase text-amber-300 mb-1">
+            <i class="fa-solid fa-store mr-1"></i> Filtrar por Sucursal (Vista Local / Admin):
+          </label>
+          <select id="adminBranchFilter" class="w-full bg-black/60 border border-purple-600 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-400">
+            <option value="ALL" class="bg-slate-900">🌎 TODAS LAS SUCURSALES (ADMIN CENTRAL)</option>
+          </select>
+        </div>
+
+        <div class="w-40">
+          <label class="block text-[10px] font-bold uppercase text-purple-300 mb-1">
+            Estado del Voucher:
+          </label>
+          <select id="adminStatusFilter" class="w-full bg-black/60 border border-purple-600 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none">
+            <option value="ALL" class="bg-slate-900">Todos los Estados</option>
+            <option value="PENDIENTE" class="bg-slate-900">🟡 Pendientes</option>
+            <option value="CANJEADO" class="bg-slate-900">🟢 Canjeados</option>
+          </select>
+        </div>
+
+        <div class="flex-1 min-w-[180px]">
+          <label class="block text-[10px] font-bold uppercase text-purple-300 mb-1">
+            Buscar Código o Premio:
+          </label>
+          <input type="text" id="adminSearchInput" placeholder="Buscar HW-CENTRAL-..." class="w-full bg-black/60 border border-purple-600 rounded-xl px-3 py-2 text-xs text-white placeholder-purple-400/50 focus:outline-none focus:border-amber-400 uppercase font-mono" />
+        </div>
+      </div>
+
+      <!-- Canje Directo Rápido para Cajero -->
+      <div class="lg:col-span-5 bg-gradient-to-r from-orange-950/70 to-purple-950/80 border border-amber-500/50 rounded-2xl p-4 flex flex-col justify-center">
+        <label class="block text-[10px] font-extrabold uppercase text-amber-300 mb-1">
+          <i class="fa-solid fa-stamp mr-1"></i> Validar y Canjear Código de Cliente en Caja:
+        </label>
+        <div class="flex gap-2">
+          <input type="text" id="quickRedeemInput" placeholder="Pegar código ej: HW-CENTRAL-12345" class="flex-1 bg-black/70 border border-amber-500/50 rounded-xl px-3 py-2 text-xs font-mono font-bold text-white uppercase placeholder-purple-400/50 focus:outline-none focus:border-amber-300" />
+          <button id="quickRedeemBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-black font-black text-xs uppercase tracking-wider shadow-lg transition flex items-center gap-1.5">
+            <i class="fa-solid fa-check-double"></i>
+            <span>Canjear</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla de Vouchers y Peticiones en Tiempo Real -->
+    <div class="bg-purple-950/80 border border-purple-700/60 rounded-3xl overflow-hidden shadow-2xl flex-1 flex flex-col">
+      <div class="px-5 py-3.5 bg-black/40 border-b border-purple-800/60 flex items-center justify-between">
+        <h3 class="text-xs sm:text-sm font-extrabold text-amber-300 uppercase tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Listado de Vouchers y Estado de Canje por Sucursal</span>
+        </h3>
+        <span id="adminTableCount" class="text-xs text-purple-300 font-semibold">Mostrando 0 registros</span>
+      </div>
+
+      <div class="overflow-x-auto flex-1">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-purple-900/60 text-purple-200 uppercase text-[10px] tracking-wider border-b border-purple-800">
+              <th class="py-3 px-4">Código Voucher</th>
+              <th class="py-3 px-4">Estado</th>
+              <th class="py-3 px-4">Premio / Descuento</th>
+              <th class="py-3 px-4">Sucursal Origen</th>
+              <th class="py-3 px-4">Fecha Emisión</th>
+              <th class="py-3 px-4">Datos de Canje</th>
+              <th class="py-3 px-4 text-right">Acción en Caja</th>
+            </tr>
+          </thead>
+          <tbody id="adminTicketsTableBody" class="divide-y divide-purple-800/40 text-purple-100">
+            <!-- Filas inyectadas dinámicamente -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+
+  <!-- ============================================================== -->
+  <!-- MODAL 1: CÓDIGO QR GIGANTE PARA ESCANEO DE CLIENTES EN LA TIENDA -->
+  <!-- ============================================================== -->
+  <div id="giantQrModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop transition-opacity duration-300">
+    <div class="relative w-full max-w-lg bg-gradient-to-b from-[#1f073d] to-[#0e021f] rounded-3xl p-6 sm:p-8 border-2 border-amber-500/60 shadow-[0_0_80px_rgba(255,140,0,0.5)] text-center flex flex-col items-center">
+      
+      <button id="closeGiantQrBtn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-purple-900/80 hover:bg-purple-800 text-white flex items-center justify-center text-lg border border-purple-500/40 transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-amber-400 text-3xl mb-1">🎃</div>
+      <h3 class="text-xl sm:text-2xl font-black text-white font-festive">
+        ESCANEA Y JUGÁ DESDE TU MÓVIL
+      </h3>
+      <div class="mt-1 text-center">
+        <p id="modalBranchName" class="text-sm sm:text-base text-amber-300 font-bold">
+          Confort Central
+        </p>
+        <p id="modalBranchDetails" class="text-xs text-purple-300/80 mt-0.5">
+          Salta 1278 • Tel: 11 7302-2222
+        </p>
+      </div>
+
+      <div class="my-6 p-4 bg-white rounded-2xl shadow-2xl flex items-center justify-center border-4 border-amber-400">
+        <div id="giantQrContainer"></div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 w-full text-center text-xs mb-4">
+        <div class="bg-purple-950/70 p-2.5 rounded-xl border border-purple-700/40">
+          <div class="text-amber-400 font-bold text-base mb-0.5">1</div>
+          <div class="text-[11px] text-purple-200">Abrí la cámara</div>
+        </div>
+        <div class="bg-purple-950/70 p-2.5 rounded-xl border border-purple-700/40">
+          <div class="text-amber-400 font-bold text-base mb-0.5">2</div>
+          <div class="text-[11px] text-purple-200">Escaneá el QR</div>
+        </div>
+        <div class="bg-purple-950/70 p-2.5 rounded-xl border border-purple-700/40">
+          <div class="text-amber-400 font-bold text-base mb-0.5">3</div>
+          <div class="text-[11px] text-purple-200">¡Girá y Ganá!</div>
+        </div>
+      </div>
+
+      <div class="w-full flex items-center justify-between bg-black/50 px-3 py-2 rounded-xl border border-purple-800/60 text-xs text-purple-300 mb-3">
+        <span id="remoteUrlDisplay" class="truncate max-w-[240px] font-mono text-[10px]">url...</span>
+        <div class="flex items-center gap-1.5">
+          <button id="refreshQrTokenModalBtn" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-[10px] transition flex items-center gap-1">
+            <i class="fa-solid fa-rotate"></i>
+            <span>Nuevo QR</span>
+          </button>
+          <button id="copyRemoteUrlBtn" class="px-2.5 py-1 bg-amber-500 hover:bg-amber-400 text-black font-bold rounded-lg text-[10px] transition">
+            Copiar Link
+          </button>
+        </div>
+      </div>
+
+      <button id="downloadBranchQrPosterBtn" class="w-full py-3 bg-gradient-to-r from-orange-600 via-amber-500 to-yellow-400 hover:from-orange-500 hover:to-yellow-300 text-black font-black uppercase tracking-wider rounded-xl text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-print"></i>
+        <span>Descargar Cartel QR para Imprimir (PNG)</span>
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================================== -->
+  <!-- MODAL 2: GESTIÓN Y CANJE DE TICKETS EN CAJA (PERSONAL DEL LOCAL) -->
+  <!-- ============================================================== -->
+  <div id="redeemTicketModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop transition-opacity duration-300">
+    <div class="relative w-full max-w-lg bg-gradient-to-b from-[#20083e] to-[#0e021f] rounded-3xl p-6 sm:p-8 border-2 border-amber-500/60 shadow-[0_0_80px_rgba(255,140,0,0.5)] text-left flex flex-col">
+      
+      <button id="closeRedeemModalBtn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-purple-900/80 hover:bg-purple-800 text-white flex items-center justify-center text-lg border border-purple-500/40 transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-2xl text-black shadow-lg">
+          <i class="fa-solid fa-ticket"></i>
+        </div>
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-white font-festive">
+            CANJE DE VOUCHERS EN CAJA
+          </h3>
+          <p class="text-xs text-purple-300">
+            Valida el código del cliente y registra el canje en tiempo real en Supabase
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-amber-300 uppercase tracking-wider mb-1">
+            Código de Voucher del Cliente:
+          </label>
+          <div class="flex gap-2">
+            <input type="text" id="redeemCodeInput" placeholder="Ej: HW-CENTRAL-12345" class="flex-1 uppercase font-mono font-bold bg-black/60 border border-purple-700 focus:border-amber-400 rounded-xl px-4 py-2.5 text-white placeholder-purple-400/50 text-sm focus:outline-none" />
+            <button id="searchTicketBtn" class="px-5 py-2.5 bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-black font-extrabold rounded-xl text-xs sm:text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span>Consultar</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-purple-300 uppercase tracking-wider mb-1">
+            Sucursal donde se realiza el canje:
+          </label>
+          <select id="redeemBranchSelect" class="w-full bg-purple-950/80 border border-purple-700/60 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none">
+            <!-- Sincronizado dinámicamente -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Contenedor Dinámico de Resultado de Consulta -->
+      <div id="redeemResultContainer" class="hidden mt-4 p-4 rounded-2xl border text-xs"></div>
+
+      <!-- Pie del Modal -->
+      <div class="mt-6 pt-4 border-t border-purple-800/50 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <button id="goToAdminFromModalBtn" class="text-amber-400 hover:text-amber-300 flex items-center gap-1.5 underline font-bold">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Abrir Panel Admin de Todas las Sucursales</span>
+        </button>
+        <span class="text-purple-300/70 text-[11px]">Base de Datos Supabase</span>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================================== -->
+  <!-- MODAL 3: CONFIGURACIÓN DE BASE DE DATOS SUPABASE                -->
+  <!-- ============================================================== -->
+  <div id="sheetsConfigModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop transition-opacity duration-300">
+    <div class="relative w-full max-w-lg bg-gradient-to-b from-[#20083e] to-[#0e021f] rounded-3xl p-6 sm:p-8 border-2 border-emerald-500/60 shadow-[0_0_80px_rgba(16,185,129,0.3)] text-left flex flex-col">
+      
+      <button id="closeSheetsModalBtn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-purple-900/80 hover:bg-purple-800 text-white flex items-center justify-center text-lg border border-purple-500/40 transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-600 flex items-center justify-center text-2xl text-white shadow-lg">
+          <i class="fa-solid fa-database"></i>
+        </div>
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-white font-festive">
+            CONEXIÓN SUPABASE DB
+          </h3>
+          <p class="text-xs text-purple-300">
+            Base de datos en tiempo real para las 12 sucursales y Admin
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-3 mb-4">
+        <div>
+          <label class="block text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1">
+            Supabase Project URL:
+          </label>
+          <input type="url" id="supabaseUrlInput" value="https://dquomvpwdnzraoviyfqh.supabase.co" class="w-full bg-black/60 border border-purple-700 focus:border-emerald-400 rounded-xl px-4 py-2 text-white text-xs font-mono focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-amber-300 uppercase tracking-wider mb-1">
+            Supabase Anon Public Key:
+          </label>
+          <input type="text" id="sheetsApiUrlInput" value="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRxdW9tdnB3ZG56cmFvdml5ZnFoIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5MzExNDQ0MCwiZXhwIjoyMTA4NjkwNDQwfQ.1vlRQy-oUrwRje_RewQZ04GfhzucRWCTFxgWgY-pxpY" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full bg-black/60 border border-purple-700 focus:border-emerald-400 rounded-xl px-4 py-2.5 text-white placeholder-purple-400/50 text-xs font-mono focus:outline-none" />
+          <p class="text-[10px] text-purple-300/80 mt-1">
+            Encuéntrala en tu panel de Supabase: <b>Project Settings &gt; API &gt; Project API keys &gt; anon public</b>.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <button id="saveSheetsUrlBtn" class="flex-1 py-3 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg">
+          <i class="fa-solid fa-plug-circle-check"></i>
+          <span>Conectar y Guardar Supabase</span>
+        </button>
+        <button id="copySqlSetupBtn" class="px-4 py-3 bg-purple-900 hover:bg-purple-800 border border-purple-600 text-amber-300 font-bold rounded-xl text-xs transition flex items-center gap-1.5" title="Copiar SQL para crear la tabla en Supabase">
+          <i class="fa-solid fa-code"></i>
+          <span>Copiar SQL</span>
+        </button>
+      </div>
+
+      <div id="sheetsConnStatus" class="mt-3 text-xs text-center font-medium text-purple-300"></div>
+
+      <div class="mt-4 pt-3 border-t border-purple-800/50 text-[11px] text-purple-300 space-y-1">
+        <div class="font-bold text-amber-300 mb-1">Pasos rápidos en Supabase (<code class="text-emerald-300">dquomvpwdnzraoviyfqh</code>):</div>
+        <div>1. Haz clic en <b>"Copiar SQL"</b> arriba y pégalo en <b>SQL Editor &gt; New Query &gt; Run</b> dentro de Supabase.</div>
+        <div>2. Ve a <b>Project Settings &gt; API</b>, copia la clave <b>anon public</b> y pégala arriba.</div>
+        <div>3. *(Incluso sin la clave, todos los vouchers se guardan y sincronizan localmente al instante)*.</div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- CALABAZA Y DETALLES EN ESQUINAS INFERIORES -->
+  <div class="fixed bottom-2 left-2 z-0 pointer-events-none opacity-80 sm:opacity-95">
+    <div class="pumpkin-glow w-20 h-20 sm:w-28 sm:h-28">
+      <svg viewBox="0 0 100 100" class="w-full h-full">
+        <path d="M48 20 C48 10 56 6 62 4 C60 10 56 16 52 20 Z" fill="#388e3c"/>
+        <ellipse cx="50" cy="58" rx="44" ry="36" fill="#ff7a00"/>
+        <ellipse cx="50" cy="58" rx="34" ry="36" fill="#ff8c00"/>
+        <ellipse cx="50" cy="58" rx="20" ry="36" fill="#ffa000"/>
+        <polygon points="28,45 42,50 34,56" fill="#140226"/>
+        <polygon points="72,45 58,50 66,56" fill="#140226"/>
+        <polygon points="50,55 45,62 55,62" fill="#140226"/>
+        <path d="M26 68 L34 74 L40 70 L48 76 L52 70 L60 76 L66 70 L74 68 Q50 90 26 68 Z" fill="#140226"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="fixed bottom-4 right-4 z-0 pointer-events-none opacity-80 sm:opacity-95">
+    <div class="floating-ghost w-20 h-20 sm:w-24 sm:h-24">
+      <svg viewBox="0 0 100 100" class="w-full h-full filter drop-shadow(0 0 15px rgba(255,255,255,0.7))">
+        <path d="M50 15 C30 15 20 35 20 60 C20 82 28 80 35 85 C42 80 48 85 55 85 C62 80 68 85 75 80 C82 85 85 75 85 60 C85 35 70 15 50 15 Z" fill="#ffffff" />
+        <ellipse cx="40" cy="45" rx="5" ry="7" fill="#1a0438"/>
+        <ellipse cx="60" cy="45" rx="5" ry="7" fill="#1a0438"/>
+        <ellipse cx="50" cy="58" rx="6" ry="7" fill="#1a0438"/>
+        <ellipse cx="32" cy="52" rx="4" ry="2" fill="#ffb4d6" opacity="0.8"/>
+        <ellipse cx="68" cy="52" rx="4" ry="2" fill="#ffb4d6" opacity="0.8"/>
+      </svg>
+    </div>
+  </div>
+
+
+  <!-- ============================================================== -->
+  <!-- JAVASCRIPT: LÓGICA DE RULETA, WEBAUDIO, SYNC HYBRIDO (PEERJS)   -->
+  <!-- ============================================================== -->
+  <script>
+    /* ============================================================
+       1. DEFINICIÓN DE SUCURSALES Y PREMIOS (SEGMENTOS DE LA RULETA)
+       ============================================================ */
+    const BRANCHES = {
+      'suc_01': {
+        name: 'Confort Central',
+        code: 'CENTRAL',
+        address: 'Salta 1278',
+        phone: '11 7302-2222'
+      },
+      'suc_02': {
+        name: 'Confort Colchonería Amenedo',
+        code: 'AMENEDO',
+        address: 'Salta 1298',
+        phone: '11-6673-9900'
+      },
+      'suc_03': {
+        name: 'Confort Deco',
+        code: 'DECO',
+        address: 'Salta 1219',
+        phone: '11-2817-4943'
+      },
+      'suc_04': {
+        name: 'Confort Frías',
+        code: 'FRIAS',
+        address: 'Salta 1065',
+        phone: '11-3863-7558'
+      },
+      'suc_05': {
+        name: 'Confort 245',
+        code: '245',
+        address: 'Salta 245',
+        phone: '11-6135-4317'
+      },
+      'suc_06': {
+        name: 'Confort Hudson',
+        code: 'HUDSON',
+        address: 'Av. Otto Bemberg 5229',
+        phone: '11-2237-7875'
+      },
+      'suc_07': {
+        name: 'Confort Restelli',
+        code: 'RESTELLI',
+        address: 'Restelli 1631',
+        phone: '11-3909-3478'
+      },
+      'suc_08': {
+        name: 'Confort Burzaco',
+        code: 'BURZACO',
+        address: 'Av. Espora 3105',
+        phone: '11-3155-4992'
+      },
+      'suc_09': {
+        name: 'Confort Colchonería Burzaco',
+        code: 'COL-BURZACO',
+        address: 'Av. Espora 3133',
+        phone: '11-2296-2454'
+      },
+      'suc_10': {
+        name: 'Confort Varela',
+        code: 'VARELA',
+        address: 'Av. Eva Perón 5685',
+        phone: '11-3700-7465'
+      },
+      'suc_11': {
+        name: 'Confort Ezpeleta',
+        code: 'EZPELETA',
+        address: 'Av. Centenario 5337',
+        phone: '11-5039-2863'
+      },
+      'suc_12': {
+        name: 'Confort Ranelagh',
+        code: 'RANELAGH',
+        address: 'Av. Ranelagh 4083',
+        phone: '11-3938-8055'
+      }
+    };
+
+    // =====================================================================
+    // PREMIOS: 4 premios × 2 sectores cada uno = 8 sectores totales
+    // Probabilidad exacta: 25% por cada premio (2/8)
+    // Distribución visual: alternado naranja / violeta oscuro
+    // =====================================================================
+    const WHEEL_SEGMENTS = [
+      {
+        id: 0,
+        text: '$10.000',
+        bg: '#ff7a00',
+        textColor: '#1a0438',
+        prizeTitle: '$10.000',
+        prizeSubtitle: 'En compras superiores a $100.000. Consultá cómo canjearlo.',
+        prizeDisclaimer: 'Premio de $10.000 válido en compras superiores a $100.000. Consultá las condiciones de canje en el local.'
+      },
+      {
+        id: 1,
+        text: '$50.000',
+        bg: '#2a0a4b',
+        textColor: '#ffffff',
+        prizeTitle: '$50.000',
+        prizeSubtitle: 'En compras superiores a $500.000. ¡Grandes premios para grandes compras!',
+        prizeDisclaimer: 'Premio de $50.000 válido en compras superiores a $500.000. Consultá las condiciones de canje en el local.'
+      },
+      {
+        id: 2,
+        text: '5% DESC.',
+        bg: '#ff7a00',
+        textColor: '#1a0438',
+        prizeTitle: '5% DE DESCUENTO',
+        prizeSubtitle: 'Válido en tu próxima compra de contado o transferencia.',
+        prizeDisclaimer: 'Descuento del 5% acumulable con promociones vigentes de la sucursal. Consultá condiciones.'
+      },
+      {
+        id: 3,
+        text: '$100.000',
+        bg: '#2a0a4b',
+        textColor: '#ffffff',
+        prizeTitle: '$100.000',
+        prizeSubtitle: 'En compras superiores a $1.000.000. ¡Premio mayor de Halloween!',
+        prizeDisclaimer: 'Premio de $100.000 válido en compras superiores a $1.000.000. Consultá las condiciones de canje en el local.'
+      },
+      {
+        id: 4,
+        text: '$10.000',
+        bg: '#ff7a00',
+        textColor: '#1a0438',
+        prizeTitle: '$10.000',
+        prizeSubtitle: 'En compras superiores a $100.000. Consultá cómo canjearlo.',
+        prizeDisclaimer: 'Premio de $10.000 válido en compras superiores a $100.000. Consultá las condiciones de canje en el local.'
+      },
+      {
+        id: 5,
+        text: '$50.000',
+        bg: '#2a0a4b',
+        textColor: '#ffffff',
+        prizeTitle: '$50.000',
+        prizeSubtitle: 'En compras superiores a $500.000. ¡Grandes premios para grandes compras!',
+        prizeDisclaimer: 'Premio de $50.000 válido en compras superiores a $500.000. Consultá las condiciones de canje en el local.'
+      },
+      {
+        id: 6,
+        text: '5% DESC.',
+        bg: '#ff7a00',
+        textColor: '#1a0438',
+        prizeTitle: '5% DE DESCUENTO',
+        prizeSubtitle: 'Válido en tu próxima compra de contado o transferencia.',
+        prizeDisclaimer: 'Descuento del 5% acumulable con promociones vigentes de la sucursal. Consultá condiciones.'
+      },
+      {
+        id: 7,
+        text: '$100.000',
+        bg: '#2a0a4b',
+        textColor: '#ffffff',
+        prizeTitle: '$100.000',
+        prizeSubtitle: 'En compras superiores a $1.000.000. ¡Premio mayor de Halloween!',
+        prizeDisclaimer: 'Premio de $100.000 válido en compras superiores a $1.000.000. Consultá las condiciones de canje en el local.'
+      }
+    ];
+
+    /* ============================================================
+       2. EFECTOS DE SONIDO SINTETIZADOS CON WEB AUDIO API
+       ============================================================ */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            this.ctx = new AudioContext();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playTick() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'triangle';
+          const now = this.ctx.currentTime;
+          osc.frequency.setValueAtTime(800, now);
+          osc.frequency.exponentialRampToValueAtTime(120, now + 0.04);
+
+          gain.gain.setValueAtTime(0.35, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.04);
+        } catch (e) {}
+      }
+
+      playWin() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+
+          notes.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            const noteStart = now + idx * 0.12;
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, noteStart);
+
+            gain.gain.setValueAtTime(0, noteStart);
+            gain.gain.linearRampToValueAtTime(0.3, noteStart + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, noteStart + 0.6);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            osc.start(noteStart);
+            osc.stop(noteStart + 0.6);
+          });
+        } catch (e) {}
+      }
+
+      playSpinStart() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(200, now);
+          osc.frequency.exponentialRampToValueAtTime(600, now + 0.35);
+
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } catch (e) {}
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    /* ============================================================
+       3. GESTOR DE VOUCHERS Y BASE DE DATOS (SUPABASE + LOCAL SYNC)
+       ============================================================ */
+    const DEFAULT_SUPABASE_URL = 'https://dquomvpwdnzraoviyfqh.supabase.co';
+    const DEFAULT_SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRxdW9tdnB3ZG56cmFvdml5ZnFoIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5MzExNDQ0MCwiZXhwIjoyMTA4NjkwNDQwfQ.1vlRQy-oUrwRje_RewQZ04GfhzucRWCTFxgWgY-pxpY';
+    const API_BASE = (window.location.hostname.includes('trycloudflare.com') || window.location.hostname.includes('lhr.life'))
+      ? ''
+      : 'http://192.168.2.193:3000';
+
+    const SUPABASE_SQL_SETUP = `-- Ejecutar en Supabase > SQL Editor > New Query
+CREATE TABLE IF NOT EXISTS tickets (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  codigo TEXT UNIQUE NOT NULL,
+  estado TEXT NOT NULL DEFAULT 'PENDIENTE',
+  fecha_emision TIMESTAMPTZ DEFAULT NOW(),
+  branch_id TEXT NOT NULL,
+  branch_name TEXT NOT NULL,
+  prize_title TEXT NOT NULL,
+  prize_subtitle TEXT DEFAULT '',
+  prize_disclaimer TEXT DEFAULT '',
+  fecha_canje TIMESTAMPTZ,
+  branch_canje TEXT,
+  cajero_notas TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+ALTER TABLE tickets ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Acceso total tickets" ON tickets;
+CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK (true);`;
+
+    class TicketSystem {
+      constructor() {
+        const storedUrl = localStorage.getItem('hw_supabase_url');
+        const storedKey = localStorage.getItem('hw_supabase_key');
+        this.supabaseUrl = (storedUrl && storedUrl.startsWith('https://')) ? storedUrl : DEFAULT_SUPABASE_URL;
+        this.supabaseKey = (storedKey && storedKey.startsWith('eyJ')) ? storedKey : DEFAULT_SUPABASE_KEY;
+        localStorage.setItem('hw_supabase_url', this.supabaseUrl);
+        localStorage.setItem('hw_supabase_key', this.supabaseKey);
+        this.supabase = null;
+        this.onChangeCallbacks = [];
+        this.globalChannel = null;
+
+        this.initClient();
+        this.initGlobalLocalSync();
+      }
+
+      initClient() {
+        try {
+          if (window.supabase && this.supabaseUrl && this.supabaseKey) {
+            this.supabase = window.supabase.createClient(this.supabaseUrl, this.supabaseKey);
+            // Suscripción en tiempo real a la tabla tickets para el Panel Admin y Sucursales
+            this.supabase
+              .channel('tickets-realtime-channel')
+              .on('postgres_changes', { event: '*', schema: 'public', table: 'tickets' }, () => {
+                this.notifyListeners();
+              })
+              .subscribe();
+          } else {
+            this.supabase = null;
+          }
+        } catch (e) {
+          this.supabase = null;
+        }
+      }
+
+      initGlobalLocalSync() {
+        try {
+          if (window.BroadcastChannel) {
+            this.globalChannel = new BroadcastChannel('hw_global_tickets_db');
+            this.globalChannel.onmessage = () => this.notifyListeners();
+          }
+        } catch (e) {}
+
+        window.addEventListener('storage', (e) => {
+          if (e.key === 'hw_local_tickets') {
+            this.notifyListeners();
+          }
+        });
+      }
+
+      onChange(cb) {
+        this.onChangeCallbacks.push(cb);
+      }
+
+      notifyListeners() {
+        this.onChangeCallbacks.forEach(cb => {
+          try { cb(); } catch (e) {}
+        });
+      }
+
+      setCredentials(url, key) {
+        this.supabaseUrl = (url || DEFAULT_SUPABASE_URL).trim();
+        this.supabaseKey = (key || DEFAULT_SUPABASE_KEY).trim();
+        localStorage.setItem('hw_supabase_url', this.supabaseUrl);
+        localStorage.setItem('hw_supabase_key', this.supabaseKey);
+        this.initClient();
+        this.notifyListeners();
+      }
+
+      generateCode(branchId) {
+        const branch = BRANCHES[branchId] || { code: 'CONFORT' };
+        const randomNum = Math.floor(10000 + Math.random() * 90000);
+        return `HW-${branch.code}-${randomNum}`;
+      }
+
+      getLocalTickets() {
+        try {
+          return JSON.parse(localStorage.getItem('hw_local_tickets') || '[]');
+        } catch (e) {
+          return [];
+        }
+      }
+
+      saveLocalTicket(ticket) {
+        const tickets = this.getLocalTickets();
+        const existingIdx = tickets.findIndex(t => t.codigo === ticket.codigo);
+        if (existingIdx >= 0) {
+          tickets[existingIdx] = Object.assign({}, tickets[existingIdx], ticket);
+        } else {
+          tickets.unshift(ticket);
+        }
+        localStorage.setItem('hw_local_tickets', JSON.stringify(tickets));
+        if (this.globalChannel) {
+          try { this.globalChannel.postMessage({ type: 'DB_UPDATED' }); } catch (e) {}
+        }
+        this.notifyListeners();
+      }
+
+      updateLocalTicket(codigo, updates) {
+        const tickets = this.getLocalTickets();
+        const item = tickets.find(t => t.codigo.toUpperCase() === codigo.toUpperCase());
+        if (item) {
+          Object.assign(item, updates);
+          localStorage.setItem('hw_local_tickets', JSON.stringify(tickets));
+          if (this.globalChannel) {
+            try { this.globalChannel.postMessage({ type: 'DB_UPDATED' }); } catch (e) {}
+          }
+          this.notifyListeners();
+          return item;
+        }
+        return null;
+      }
+
+      // OBTENER TODOS LOS TICKETS (Combina Supabase + Servidor Red Local + LocalStorage)
+      async getAllTickets() {
+        const localTickets = this.getLocalTickets();
+        let serverTickets = [];
+
+        try {
+          const resp = await fetch(`${API_BASE}/api/tickets`);
+          if (resp.ok) {
+            const json = await resp.json();
+            if (Array.isArray(json.tickets)) serverTickets = json.tickets;
+          }
+        } catch (e) {}
+
+        let supabaseTickets = [];
+        if (this.supabase) {
+          try {
+            const { data, error } = await this.supabase
+              .from('tickets')
+              .select('*')
+              .order('fecha_emision', { ascending: false })
+              .limit(500);
+
+            if (!error && data) {
+              supabaseTickets = data.map(row => ({
+                codigo: row.codigo,
+                estado: row.estado,
+                fechaEmision: row.fecha_emision ? new Date(row.fecha_emision).toLocaleString('es-AR') : '',
+                branchId: row.branch_id,
+                branchName: row.branch_name,
+                prize: row.prize_title,
+                prizeSubtitle: row.prize_subtitle || '',
+                prizeDisclaimer: row.prize_disclaimer || '',
+                fechaCanje: row.fecha_canje ? new Date(row.fecha_canje).toLocaleString('es-AR') : '',
+                sucursalCanje: row.branch_canje || '',
+                cajeroNotas: row.cajero_notas || ''
+              }));
+            }
+          } catch (e) {}
+        }
+
+        // Unificar todos sin duplicar por código (priorizando estado CANJEADO)
+        const byCode = new Map();
+        [...supabaseTickets, ...serverTickets, ...localTickets].forEach(t => {
+          if (!t || !t.codigo) return;
+          const existing = byCode.get(t.codigo);
+          if (!existing || (t.estado === 'CANJEADO' && existing.estado !== 'CANJEADO')) {
+            byCode.set(t.codigo, t);
+          }
+        });
+
+        return Array.from(byCode.values());
+      }
+
+      // 1. REGISTRAR NUEVO VOUCHER EN SUPABASE + SERVIDOR RED LOCAL + LOCAL
+      async registerTicket(ticketData) {
+        this.saveLocalTicket(ticketData);
+
+        try {
+          fetch(`${API_BASE}/api/tickets`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(ticketData)
+          }).catch(() => {});
+        } catch (e) {}
+
+        if (!this.supabase) {
+          return { success: true, localOnly: true, ticket: ticketData };
+        }
+
+        try {
+          const { error } = await this.supabase.from('tickets').insert([{
+            codigo: ticketData.codigo,
+            estado: 'PENDIENTE',
+            branch_id: ticketData.branchId,
+            branch_name: ticketData.branchName,
+            prize_title: ticketData.prize,
+            prize_subtitle: ticketData.prizeSubtitle || '',
+            prize_disclaimer: ticketData.prizeDisclaimer || '',
+            branch_canje: 'Pendiente de canje',
+            cajero_notas: 'Sin canjear aún'
+          }]);
+
+          if (error) {
+            return { success: true, localOnly: true, ticket: ticketData };
+          }
+          this.notifyListeners();
+          return { success: true, ticket: ticketData };
+        } catch (e) {
+          return { success: true, localOnly: true, ticket: ticketData };
+        }
+      }
+
+      // 2. CONSULTAR VOUCHER POR CÓDIGO
+      async queryTicket(codigo) {
+        codigo = (codigo || '').trim().toUpperCase();
+        const all = await this.getAllTickets();
+        const found = all.find(t => (t.codigo || '').toUpperCase() === codigo);
+
+        if (found) {
+          return {
+            success: true,
+            found: true,
+            ticket: {
+              codigo: found.codigo,
+              estado: found.estado,
+              fechaEmision: found.fechaEmision,
+              sucursalEmision: found.branchName,
+              branchId: found.branchId,
+              premio: found.prize,
+              prizeSubtitle: found.prizeSubtitle || '',
+              fechaCanje: found.fechaCanje || '',
+              sucursalCanje: found.sucursalCanje || '',
+              cajeroNotas: found.cajeroNotas || ''
+            }
+          };
+        }
+
+        return { success: false, found: false, message: 'Voucher no encontrado.' };
+      }
+
+      // 3. CANJEAR VOUCHER EN CAJA (ACTUALIZA SUPABASE + SERVIDOR LOCAL + LOCALSTORAGE)
+      async redeemTicket(codigo, sucursalCanje, notas) {
+        codigo = (codigo || '').trim().toUpperCase();
+        const nowIso = new Date().toISOString();
+        const fechaCanje = new Date().toLocaleString('es-AR');
+
+        const check = await this.queryTicket(codigo);
+        if (!check.found) {
+          return { success: false, message: `El voucher '${codigo}' no existe.` };
+        }
+        if (check.ticket.estado === 'CANJEADO') {
+          return {
+            success: false,
+            alreadyRedeemed: true,
+            message: `¡ATENCIÓN! Este voucher YA FUE CANJEADO el ${check.ticket.fechaCanje} en ${check.ticket.sucursalCanje}.`,
+            ticket: check.ticket
+          };
+        }
+
+        const updatedLocal = this.updateLocalTicket(codigo, {
+          estado: 'CANJEADO',
+          fechaCanje: fechaCanje,
+          sucursalCanje: sucursalCanje,
+          cajeroNotas: notas || 'Canjeado en sucursal'
+        });
+
+        try {
+          await fetch(`${API_BASE}/api/redeem`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              codigo,
+              sucursalCanje,
+              notas: notas || 'Canjeado en sucursal',
+              fechaCanje
+            })
+          });
+        } catch (e) {}
+
+        if (this.supabase) {
+          try {
+            await this.supabase
+              .from('tickets')
+              .update({
+                estado: 'CANJEADO',
+                fecha_canje: nowIso,
+                branch_canje: sucursalCanje,
+                cajero_notas: notas || 'Canjeado en sucursal'
+              })
+              .eq('codigo', codigo);
+          } catch (e) {}
+        }
+
+        this.notifyListeners();
+        return {
+          success: true,
+          message: `¡Voucher '${codigo}' CANJEADO con éxito!`,
+          ticket: updatedLocal || check.ticket
+        };
+      }
+    }
+
+    const ticketSystem = new TicketSystem();
+
+    /* ============================================================
+       3B. GENERADOR DE VOUCHER DESCARGABLE EN IMAGEN (PNG)
+       ============================================================ */
+    class VoucherGenerator {
+      static downloadPNG(ticket) {
+        if (!ticket || !ticket.codigo) return;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 800;
+        canvas.height = 1080;
+        const ctx = canvas.getContext('2d');
+
+        // 1. Fondo Halloween Degradado Profundo
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        bgGrad.addColorStop(0, '#1e0538');
+        bgGrad.addColorStop(0.5, '#0f0220');
+        bgGrad.addColorStop(1, '#1a0430');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // 2. Marco Dorado Ornamental
+        ctx.strokeStyle = '#ff9d00';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
+
+        ctx.strokeStyle = 'rgba(255, 215, 0, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(42, 42, canvas.width - 84, canvas.height - 84);
+
+        // 3. Encabezado de Marca
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffb703';
+        ctx.font = 'bold 24px Poppins, sans-serif';
+        ctx.fillText('CONFORT ACUARIO • HALLOWEEN 2026', canvas.width / 2, 105);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 44px Fredoka, Poppins, sans-serif';
+        ctx.shadowColor = 'rgba(255, 122, 0, 0.8)';
+        ctx.shadowBlur = 15;
+        ctx.fillText('🎃 VOUCHER DE PREMIO 🎃', canvas.width / 2, 165);
+        ctx.shadowBlur = 0;
+
+        // 4. Caja de Sucursal Emisora
+        const branchObj = BRANCHES[ticket.branchId] || {
+          name: ticket.branchName || 'Confort Central',
+          address: 'Salta 1278',
+          phone: '11 7302-2222'
+        };
+
+        ctx.fillStyle = 'rgba(255, 122, 0, 0.15)';
+        ctx.strokeStyle = 'rgba(255, 165, 0, 0.5)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(80, 200, canvas.width - 160, 95, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffd166';
+        ctx.font = 'bold 26px Poppins, sans-serif';
+        ctx.fillText(`📍 Sucursal: ${branchObj.name}`, canvas.width / 2, 242);
+
+        ctx.fillStyle = '#e0c3fc';
+        ctx.font = '500 20px Poppins, sans-serif';
+        ctx.fillText(`${branchObj.address}  •  Tel: ${branchObj.phone}`, canvas.width / 2, 275);
+
+        // 5. Premio Principal Destacado
+        ctx.fillStyle = '#ff9d00';
+        ctx.font = 'bold 26px Poppins, sans-serif';
+        ctx.fillText('¡FELICITACIONES! TU BENEFICIO ES:', canvas.width / 2, 355);
+
+        ctx.fillStyle = '#29094a';
+        ctx.strokeStyle = '#ffb703';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(70, 380, canvas.width - 140, 210, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffe066';
+        ctx.font = '900 76px Fredoka, Poppins, sans-serif';
+        ctx.shadowColor = 'rgba(255, 180, 0, 0.7)';
+        ctx.shadowBlur = 18;
+        ctx.fillText(ticket.prize || '$10.000', canvas.width / 2, 480);
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 22px Poppins, sans-serif';
+        const subText = ticket.prizeSubtitle || 'Presentá este voucher en caja para aplicar tu beneficio.';
+        ctx.fillText(subText.slice(0, 58), canvas.width / 2, 545);
+
+        // 6. Recuadro del Código Único para el Cajero
+        ctx.fillStyle = '#090114';
+        ctx.strokeStyle = '#ff7a00';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([10, 6]);
+        ctx.beginPath();
+        ctx.roundRect(90, 635, canvas.width - 180, 195, 20);
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#ffb703';
+        ctx.font = 'bold 20px Poppins, sans-serif';
+        ctx.fillText('CÓDIGO OFICIAL PARA PRESENTAR AL CAJERO:', canvas.width / 2, 680);
+
+        ctx.fillStyle = '#00f5d4';
+        ctx.font = '900 50px monospace';
+        ctx.fillText(ticket.codigo, canvas.width / 2, 745);
+
+        // Simulación de barras de validación
+        ctx.fillStyle = '#ffffff';
+        let barX = 180;
+        for (let i = 0; i < 48; i++) {
+          const w = (i % 3 === 0) ? 6 : (i % 2 === 0 ? 3 : 2);
+          ctx.fillRect(barX, 772, w, 34);
+          barX += w + ((i % 4 === 0) ? 7 : 4);
+        }
+
+        // 7. Pie de Fecha y Condiciones Legales
+        ctx.fillStyle = '#d8b4fe';
+        ctx.font = '600 18px Poppins, sans-serif';
+        ctx.fillText(`Fecha de Emisión: ${ticket.fechaEmision || new Date().toLocaleString('es-AR')}`, canvas.width / 2, 890);
+
+        ctx.fillStyle = '#4ade80';
+        ctx.font = 'bold 20px Poppins, sans-serif';
+        ctx.fillText('✔ VOUCHER VÁLIDO POR ÚNICA VEZ SUJETO A VERIFICACIÓN EN SISTEMA', canvas.width / 2, 935);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.font = '400 16px Poppins, sans-serif';
+        const disc = ticket.prizeDisclaimer || 'Válido en sucursales Confort Acuario. Consultá condiciones de canje en el local.';
+        ctx.fillText(disc.slice(0, 75), canvas.width / 2, 985);
+
+        // 8. Disparar descarga del PNG
+        const link = document.createElement('a');
+        link.download = `Voucher-Confort-${ticket.codigo}.png`;
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+    }
+
+    /* ============================================================
+       4. GESTOR DE SINCRONIZACIÓN HÍBRIDA (PEERJS + BROADCAST + STORAGE)
+       ============================================================ */
+    class SyncManager {
+      constructor(onSpinTriggered, onResultReceived) {
+        this.onSpinTriggered = onSpinTriggered;
+        this.onResultReceived = onResultReceived;
+        this.currentBranch = 'suc_01';
+        this.peer = null;
+        this.peerConn = null;
+        this.broadcastChannel = null;
+        this.sseSource = null;
+        this.supaChannel = null;
+        this.isHost = true;
+        this.processedEvents = new Set();
+      }
+
+      init(branchId, isHost) {
+        this.currentBranch = branchId;
+        this.isHost = isHost;
+        this.cleanup();
+
+        // 1. Canal SSE en Tiempo Real del Servidor Local (Conecta Celular y PC en 5ms)
+        try {
+          this.sseSource = new EventSource(`${API_BASE}/api/stream`);
+          this.sseSource.onopen = () => {
+            updateSyncUI(true, this.isHost ? 'Ruleta Conectada (Red)' : 'Conectado a Ruleta');
+          };
+          this.sseSource.onmessage = (e) => {
+            try {
+              const data = JSON.parse(e.data);
+              if (data.tunnelUrl) {
+                window.__LIVE_TUNNEL_URL__ = data.tunnelUrl;
+                window.dispatchEvent(new CustomEvent('tunnel-url-updated'));
+              }
+              if (data.type === 'TUNNEL_URL_UPDATED') {
+                return;
+              }
+              if (data.type === 'DB_UPDATED') {
+                ticketSystem.notifyListeners();
+                return;
+              }
+              this.handleIncomingMessage(data);
+            } catch (err) {}
+          };
+        } catch (e) {}
+
+        // 2. Canal Broadcast en Tiempo Real vía Supabase (Funciona incluso con 4G/Datos Móviles)
+        try {
+          if (ticketSystem && ticketSystem.supabase) {
+            this.supaChannel = ticketSystem.supabase.channel(`hw-live-${this.currentBranch}`, {
+              config: { broadcast: { self: false } }
+            });
+            this.supaChannel
+              .on('broadcast', { event: 'roulette-msg' }, (payload) => {
+                if (payload && payload.payload) {
+                  this.handleIncomingMessage(payload.payload);
+                }
+              })
+              .subscribe((status) => {
+                if (status === 'SUBSCRIBED') {
+                  updateSyncUI(true, 'Sincronizado (Cloud + Red)');
+                }
+              });
+          }
+        } catch (e) {}
+
+        // 3. BroadcastChannel + Storage local
+        try {
+          if (window.BroadcastChannel) {
+            this.broadcastChannel = new BroadcastChannel(`hw_roulette_channel_${this.currentBranch}`);
+            this.broadcastChannel.onmessage = (event) => {
+              this.handleIncomingMessage(event.data);
+            };
+          }
+        } catch (e) {}
+
+        window.removeEventListener('storage', this._storageListener);
+        this._storageListener = (e) => {
+          if (e.key === `hw_roulette_event_${this.currentBranch}` && e.newValue) {
+            try {
+              const data = JSON.parse(e.newValue);
+              this.handleIncomingMessage(data);
+            } catch (err) {}
+          }
+        };
+        window.addEventListener('storage', this._storageListener);
+
+        // 4. PeerJS WebRTC respaldo
+        this.initPeerJS();
+      }
+
+      initPeerJS() {
+        try {
+          if (typeof Peer === 'undefined') return;
+
+          const peerId = this.isHost
+            ? `confort-acuario-ruleta-hw-${this.currentBranch}`
+            : `confort-acuario-ruleta-hw-client-${this.currentBranch}-${Math.floor(Math.random() * 100000)}`;
+
+          this.peer = new Peer(peerId, { debug: 0 });
+
+          this.peer.on('open', () => {
+            updateSyncUI(true, 'En línea');
+            if (!this.isHost) {
+              this.connectToHost();
+            }
+          });
+
+          if (this.isHost) {
+            this.peer.on('connection', (conn) => {
+              this.peerConn = conn;
+              conn.on('data', (data) => {
+                this.handleIncomingMessage(data);
+              });
+              conn.on('open', () => {
+                updateSyncUI(true, 'Celular Conectado');
+              });
+            });
+          }
+
+          this.peer.on('error', () => {});
+        } catch (err) {}
+      }
+
+      connectToHost() {
+        if (!this.peer || this.peer.destroyed) return;
+        const hostPeerId = `confort-acuario-ruleta-hw-${this.currentBranch}`;
+        try {
+          this.peerConn = this.peer.connect(hostPeerId, { reliable: true });
+          this.peerConn.on('data', (data) => {
+            this.handleIncomingMessage(data);
+          });
+          this.peerConn.on('open', () => {
+            updateSyncUI(true, 'Conectado a TV');
+          });
+        } catch (e) {}
+      }
+
+      sendSpin(winningIndex = null, ticket = null, qrToken = null) {
+        this.hostAckReceived = false;
+        const payload = {
+          eventId: `ev_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          type: 'TRIGGER_SPIN',
+          branch: this.currentBranch,
+          winningIndex: winningIndex,
+          ticket: ticket,
+          qrToken: qrToken,
+          timestamp: Date.now()
+        };
+        this.broadcast(payload);
+      }
+
+      sendSpinAck() {
+        const payload = {
+          eventId: `ack_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          type: 'SPIN_ACK',
+          branch: this.currentBranch,
+          timestamp: Date.now()
+        };
+        this.broadcast(payload);
+      }
+
+      sendResult(segment, ticket) {
+        const payload = {
+          eventId: `res_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          type: 'WHEEL_RESULT',
+          branch: this.currentBranch,
+          segment: segment,
+          ticket: ticket,
+          timestamp: Date.now()
+        };
+        this.broadcast(payload);
+      }
+
+      broadcast(payload) {
+        if (payload && payload.eventId) {
+          this.processedEvents.add(payload.eventId);
+        }
+
+        // 1. Enviar al Servidor Local (/api/event) -> llega en 5ms a la PC y celulares
+        try {
+          fetch(`${API_BASE}/api/event`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        } catch (e) {}
+
+        // 2. Enviar por Supabase Realtime Broadcast
+        if (this.supaChannel) {
+          try {
+            this.supaChannel.send({
+              type: 'broadcast',
+              event: 'roulette-msg',
+              payload: payload
+            });
+          } catch (e) {}
+        }
+
+        // 3. PeerJS + BroadcastChannel + Storage
+        if (this.peerConn && this.peerConn.open) {
+          try { this.peerConn.send(payload); } catch (e) {}
+        }
+
+        if (this.broadcastChannel) {
+          try { this.broadcastChannel.postMessage(payload); } catch (e) {}
+        }
+
+        try {
+          localStorage.setItem(`hw_roulette_event_${this.currentBranch}`, JSON.stringify(payload));
+        } catch (e) {}
+      }
+
+      handleIncomingMessage(data) {
+        if (!data || data.branch !== this.currentBranch) return;
+
+        if (data.eventId) {
+          if (this.processedEvents.has(data.eventId)) return;
+          this.processedEvents.add(data.eventId);
+        }
+
+        if (data.type === 'TRIGGER_SPIN') {
+          if (this.isHost && typeof this.onSpinTriggered === 'function') {
+            this.sendSpinAck();
+            this.onSpinTriggered(data.winningIndex, data.ticket);
+          }
+        } else if (data.type === 'SPIN_ACK') {
+          this.hostAckReceived = true;
+        } else if (data.type === 'WHEEL_RESULT') {
+          if (typeof this.onResultReceived === 'function') {
+            this.onResultReceived(data.segment, data.ticket);
+          }
+        }
+      }
+
+      cleanup() {
+        if (this.sseSource) {
+          try { this.sseSource.close(); } catch (e) {}
+          this.sseSource = null;
+        }
+        if (this.supaChannel && ticketSystem && ticketSystem.supabase) {
+          try { ticketSystem.supabase.removeChannel(this.supaChannel); } catch (e) {}
+          this.supaChannel = null;
+        }
+        if (this.broadcastChannel) {
+          try { this.broadcastChannel.close(); } catch (e) {}
+          this.broadcastChannel = null;
+        }
+        if (this.peerConn) {
+          try { this.peerConn.close(); } catch (e) {}
+          this.peerConn = null;
+        }
+        if (this.peer) {
+          try { this.peer.destroy(); } catch (e) {}
+          this.peer = null;
+        }
+      }
+    }
+
+    /* ============================================================
+       5. DIBUJADO Y FÍSICA DE LA RULETA EN CANVAS HTML5
+       ============================================================ */
+    class RouletteWheel {
+      constructor(canvasId, onSpinEnd) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas.getContext('2d');
+        this.onSpinEnd = onSpinEnd;
+
+        this.segments = WHEEL_SEGMENTS;
+        this.numSegments = this.segments.length;
+        this.segmentAngle = (2 * Math.PI) / this.numSegments;
+
+        this.currentAngle = 0;
+        this.isSpinning = false;
+        this.lightsPhase = 0;
+
+        this.initCanvasSize();
+        this.draw();
+
+        setInterval(() => {
+          this.lightsPhase = (this.lightsPhase + 1) % 2;
+          if (!this.isSpinning) {
+            this.draw();
+          }
+        }, 500);
+
+        window.addEventListener('resize', () => {
+          this.initCanvasSize();
+          this.draw();
+        });
+      }
+
+      initCanvasSize() {
+        const rect = this.canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const size = Math.min(rect.width || 560, 720);
+
+        this.canvas.width = size * dpr;
+        this.canvas.height = size * dpr;
+        this.size = size;
+        this.dpr = dpr;
+      }
+
+      draw() {
+        const ctx = this.ctx;
+        const dpr = this.dpr || 1;
+        const size = this.size || 540;
+        const scale = (size / 520) * dpr;
+        const center = (size * dpr) / 2;
+        const outerRadius = center - 8 * scale;
+        const wheelRadius = outerRadius - 32 * scale;
+        const centerRadius = 46 * scale;
+
+        ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+        this.drawOuterGoldenRing(ctx, center, outerRadius, wheelRadius);
+
+        ctx.save();
+        ctx.translate(center, center);
+        ctx.rotate(this.currentAngle);
+
+        for (let i = 0; i < this.numSegments; i++) {
+          const seg = this.segments[i];
+          const startAngle = i * this.segmentAngle;
+          const endAngle = startAngle + this.segmentAngle;
+
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, wheelRadius, startAngle, endAngle);
+          ctx.closePath();
+
+          ctx.fillStyle = seg.bg;
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(255, 215, 0, 0.35)';
+          ctx.lineWidth = 2 * scale;
+          ctx.stroke();
+
+          this.drawSegmentContent(ctx, seg, startAngle, wheelRadius, scale);
+        }
+
+        ctx.restore();
+
+        this.drawPerimeterBulbs(ctx, center, outerRadius, wheelRadius, scale);
+        this.drawCenterHub(ctx, center, centerRadius);
+      }
+
+      drawOuterGoldenRing(ctx, center, outerRadius, innerRadius) {
+        ctx.save();
+        const goldGrad = ctx.createRadialGradient(center, center, innerRadius, center, center, outerRadius);
+        goldGrad.addColorStop(0, '#754500');
+        goldGrad.addColorStop(0.3, '#d49419');
+        goldGrad.addColorStop(0.6, '#ffe17d');
+        goldGrad.addColorStop(0.85, '#d49419');
+        goldGrad.addColorStop(1, '#502c00');
+
+        ctx.beginPath();
+        ctx.arc(center, center, outerRadius, 0, 2 * Math.PI);
+        ctx.arc(center, center, innerRadius, 0, 2 * Math.PI, true);
+        ctx.fillStyle = goldGrad;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
+        ctx.shadowBlur = 15;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      drawPerimeterBulbs(ctx, center, outerRadius, innerRadius, scaleParam) {
+        const numBulbs = 24;
+        const bulbRadius = (outerRadius + innerRadius) / 2;
+        const dpr = scaleParam || (this.dpr || 1);
+
+        for (let i = 0; i < numBulbs; i++) {
+          const angle = (i * 2 * Math.PI) / numBulbs;
+          const x = center + Math.cos(angle) * bulbRadius;
+          const y = center + Math.sin(angle) * bulbRadius;
+
+          const isLit = (i + this.lightsPhase) % 2 === 0;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x, y, 5.5 * dpr, 0, 2 * Math.PI);
+
+          if (isLit) {
+            ctx.fillStyle = '#fff9d2';
+            ctx.shadowColor = '#ffea75';
+            ctx.shadowBlur = 12 * dpr;
+          } else {
+            ctx.fillStyle = '#ffb300';
+            ctx.shadowColor = '#d97706';
+            ctx.shadowBlur = 4 * dpr;
+          }
+          ctx.fill();
+
+          ctx.lineWidth = 1 * dpr;
+          ctx.strokeStyle = '#4a2600';
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      drawSegmentContent(ctx, seg, startAngle, radius, dpr) {
+        ctx.save();
+        const midAngle = startAngle + this.segmentAngle / 2;
+        ctx.rotate(midAngle);
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Color de texto según fondo del segmento
+        const isOrange = seg.bg === '#ff7a00';
+        const mainColor = isOrange ? '#1c0338' : '#ffffff';
+        const shadowColor = isOrange ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.8)';
+
+        if (seg.text === '$10.000') {
+          ctx.font = `900 ${17 * dpr}px 'Fredoka', 'Poppins', sans-serif`;
+          ctx.fillStyle = mainColor;
+          ctx.shadowColor = shadowColor;
+          ctx.shadowBlur = 3 * dpr;
+          ctx.fillText('$10.000', radius * 0.65, -7 * dpr);
+          // Condición abreviada
+          ctx.font = `bold ${9 * dpr}px 'Poppins', sans-serif`;
+          ctx.fillText('+$100K', radius * 0.65, 7 * dpr);
+          this.drawStarsDeco(ctx, radius * 0.85, 0, dpr);
+
+        } else if (seg.text === '$50.000') {
+          ctx.font = `900 ${17 * dpr}px 'Fredoka', 'Poppins', sans-serif`;
+          ctx.fillStyle = mainColor;
+          ctx.shadowColor = shadowColor;
+          ctx.shadowBlur = 3 * dpr;
+          ctx.fillText('$50.000', radius * 0.65, -7 * dpr);
+          ctx.font = `bold ${9 * dpr}px 'Poppins', sans-serif`;
+          ctx.fillText('+$500K', radius * 0.65, 7 * dpr);
+          this.drawStarsDeco(ctx, radius * 0.85, 0, dpr);
+
+        } else if (seg.text === '5% DESC.') {
+          ctx.font = `bold ${16 * dpr}px 'Fredoka', 'Poppins', sans-serif`;
+          ctx.fillStyle = mainColor;
+          ctx.shadowColor = shadowColor;
+          ctx.shadowBlur = 2 * dpr;
+          ctx.fillText('5% DE', radius * 0.68, -9 * dpr);
+          ctx.fillText('DESC.', radius * 0.68, 7 * dpr);
+
+        } else if (seg.text === '$100.000') {
+          ctx.font = `900 ${15 * dpr}px 'Fredoka', 'Poppins', sans-serif`;
+          ctx.fillStyle = '#ffd700'; // dorado para el premio mayor
+          ctx.shadowColor = 'rgba(255,150,0,0.9)';
+          ctx.shadowBlur = 6 * dpr;
+          ctx.fillText('$100.000', radius * 0.62, -7 * dpr);
+          ctx.font = `bold ${9 * dpr}px 'Poppins', sans-serif`;
+          ctx.fillStyle = mainColor;
+          ctx.shadowBlur = 3 * dpr;
+          ctx.fillText('+$1M', radius * 0.65, 7 * dpr);
+          this.drawCrownDeco(ctx, radius * 0.85, 0, dpr);
+        }
+
+        ctx.restore();
+      }
+
+      drawCandyIcon(ctx, x, y, dpr) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = '#ff80bf';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 7 * dpr, 5 * dpr, 0, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1 * dpr;
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffd166';
+        ctx.beginPath();
+        ctx.moveTo(-6 * dpr, 0);
+        ctx.lineTo(-12 * dpr, -5 * dpr);
+        ctx.lineTo(-12 * dpr, 5 * dpr);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(6 * dpr, 0);
+        ctx.lineTo(12 * dpr, -5 * dpr);
+        ctx.lineTo(12 * dpr, 5 * dpr);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      drawStarsDeco(ctx, x, y, dpr) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = '#ffd600';
+        ctx.font = `${11 * dpr}px sans-serif`;
+        ctx.fillText('✨', 0, 0);
+        ctx.restore();
+      }
+
+      drawCrownDeco(ctx, x, y, dpr) {
+        // Corona dorada para el premio mayor $100.000
+        ctx.save();
+        ctx.translate(x, y);
+        const s = 5 * dpr;
+        ctx.fillStyle = '#ffd700';
+        ctx.shadowColor = 'rgba(255,200,0,0.9)';
+        ctx.shadowBlur = 8 * dpr;
+        ctx.beginPath();
+        ctx.moveTo(-s * 1.6, s * 0.8);
+        ctx.lineTo(-s * 1.6, -s * 0.4);
+        ctx.lineTo(-s * 0.8, -s * 0.4);
+        ctx.lineTo(0, -s * 1.2);
+        ctx.lineTo(s * 0.8, -s * 0.4);
+        ctx.lineTo(s * 1.6, -s * 0.4);
+        ctx.lineTo(s * 1.6, s * 0.8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      drawCenterHub(ctx, center, centerRadius) {
+        ctx.save();
+        const hubGrad = ctx.createLinearGradient(center - centerRadius, center - centerRadius, center + centerRadius, center + centerRadius);
+        hubGrad.addColorStop(0, '#ffe885');
+        hubGrad.addColorStop(0.5, '#c68a18');
+        hubGrad.addColorStop(1, '#5c3800');
+
+        ctx.beginPath();
+        ctx.arc(center, center, centerRadius + 4 * (this.dpr || 1), 0, 2 * Math.PI);
+        ctx.fillStyle = hubGrad;
+        ctx.shadowColor = 'rgba(0,0,0,0.8)';
+        ctx.shadowBlur = 10;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(center, center, centerRadius - 2 * (this.dpr || 1), 0, 2 * Math.PI);
+        ctx.fillStyle = '#1c0338';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      spin(forcedWinningIndex = null, forcedTicket = null, isRemoteMirror = false) {
+        if (this.isSpinning) return;
+        this.isSpinning = true;
+
+        sound.playSpinStart();
+
+        const targetIndex = (forcedWinningIndex !== null && forcedWinningIndex !== undefined)
+          ? forcedWinningIndex
+          : Math.floor(Math.random() * this.numSegments);
+
+        const fullSpins = 6 + Math.floor(Math.random() * 3);
+        const segmentCenterAngle = (targetIndex + 0.5) * this.segmentAngle;
+
+        const pointerTargetAngle = (3 * Math.PI) / 2;
+        let targetAngle = pointerTargetAngle - segmentCenterAngle;
+        while (targetAngle < 0) targetAngle += 2 * Math.PI;
+
+        const currentNormalized = this.currentAngle % (2 * Math.PI);
+        let extraAngle = targetAngle - currentNormalized;
+        if (extraAngle <= 0) extraAngle += 2 * Math.PI;
+
+        const startAngle = this.currentAngle;
+        const totalDelta = (fullSpins * 2 * Math.PI) + extraAngle;
+        const duration = 5200;
+        const startTime = performance.now();
+
+        let lastTickSegment = -1;
+
+        const animate = (currentTime) => {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+
+          const easeProgress = 1 - Math.pow(1 - progress, 3);
+          this.currentAngle = startAngle + totalDelta * easeProgress;
+
+          const normalizedAngle = (this.currentAngle) % (2 * Math.PI);
+          const currentSegmentAtPointer = Math.floor(
+            (((3 * Math.PI / 2) - normalizedAngle + 4 * Math.PI) % (2 * Math.PI)) / this.segmentAngle
+          );
+
+          if (currentSegmentAtPointer !== lastTickSegment) {
+            sound.playTick();
+            lastTickSegment = currentSegmentAtPointer;
+          }
+
+          this.draw();
+
+          if (progress < 1) {
+            requestAnimationFrame(animate);
+          } else {
+            this.isSpinning = false;
+            sound.playWin();
+
+            this.triggerConfetti();
+
+            if (typeof this.onSpinEnd === 'function') {
+              this.onSpinEnd(this.segments[targetIndex], forcedTicket, isRemoteMirror);
+            }
+          }
+        };
+
+        requestAnimationFrame(animate);
+      }
+
+      triggerConfetti() {
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 80,
+            spread: 90,
+            origin: { y: 0.6 },
+            colors: ['#ff7a00', '#ffd700', '#9d4edd', '#ffffff', '#e63946']
+          });
+          setTimeout(() => {
+            confetti({
+              particleCount: 50,
+              angle: 60,
+              spread: 60,
+              origin: { x: 0.1, y: 0.7 }
+            });
+            confetti({
+              particleCount: 50,
+              angle: 120,
+              spread: 60,
+              origin: { x: 0.9, y: 0.7 }
+            });
+          }, 250);
+        }
+      }
+    }
+
+    /* ============================================================
+       6. APLICACIÓN PRINCIPAL, CONTROLADORES Y EVENTOS
+       ============================================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Elementos del DOM
+      const tvView = document.getElementById('tvView');
+      const mobileView = document.getElementById('mobileView');
+      const adminView = document.getElementById('adminView');
+      const viewTvBtn = document.getElementById('viewTvBtn');
+      const viewMobileBtn = document.getElementById('viewMobileBtn');
+      const viewAdminBtn = document.getElementById('viewAdminBtn');
+
+      const branchSelect = document.getElementById('branchSelect');
+      const tvBranchNameDisplay = document.getElementById('tvBranchNameDisplay');
+      const tvBranchDetailsDisplay = document.getElementById('tvBranchDetailsDisplay');
+      const mobileBranchName = document.getElementById('mobileBranchName');
+      const mobileBranchDetails = document.getElementById('mobileBranchDetails');
+      const modalBranchName = document.getElementById('modalBranchName');
+      const modalBranchDetails = document.getElementById('modalBranchDetails');
+
+      const spinBtnTv = document.getElementById('spinBtnTv');
+      const spinBtnMobile = document.getElementById('spinBtnMobile');
+      const centerLogoBtn = document.getElementById('centerLogoBtn');
+
+      const prizeTitle = document.getElementById('prizeTitle');
+      const prizeSubtitle = document.getElementById('prizeSubtitle');
+      const prizeDisclaimer = document.getElementById('prizeDisclaimer');
+      const tvTicketCode = document.getElementById('tvTicketCode');
+      const downloadVoucherTvBtn = document.getElementById('downloadVoucherTvBtn');
+
+      const mobileStatusBox = document.getElementById('mobileStatusBox');
+      const mobileStatusText = document.getElementById('mobileStatusText');
+      const mobileStatusSub = document.getElementById('mobileStatusSub');
+      const mobileStatusIcon = document.getElementById('mobileStatusIcon');
+      const mobileResultCard = document.getElementById('mobileResultCard');
+      const mobilePrizeValue = document.getElementById('mobilePrizeValue');
+      const mobilePrizeDesc = document.getElementById('mobilePrizeDesc');
+      const mobileTicketCode = document.getElementById('mobileTicketCode');
+      const downloadVoucherMobileBtn = document.getElementById('downloadVoucherMobileBtn');
+      const mobileReturnToTv = document.getElementById('mobileReturnToTv');
+
+      // Elementos del Panel Admin y Caja
+      const adminBranchFilter = document.getElementById('adminBranchFilter');
+      const adminStatusFilter = document.getElementById('adminStatusFilter');
+      const adminSearchInput = document.getElementById('adminSearchInput');
+      const quickRedeemInput = document.getElementById('quickRedeemInput');
+      const quickRedeemBtn = document.getElementById('quickRedeemBtn');
+      const adminTicketsTableBody = document.getElementById('adminTicketsTableBody');
+      const adminTableCount = document.getElementById('adminTableCount');
+      const refreshAdminBtn = document.getElementById('refreshAdminBtn');
+      const exportCsvBtn = document.getElementById('exportCsvBtn');
+      const adminSupabaseBadge = document.getElementById('adminSupabaseBadge');
+
+      const kpiTotalIssued = document.getElementById('kpiTotalIssued');
+      const kpiTotalRedeemed = document.getElementById('kpiTotalRedeemed');
+      const kpiTotalPending = document.getElementById('kpiTotalPending');
+      const kpiConversionRate = document.getElementById('kpiConversionRate');
+
+      // Modales
+      const giantQrModal = document.getElementById('giantQrModal');
+      const openGiantQrBtn = document.getElementById('openGiantQrBtn');
+      const closeGiantQrBtn = document.getElementById('closeGiantQrBtn');
+      const openTestRemoteBtn = document.getElementById('openTestRemoteBtn');
+      const copyRemoteUrlBtn = document.getElementById('copyRemoteUrlBtn');
+      const remoteUrlDisplay = document.getElementById('remoteUrlDisplay');
+
+      const redeemTicketModal = document.getElementById('redeemTicketModal');
+      const openRedeemModalBtn = document.getElementById('openRedeemModalBtn');
+      const closeRedeemModalBtn = document.getElementById('closeRedeemModalBtn');
+      const redeemCodeInput = document.getElementById('redeemCodeInput');
+      const searchTicketBtn = document.getElementById('searchTicketBtn');
+      const redeemBranchSelect = document.getElementById('redeemBranchSelect');
+      const redeemResultContainer = document.getElementById('redeemResultContainer');
+      const goToAdminFromModalBtn = document.getElementById('goToAdminFromModalBtn');
+
+      const sheetsConfigModal = document.getElementById('sheetsConfigModal');
+      const openSheetsModalBtn = document.getElementById('openSheetsModalBtn');
+      const closeSheetsModalBtn = document.getElementById('closeSheetsModalBtn');
+      const supabaseUrlInput = document.getElementById('supabaseUrlInput');
+      const sheetsApiUrlInput = document.getElementById('sheetsApiUrlInput');
+      const saveSheetsUrlBtn = document.getElementById('saveSheetsUrlBtn');
+      const copySqlSetupBtn = document.getElementById('copySqlSetupBtn');
+      const sheetsConnStatus = document.getElementById('sheetsConnStatus');
+
+      // Instancias y Estado
+      let roulette = null;
+      let sync = null;
+      let lastGeneratedTicket = {
+        codigo: 'HW-CENTRAL-00000',
+        estado: 'PENDIENTE',
+        fechaEmision: new Date().toLocaleString('es-AR'),
+        branchId: 'suc_01',
+        branchName: 'Confort Central',
+        prize: '$10.000',
+        prizeSubtitle: 'En compras superiores a $100.000. Consultá cómo canjearlo.',
+        prizeDisclaimer: 'Premio de $10.000 válido en compras superiores a $100.000.'
+      };
+
+      // Cargar opciones de sucursales en selectores
+      Object.keys(BRANCHES).forEach(key => {
+        const opt1 = document.createElement('option');
+        opt1.value = key;
+        opt1.className = 'bg-slate-900';
+        opt1.innerText = `${BRANCHES[key].name} (${BRANCHES[key].address})`;
+        redeemBranchSelect.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = key;
+        opt2.className = 'bg-slate-900';
+        opt2.innerText = `🏪 ${BRANCHES[key].name} (${BRANCHES[key].address})`;
+        adminBranchFilter.appendChild(opt2);
+      });
+
+      // Cargar configuración Supabase
+      if (supabaseUrlInput) supabaseUrlInput.value = ticketSystem.supabaseUrl;
+      if (sheetsApiUrlInput) sheetsApiUrlInput.value = ticketSystem.supabaseKey;
+      updateSupabaseStatusBadge();
+
+      // Leer parámetros URL (?mode=CLIENT&branch=suc_XX&qr=QR-XXXX o ?mode=ADMIN)
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialBranch = urlParams.get('branch') || 'suc_01';
+      const initialMode = (urlParams.get('mode') || '').toUpperCase();
+      const clientQrToken = (urlParams.get('qr') || '').trim();
+      const isClientQrMode = (initialMode === 'REMOTE' || initialMode === 'MOBILE' || initialMode === 'CLIENT');
+      let clientSpinLocked = false;
+
+      // Token único para cada QR en pantalla (Límite de 1 giro por QR)
+      let activeQrToken = localStorage.getItem('hw_active_qr_token') || ('QR-' + Math.random().toString(36).slice(2, 8).toUpperCase());
+      localStorage.setItem('hw_active_qr_token', activeQrToken);
+
+      function updateHostQrBadge(used) {
+        const badge = document.getElementById('qrStatusBadgeMini');
+        if (!badge) return;
+        if (used) {
+          badge.className = "text-[10px] bg-red-600 text-white font-extrabold px-2 py-0.5 rounded uppercase";
+          badge.innerText = "🔒 QR Usado (1/1)";
+        } else {
+          badge.className = "text-[10px] bg-emerald-600 text-white font-extrabold px-2 py-0.5 rounded uppercase";
+          badge.innerText = "🟢 1 Uso Disponible";
+        }
+      }
+
+      function createNewQrToken() {
+        activeQrToken = 'QR-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+        try { localStorage.setItem('hw_active_qr_token', activeQrToken); } catch (e) {}
+        updateHostQrBadge(false);
+        generateQrCodes(branchSelect.value);
+      }
+
+      const refreshQrTokenBtn = document.getElementById('refreshQrTokenBtn');
+      const refreshQrTokenModalBtn = document.getElementById('refreshQrTokenModalBtn');
+      if (refreshQrTokenBtn) refreshQrTokenBtn.addEventListener('click', createNewQrToken);
+      if (refreshQrTokenModalBtn) refreshQrTokenModalBtn.addEventListener('click', createNewQrToken);
+
+      function lockClientSpinUI(savedTicket) {
+        clientSpinLocked = true;
+        const prizeResultSection = document.getElementById('prizeResultSection');
+        if (prizeResultSection) prizeResultSection.classList.remove('hidden');
+        const mobileClientSpinBadge = document.getElementById('mobileClientSpinBadge');
+        if (mobileClientSpinBadge) {
+          mobileClientSpinBadge.className = "shrink-0 text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40";
+          mobileClientSpinBadge.innerText = "🔒 Giro Utilizado (1/1)";
+        }
+        if (savedTicket) {
+          lastGeneratedTicket = savedTicket;
+          if (prizeTitle) prizeTitle.innerText = savedTicket.prize || '$10.000';
+          if (prizeSubtitle) prizeSubtitle.innerText = savedTicket.prizeSubtitle || '';
+          if (prizeDisclaimer) prizeDisclaimer.innerText = savedTicket.prizeDisclaimer || '';
+          if (tvTicketCode) tvTicketCode.innerText = savedTicket.codigo || 'HW-CENTRAL-00000';
+        }
+        if (spinBtnTv) {
+          spinBtnTv.disabled = true;
+          spinBtnTv.className = "w-full py-3.5 px-4 rounded-2xl font-black text-amber-200 bg-purple-950/90 border-2 border-amber-500/50 text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 opacity-90 cursor-not-allowed shadow-lg";
+          spinBtnTv.innerHTML = `<i class="fa-solid fa-lock text-amber-400"></i><span>YA UTILIZASTE TU GIRO (LÍMITE 1 VEZ)</span>`;
+        }
+        if (centerLogoBtn) {
+          centerLogoBtn.classList.add('pointer-events-none', 'opacity-60');
+        }
+        if (spinBtnMobile) {
+          spinBtnMobile.disabled = true;
+        }
+      }
+
+      if (BRANCHES[initialBranch]) {
+        branchSelect.value = initialBranch;
+        redeemBranchSelect.value = initialBranch;
+      }
+
+      // 1. Inicializar la Ruleta en Canvas
+      roulette = new RouletteWheel('rouletteCanvas', async (winningSegment, forcedTicket, isRemoteMirror) => {
+        const currentBranchId = branchSelect.value;
+        const currentBranch = BRANCHES[currentBranchId] || { name: 'Confort Central', code: 'CENTRAL' };
+
+        const newTicket = forcedTicket || {
+          codigo: ticketSystem.generateCode(currentBranchId),
+          estado: 'PENDIENTE',
+          fechaEmision: new Date().toLocaleString('es-AR'),
+          branchId: currentBranchId,
+          branchName: currentBranch.name,
+          prize: winningSegment.prizeTitle,
+          prizeSubtitle: winningSegment.prizeSubtitle,
+          prizeDisclaimer: winningSegment.prizeDisclaimer,
+          qrToken: isClientQrMode ? (clientQrToken || 'DEVICE-SINGLE') : null
+        };
+
+        lastGeneratedTicket = newTicket;
+
+        // Solo quien originó el giro registra el voucher para evitar duplicados
+        if (!isRemoteMirror) {
+          await ticketSystem.registerTicket(newTicket);
+          if (sync) {
+            sync.sendResult(winningSegment, newTicket);
+          }
+        }
+
+        // Actualizar UI en TV y Móvil
+        updatePrizeDisplay(winningSegment);
+        tvTicketCode.innerText = newTicket.codigo;
+        updateMobileResultUI(winningSegment, newTicket);
+
+        if (isClientQrMode) {
+          // Bloquear definitivamente para que el cliente que escaneó el QR solo pueda girar 1 única vez
+          try {
+            const storageKey = clientQrToken ? `hw_qr_ticket_${clientQrToken}` : 'hw_client_single_spin_ticket';
+            localStorage.setItem(storageKey, JSON.stringify(newTicket));
+            localStorage.setItem('hw_client_single_spin_ticket', JSON.stringify(newTicket));
+            document.cookie = "hw_client_spun=1; max-age=31536000; path=/";
+            document.cookie = `hw_qr_spun_${clientQrToken || 'default'}=1; max-age=31536000; path=/`;
+          } catch (e) {}
+          lockClientSpinUI(newTicket);
+          setTimeout(() => {
+            const prizeResultSection = document.getElementById('prizeResultSection');
+            if (prizeResultSection && window.innerWidth < 1024) {
+              prizeResultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          }, 250);
+        } else {
+          spinBtnTv.disabled = false;
+          spinBtnMobile.disabled = false;
+          if (newTicket && newTicket.qrToken && newTicket.qrToken === activeQrToken) {
+            updateHostQrBadge(true);
+          }
+        }
+      });
+
+      // 2. Inicializar Sincronizador Multicanal
+      sync = new SyncManager(
+        (remoteWinningIndex, remoteTicket) => {
+          // Si este celular ya utilizó su único giro, no permitir que giros ajenos sobrescriban su premio en pantalla
+          if (isClientQrMode && clientSpinLocked) return;
+          if (!isClientQrMode && remoteTicket && remoteTicket.qrToken === activeQrToken) {
+            updateHostQrBadge(true);
+          }
+          if (!roulette.isSpinning) {
+            spinBtnTv.disabled = true;
+            spinBtnMobile.disabled = true;
+            updateMobileSpinningUI();
+            if (remoteWinningIndex !== null && remoteWinningIndex !== undefined && remoteTicket) {
+              roulette.spin(remoteWinningIndex, remoteTicket, true);
+            } else {
+              roulette.spin();
+            }
+          }
+        },
+        (winningSegment, ticket) => {
+          if (isClientQrMode && clientSpinLocked) return;
+          if (ticket) {
+            lastGeneratedTicket = ticket;
+            tvTicketCode.innerText = ticket.codigo;
+          }
+          if (winningSegment) {
+            updatePrizeDisplay(winningSegment);
+          }
+          updateMobileResultUI(winningSegment, ticket);
+          if (isClientQrMode) {
+            lockClientSpinUI(ticket);
+          } else {
+            spinBtnMobile.disabled = false;
+            spinBtnTv.disabled = false;
+          }
+        }
+      );
+
+      // Escuchar cambios en la base de datos para refrescar el Admin en vivo
+      ticketSystem.onChange(() => {
+        if (!adminView.classList.contains('hidden')) {
+          renderAdminDashboard();
+        }
+      });
+
+      if (isClientQrMode) {
+        // Cuando el cliente escanea el QR con su celular (con 4G/5G sin Wi-Fi), abre LA RULETA adaptada a Mobile y oculta los controles internos de Admin
+        const mainAdminHeader = document.getElementById('mainAdminHeader');
+        const bottomQrCard = document.getElementById('bottomQrCard');
+        const mobileClientTopBanner = document.getElementById('mobileClientTopBanner');
+        const prizeResultSection = document.getElementById('prizeResultSection');
+        if (mainAdminHeader) mainAdminHeader.classList.add('hidden');
+        if (bottomQrCard) bottomQrCard.classList.add('hidden');
+        if (mobileClientTopBanner) mobileClientTopBanner.classList.remove('hidden');
+        if (prizeResultSection) prizeResultSection.classList.add('hidden');
+        switchView('TV');
+
+        // 1) Verificar en el navegador si este cliente/celular ya utilizó su único giro permitido
+        try {
+          const storageKey = clientQrToken ? `hw_qr_ticket_${clientQrToken}` : 'hw_client_single_spin_ticket';
+          const prevTicketRaw = localStorage.getItem('hw_client_single_spin_ticket') || localStorage.getItem(storageKey);
+          const hasSpunCookie = document.cookie.includes('hw_client_spun=1') || document.cookie.includes(`hw_qr_spun_${clientQrToken || 'default'}=1`);
+          if (prevTicketRaw || hasSpunCookie) {
+            const parsedPrev = prevTicketRaw ? JSON.parse(prevTicketRaw) : null;
+            lockClientSpinUI(parsedPrev);
+          }
+        } catch (e) {}
+
+        // 2) Verificar también en la base de datos si este QR ya fue utilizado (por si abren en incógnito)
+        if (clientQrToken) {
+          ticketSystem.getAllTickets().then(tickets => {
+            const usedTicket = (tickets || []).find(t => t.qrToken === clientQrToken);
+            if (usedTicket) {
+              lockClientSpinUI(usedTicket);
+            }
+          }).catch(() => {});
+        }
+      } else if (initialMode === 'ADMIN') {
+        switchView('ADMIN');
+      } else {
+        switchView('TV');
+      }
+
+      /* ============================================================
+         ACCIONES Y DISPARADORES DE EVENTOS
+         ============================================================ */
+
+      const triggerTvSpin = () => {
+        sound.init();
+        if (roulette.isSpinning) return;
+        if (isClientQrMode && clientSpinLocked) {
+          alert('🔒 Ya utilizaste tu giro de Halloween (límite 1 vez por QR). Descargá tu voucher en pantalla y presentalo en caja.');
+          return;
+        }
+        spinBtnTv.disabled = true;
+        spinBtnMobile.disabled = true;
+
+        // Pre-calcular el premio (25% prob c/u) y el código de voucher para sincronizar Celular y TV al 100%
+        const winningIndex = Math.floor(Math.random() * WHEEL_SEGMENTS.length);
+        const winningSegment = WHEEL_SEGMENTS[winningIndex];
+        const currentBranchId = branchSelect.value;
+        const currentBranch = BRANCHES[currentBranchId] || { name: 'Confort Central', code: 'CENTRAL' };
+
+        const preTicket = {
+          codigo: ticketSystem.generateCode(currentBranchId),
+          estado: 'PENDIENTE',
+          fechaEmision: new Date().toLocaleString('es-AR'),
+          branchId: currentBranchId,
+          branchName: currentBranch.name,
+          prize: winningSegment.prizeTitle,
+          prizeSubtitle: winningSegment.prizeSubtitle,
+          prizeDisclaimer: winningSegment.prizeDisclaimer,
+          qrToken: isClientQrMode ? (clientQrToken || 'DEVICE-SINGLE') : null
+        };
+
+        if (isClientQrMode) {
+          clientSpinLocked = true;
+          try {
+            const storageKey = clientQrToken ? `hw_qr_ticket_${clientQrToken}` : 'hw_client_single_spin_ticket';
+            localStorage.setItem(storageKey, JSON.stringify(preTicket));
+            localStorage.setItem('hw_client_single_spin_ticket', JSON.stringify(preTicket));
+            document.cookie = "hw_client_spun=1; max-age=31536000; path=/";
+            document.cookie = `hw_qr_spun_${clientQrToken || 'default'}=1; max-age=31536000; path=/`;
+          } catch (e) {}
+        }
+
+        sync.sendSpin(winningIndex, preTicket, preTicket.qrToken);
+        roulette.spin(winningIndex, preTicket, false);
+      };
+
+      spinBtnTv.addEventListener('click', triggerTvSpin);
+      centerLogoBtn.addEventListener('click', triggerTvSpin);
+
+      spinBtnMobile.addEventListener('click', () => {
+        sound.init();
+        if (roulette.isSpinning) return;
+        spinBtnMobile.disabled = true;
+        updateMobileSpinningUI();
+        if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+        sync.sendSpin();
+
+        // Si la sucursal solo usa el QR impreso sin una TV encendida, el celular ejecuta el giro autónomamente y guarda en Supabase
+        setTimeout(() => {
+          if (!sync.hostAckReceived && !roulette.isSpinning) {
+            roulette.spin();
+          }
+        }, 350);
+      });
+
+      // Descarga de Voucher en PNG (TV y Móvil)
+      if (downloadVoucherTvBtn) {
+        downloadVoucherTvBtn.addEventListener('click', () => {
+          VoucherGenerator.downloadPNG(lastGeneratedTicket);
+        });
+      }
+      if (downloadVoucherMobileBtn) {
+        downloadVoucherMobileBtn.addEventListener('click', () => {
+          VoucherGenerator.downloadPNG(lastGeneratedTicket);
+        });
+      }
+
+      branchSelect.addEventListener('change', (e) => {
+        const newBranch = e.target.value;
+        setBranch(newBranch);
+      });
+
+      viewTvBtn.addEventListener('click', () => switchView('TV'));
+      viewMobileBtn.addEventListener('click', () => switchView('MOBILE'));
+      viewAdminBtn.addEventListener('click', () => switchView('ADMIN'));
+      mobileReturnToTv.addEventListener('click', () => switchView('TV'));
+
+      if (goToAdminFromModalBtn) {
+        goToAdminFromModalBtn.addEventListener('click', () => {
+          redeemTicketModal.classList.add('hidden');
+          switchView('ADMIN');
+        });
+      }
+
+      // Eventos del Panel Admin y Caja por Sucursal
+      adminBranchFilter.addEventListener('change', () => renderAdminDashboard());
+      adminStatusFilter.addEventListener('change', () => renderAdminDashboard());
+      adminSearchInput.addEventListener('input', () => renderAdminDashboard());
+      refreshAdminBtn.addEventListener('click', () => renderAdminDashboard());
+
+      quickRedeemBtn.addEventListener('click', async () => {
+        const code = quickRedeemInput.value.trim().toUpperCase();
+        if (!code) {
+          alert('Ingresa o pega el código del voucher del cliente.');
+          return;
+        }
+        const activeBranchKey = (adminBranchFilter.value !== 'ALL') ? adminBranchFilter.value : branchSelect.value;
+        const activeBranchName = (BRANCHES[activeBranchKey] || { name: 'Confort Central' }).name;
+
+        quickRedeemBtn.disabled = true;
+        const res = await ticketSystem.redeemTicket(code, activeBranchName, 'Canje directo en Caja');
+        quickRedeemBtn.disabled = false;
+
+        if (res.success) {
+          quickRedeemInput.value = '';
+          alert(`✅ ${res.message}`);
+          renderAdminDashboard();
+        } else {
+          alert(`⚠️ ${res.message}`);
+        }
+      });
+
+      exportCsvBtn.addEventListener('click', async () => {
+        const all = await ticketSystem.getAllTickets();
+        if (!all.length) {
+          alert('No hay registros para exportar.');
+          return;
+        }
+        const headers = ['CODIGO', 'ESTADO', 'PREMIO', 'SUCURSAL_ORIGEN', 'FECHA_EMISION', 'SUCURSAL_CANJE', 'FECHA_CANJE', 'NOTAS'];
+        const rows = all.map(t => [
+          t.codigo,
+          t.estado,
+          `"${(t.prize || '').replace(/"/g, '""')}"`,
+          `"${(t.branchName || '').replace(/"/g, '""')}"`,
+          `"${t.fechaEmision || ''}"`,
+          `"${(t.sucursalCanje || '').replace(/"/g, '""')}"`,
+          `"${t.fechaCanje || ''}"`,
+          `"${(t.cajeroNotas || '').replace(/"/g, '""')}"`
+        ]);
+        const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement('a');
+        link.setAttribute('href', encodedUri);
+        link.setAttribute('download', `Vouchers_Confort_Halloween_${new Date().toISOString().slice(0,10)}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+
+      // Modales QR
+      openGiantQrBtn.addEventListener('click', () => giantQrModal.classList.remove('hidden'));
+      closeGiantQrBtn.addEventListener('click', () => giantQrModal.classList.add('hidden'));
+      giantQrModal.addEventListener('click', (e) => {
+        if (e.target === giantQrModal) giantQrModal.classList.add('hidden');
+      });
+
+      openTestRemoteBtn.addEventListener('click', () => {
+        const url = getRemoteUrl(branchSelect.value);
+        window.open(url, '_blank', 'width=420,height=750');
+      });
+
+      copyRemoteUrlBtn.addEventListener('click', () => {
+        const url = getRemoteUrl(branchSelect.value);
+        navigator.clipboard.writeText(url).then(() => {
+          copyRemoteUrlBtn.innerText = '¡Copiado!';
+          setTimeout(() => { copyRemoteUrlBtn.innerText = 'Copiar Link'; }, 2000);
+        }).catch(() => prompt('Copia esta URL:', url));
+      });
+
+      const downloadBranchQrPosterBtn = document.getElementById('downloadBranchQrPosterBtn');
+      if (downloadBranchQrPosterBtn) {
+        downloadBranchQrPosterBtn.addEventListener('click', () => {
+          const branchId = branchSelect.value;
+          const branch = BRANCHES[branchId] || { name: 'Confort Central', address: '', phone: '', code: 'CONFORT' };
+          const qrCanvas = document.querySelector('#giantQrContainer canvas');
+          const qrImg = document.querySelector('#giantQrContainer img');
+
+          const poster = document.createElement('canvas');
+          poster.width = 800;
+          poster.height = 1100;
+          const ctx = poster.getContext('2d');
+
+          // Fondo Halloween
+          const bgGrad = ctx.createLinearGradient(0, 0, 0, poster.height);
+          bgGrad.addColorStop(0, '#1e0538');
+          bgGrad.addColorStop(0.5, '#110224');
+          bgGrad.addColorStop(1, '#260845');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, poster.width, poster.height);
+
+          // Marco exterior naranja/dorado
+          ctx.strokeStyle = '#ff8c00';
+          ctx.lineWidth = 10;
+          ctx.strokeRect(24, 24, poster.width - 48, poster.height - 48);
+
+          ctx.strokeStyle = '#ffd700';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(38, 38, poster.width - 76, poster.height - 76);
+
+          // Encabezado
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#ff9900';
+          ctx.font = '900 30px Montserrat, sans-serif';
+          ctx.fillText('🎃 CONFORT ACUARIO • ESPECIAL HALLOWEEN 🎃', poster.width / 2, 105);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 54px Montserrat, sans-serif';
+          ctx.fillText('¡ESCANEÁ, GIRÁ Y GANÁ!', poster.width / 2, 175);
+
+          ctx.fillStyle = '#d8b4fe';
+          ctx.font = 'bold 24px Montserrat, sans-serif';
+          ctx.fillText('Premios de hasta $100.000 y descuentos en el acto', poster.width / 2, 220);
+
+          // Caja Blanca del QR
+          const qrBoxSize = 440;
+          const qrBoxX = (poster.width - qrBoxSize) / 2;
+          const qrBoxY = 260;
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.roundRect(qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 28);
+          ctx.fill();
+          ctx.lineWidth = 8;
+          ctx.strokeStyle = '#ff9900';
+          ctx.stroke();
+
+          const drawFinalPoster = (sourceEl) => {
+            if (sourceEl) {
+              ctx.drawImage(sourceEl, qrBoxX + 35, qrBoxY + 35, qrBoxSize - 70, qrBoxSize - 70);
+            }
+
+            // Datos de la Sucursal Exclusiva
+            ctx.fillStyle = '#ffd700';
+            ctx.font = '900 40px Montserrat, sans-serif';
+            ctx.fillText(branch.name.toUpperCase(), poster.width / 2, 765);
+
+            ctx.fillStyle = '#e9d5ff';
+            ctx.font = 'bold 24px Montserrat, sans-serif';
+            ctx.fillText(`${branch.address}  •  Tel: ${branch.phone}`, poster.width / 2, 808);
+
+            // Pasos
+            ctx.fillStyle = 'rgba(255, 140, 0, 0.15)';
+            ctx.beginPath();
+            ctx.roundRect(70, 850, poster.width - 140, 140, 20);
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = 'rgba(255, 180, 0, 0.5)';
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 23px Montserrat, sans-serif';
+            ctx.fillText('1. Escaneá el código QR con la cámara de tu celular', poster.width / 2, 892);
+            ctx.fillText('2. Presioná el botón para hacer girar la ruleta', poster.width / 2, 930);
+            ctx.fillText('3. Descargá tu Voucher y mostralo en Caja para tu descuento', poster.width / 2, 968);
+
+            ctx.fillStyle = '#a855f7';
+            ctx.font = '600 16px monospace';
+            ctx.fillText(`QR Exclusivo Sucursal: ${branch.code} (${getRemoteUrl(branchId)})`, poster.width / 2, 1040);
+
+            const link = document.createElement('a');
+            link.download = `Cartel-QR-${branch.code}-${branch.name.replace(/\s+/g, '-')}.png`;
+            link.href = poster.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+          };
+
+          if (qrCanvas) {
+            drawFinalPoster(qrCanvas);
+          } else if (qrImg && qrImg.complete) {
+            drawFinalPoster(qrImg);
+          } else if (qrImg) {
+            qrImg.onload = () => drawFinalPoster(qrImg);
+          }
+        });
+      }
+
+      // Modal Canjear Voucher Rápido
+      openRedeemModalBtn.addEventListener('click', () => {
+        redeemTicketModal.classList.remove('hidden');
+        redeemBranchSelect.value = branchSelect.value;
+        redeemCodeInput.focus();
+      });
+      closeRedeemModalBtn.addEventListener('click', () => redeemTicketModal.classList.add('hidden'));
+      redeemTicketModal.addEventListener('click', (e) => {
+        if (e.target === redeemTicketModal) redeemTicketModal.classList.add('hidden');
+      });
+
+      // Modal Configurar Supabase
+      openSheetsModalBtn.addEventListener('click', () => sheetsConfigModal.classList.remove('hidden'));
+      closeSheetsModalBtn.addEventListener('click', () => sheetsConfigModal.classList.add('hidden'));
+      sheetsConfigModal.addEventListener('click', (e) => {
+        if (e.target === sheetsConfigModal) sheetsConfigModal.classList.add('hidden');
+      });
+
+      saveSheetsUrlBtn.addEventListener('click', () => {
+        const url = supabaseUrlInput ? supabaseUrlInput.value.trim() : DEFAULT_SUPABASE_URL;
+        const key = sheetsApiUrlInput.value.trim();
+        ticketSystem.setCredentials(url, key);
+        updateSupabaseStatusBadge();
+        sheetsConnStatus.innerHTML = `<span class="text-emerald-400 font-bold">¡Configuración de Supabase guardada!</span>`;
+        setTimeout(() => sheetsConfigModal.classList.add('hidden'), 1200);
+      });
+
+      if (copySqlSetupBtn) {
+        copySqlSetupBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(SUPABASE_SQL_SETUP).then(() => {
+            copySqlSetupBtn.innerHTML = `<i class="fa-solid fa-check"></i><span>¡SQL Copiado!</span>`;
+            setTimeout(() => {
+              copySqlSetupBtn.innerHTML = `<i class="fa-solid fa-code"></i><span>Copiar SQL</span>`;
+            }, 2500);
+          });
+        });
+      }
+
+      // Lógica de Consulta y Canje en el Modal Rápido
+      searchTicketBtn.addEventListener('click', async () => {
+        const code = redeemCodeInput.value.trim();
+        if (!code) {
+          alert('Por favor, ingresa el código del voucher.');
+          return;
+        }
+
+        searchTicketBtn.disabled = true;
+        searchTicketBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+        redeemResultContainer.classList.remove('hidden');
+        redeemResultContainer.innerHTML = `<div class="text-center py-4 text-purple-200"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Consultando en Base de Datos...</div>`;
+
+        const res = await ticketSystem.queryTicket(code);
+        searchTicketBtn.disabled = false;
+        searchTicketBtn.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i><span>Consultar</span>`;
+
+        if (!res.found) {
+          redeemResultContainer.className = "mt-4 p-4 rounded-2xl border border-red-500/50 bg-red-950/40 text-center text-xs animate-fade-in";
+          redeemResultContainer.innerHTML = `
+            <div class="text-red-400 font-bold text-sm mb-1"><i class="fa-solid fa-circle-xmark mr-1"></i> VOUCHER NO ENCONTRADO</div>
+            <p class="text-purple-200">El código <code class="text-amber-300 font-mono font-bold">${code}</code> no existe en la base de datos.</p>
+          `;
+          return;
+        }
+
+        const ticket = res.ticket;
+        const isRedeemed = (ticket.estado === 'CANJEADO');
+
+        if (isRedeemed) {
+          redeemResultContainer.className = "mt-4 p-4 rounded-2xl border border-red-500 bg-red-950/70 text-left text-xs animate-fade-in shadow-xl";
+          redeemResultContainer.innerHTML = `
+            <div class="flex items-center gap-2 text-red-400 font-black text-sm mb-2">
+              <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+              <span>¡ALERTA! ESTE VOUCHER YA FUE CANJEADO</span>
+            </div>
+            <div class="space-y-1 text-purple-200 border-t border-red-800/60 pt-2">
+              <div><b>Premio:</b> <span class="text-amber-300 font-bold">${ticket.premio}</span></div>
+              <div><b>Fecha Canje:</b> ${ticket.fechaCanje || 'Registrado'}</div>
+              <div><b>Sucursal de Canje:</b> ${ticket.sucursalCanje || 'Local'}</div>
+              <div><b>Emitido en:</b> ${ticket.sucursalEmision || ''}</div>
+            </div>
+          `;
+        } else {
+          redeemResultContainer.className = "mt-4 p-4 rounded-2xl border border-emerald-500/60 bg-emerald-950/50 text-left text-xs animate-fade-in shadow-xl";
+          redeemResultContainer.innerHTML = `
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-emerald-400 font-black text-sm flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>VOUCHER VÁLIDO PENDIENTE DE CANJE</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold text-[10px] border border-amber-500/30">PENDIENTE</span>
+            </div>
+            <div class="space-y-1 text-purple-200 border-t border-emerald-800/50 pt-2 mb-3">
+              <div><b>Código:</b> <span class="text-amber-300 font-mono font-black">${ticket.codigo}</span></div>
+              <div><b>Premio:</b> <span class="text-amber-300 font-extrabold text-sm">${ticket.premio}</span></div>
+              <div><b>Emitido en:</b> ${ticket.sucursalEmision} (${ticket.fechaEmision})</div>
+            </div>
+            <div class="mb-3">
+              <label class="block text-[11px] font-bold text-purple-200 mb-1">Notas / N° Factura (Opcional):</label>
+              <input type="text" id="redeemNotesInput" placeholder="Ej: Factura B-00129 / Vendedor Juan" class="w-full bg-black/60 border border-purple-700 rounded-xl px-3 py-1.5 text-white text-xs focus:outline-none" />
+            </div>
+            <button id="confirmRedeemBtn" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-black font-black uppercase tracking-wider rounded-xl text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-stamp"></i>
+              <span>CONFIRMAR CANJE DE ESTE PREMIO</span>
+            </button>
+          `;
+
+          document.getElementById('confirmRedeemBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('confirmRedeemBtn');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Registrando Canje...`;
+
+            const branchSelectedObj = BRANCHES[redeemBranchSelect.value] || { name: 'Local' };
+            const notes = document.getElementById('redeemNotesInput').value;
+
+            await ticketSystem.redeemTicket(ticket.codigo, branchSelectedObj.name, notes);
+
+            btn.disabled = false;
+            redeemResultContainer.className = "mt-4 p-4 rounded-2xl border border-emerald-400 bg-emerald-950/80 text-center text-xs animate-fade-in";
+            redeemResultContainer.innerHTML = `
+              <div class="text-emerald-400 font-black text-base mb-1">🎉 ¡CANJE CONFIRMADO CON ÉXITO!</div>
+              <p class="text-white">El voucher <code class="text-amber-300 font-bold">${ticket.codigo}</code> ha sido marcado como <b>CANJEADO</b> en el sistema.</p>
+            `;
+            renderAdminDashboard();
+          });
+        }
+      });
+
+      /* ============================================================
+         RENDERIZADO DEL PANEL ADMIN CENTRAL Y CAJA POR SUCURSAL
+         ============================================================ */
+      async function renderAdminDashboard() {
+        const allTickets = await ticketSystem.getAllTickets();
+        const branchFilterVal = adminBranchFilter.value;
+        const statusFilterVal = adminStatusFilter.value;
+        const searchVal = (adminSearchInput.value || '').trim().toUpperCase();
+
+        // Filtrar por sucursal para las métricas de la vista seleccionada
+        const branchTickets = allTickets.filter(t => {
+          if (branchFilterVal === 'ALL') return true;
+          return t.branchId === branchFilterVal;
+        });
+
+        const totalIssued = branchTickets.length;
+        const totalRedeemed = branchTickets.filter(t => t.estado === 'CANJEADO').length;
+        const totalPending = totalIssued - totalRedeemed;
+        const convRate = totalIssued > 0 ? ((totalRedeemed / totalIssued) * 100).toFixed(1) + '%' : '0%';
+
+        kpiTotalIssued.innerText = totalIssued;
+        kpiTotalRedeemed.innerText = totalRedeemed;
+        kpiTotalPending.innerText = totalPending;
+        kpiConversionRate.innerText = convRate;
+
+        // Aplicar filtro de estado y búsqueda
+        const filtered = branchTickets.filter(t => {
+          if (statusFilterVal !== 'ALL' && t.estado !== statusFilterVal) return false;
+          if (searchVal) {
+            const matchCode = (t.codigo || '').toUpperCase().includes(searchVal);
+            const matchPrize = (t.prize || '').toUpperCase().includes(searchVal);
+            const matchBranch = (t.branchName || '').toUpperCase().includes(searchVal);
+            return matchCode || matchPrize || matchBranch;
+          }
+          return true;
+        });
+
+        adminTableCount.innerText = `Mostrando ${filtered.length} de ${totalIssued} vouchers`;
+
+        if (filtered.length === 0) {
+          adminTicketsTableBody.innerHTML = `
+            <tr>
+              <td colspan="7" class="py-10 text-center text-purple-300/70">
+                <i class="fa-solid fa-ticket text-3xl mb-2 block text-purple-500/50"></i>
+                No hay vouchers registrados con los filtros seleccionados. ¡Gira la ruleta para generar el primero!
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        adminTicketsTableBody.innerHTML = filtered.map(t => {
+          const isRedeemed = t.estado === 'CANJEADO';
+          const statusBadge = isRedeemed
+            ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-extrabold text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> CANJEADO</span>`
+            : `<span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-extrabold text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-clock"></i> PENDIENTE</span>`;
+
+          const redeemDetails = isRedeemed
+            ? `<div class="text-emerald-300 font-semibold">${t.sucursalCanje || t.branchName}</div><div class="text-[10px] text-purple-300">${t.fechaCanje || ''} ${t.cajeroNotas ? '• ' + t.cajeroNotas : ''}</div>`
+            : `<span class="text-purple-400/60 italic">Sin canjear aún</span>`;
+
+          return `
+            <tr class="hover:bg-purple-900/30 transition">
+              <td class="py-3 px-4 font-mono font-black text-amber-300 text-xs sm:text-sm">${t.codigo}</td>
+              <td class="py-3 px-4">${statusBadge}</td>
+              <td class="py-3 px-4">
+                <div class="font-extrabold text-white text-xs sm:text-sm">${t.prize}</div>
+                <div class="text-[10px] text-purple-300 truncate max-w-[200px]">${t.prizeSubtitle || ''}</div>
+              </td>
+              <td class="py-3 px-4 font-semibold text-purple-200">${t.branchName}</td>
+              <td class="py-3 px-4 text-purple-300 text-[11px]">${t.fechaEmision || ''}</td>
+              <td class="py-3 px-4 text-[11px]">${redeemDetails}</td>
+              <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+                ${!isRedeemed ? `
+                  <button data-redeem-code="${t.codigo}" class="btn-row-redeem px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] shadow transition inline-flex items-center gap-1">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Canjear</span>
+                  </button>
+                ` : ''}
+                <button data-voucher-code="${t.codigo}" class="btn-row-voucher px-2.5 py-1.5 rounded-lg bg-purple-800 hover:bg-purple-700 text-amber-300 border border-amber-500/30 font-bold text-[11px] transition inline-flex items-center gap-1" title="Descargar Voucher PNG">
+                  <i class="fa-solid fa-download"></i>
+                  <span>Voucher</span>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Asignar eventos a los botones "Canjear" de cada fila
+        adminTicketsTableBody.querySelectorAll('.btn-row-redeem').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const code = btn.getAttribute('data-redeem-code');
+            const activeBranchKey = (adminBranchFilter.value !== 'ALL') ? adminBranchFilter.value : branchSelect.value;
+            const activeBranchName = (BRANCHES[activeBranchKey] || { name: 'Confort Central' }).name;
+            const nota = prompt(`Confirmar canje del voucher ${code} en ${activeBranchName}.\nOpcional: Ingresa N° de factura o nombre de cajero:`, 'Canjeado en local');
+            if (nota === null) return; // Cancelado
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+            await ticketSystem.redeemTicket(code, activeBranchName, nota || 'Canjeado en local');
+            renderAdminDashboard();
+          });
+        });
+
+        // Asignar eventos a los botones "Descargar Voucher" de cada fila
+        adminTicketsTableBody.querySelectorAll('.btn-row-voucher').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const code = btn.getAttribute('data-voucher-code');
+            const found = allTickets.find(item => item.codigo === code);
+            if (found) {
+              VoucherGenerator.downloadPNG(found);
+            }
+          });
+        });
+      }
+
+      /* ============================================================
+         FUNCIONES DE UTILIDAD Y ACTUALIZACIÓN DE UI
+         ============================================================ */
+
+      function setBranch(branchId) {
+        const branchInfo = BRANCHES[branchId] || { name: branchId, address: '', phone: '' };
+        const branchName = branchInfo.name || branchId;
+        const branchDetails = branchInfo.address ? `${branchInfo.address} • Tel: ${branchInfo.phone}` : '';
+
+        if (tvBranchNameDisplay) tvBranchNameDisplay.innerText = branchName;
+        if (tvBranchDetailsDisplay) tvBranchDetailsDisplay.innerText = branchDetails;
+        const mobileClientTopBranch = document.getElementById('mobileClientTopBranch');
+        if (mobileClientTopBranch) mobileClientTopBranch.innerText = branchName;
+
+        if (mobileBranchName) mobileBranchName.innerText = branchName;
+        if (mobileBranchDetails) mobileBranchDetails.innerText = branchDetails;
+
+        if (modalBranchName) modalBranchName.innerText = branchName;
+        if (modalBranchDetails) modalBranchDetails.innerText = branchDetails;
+
+        sync.init(branchId, !mobileView.classList.contains('hidden') ? false : true);
+        generateQrCodes(branchId);
+      }
+
+      function switchView(mode) {
+        const inactiveClass = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 text-purple-300 hover:text-white";
+        const activeClass = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 bg-orange-600 text-white shadow-md";
+
+        tvView.classList.add('hidden');
+        mobileView.classList.add('hidden');
+        adminView.classList.add('hidden');
+
+        viewTvBtn.className = inactiveClass;
+        viewMobileBtn.className = inactiveClass;
+        viewAdminBtn.className = inactiveClass;
+
+        if (mode === 'MOBILE') {
+          mobileView.classList.remove('hidden');
+          viewMobileBtn.className = activeClass;
+        } else if (mode === 'ADMIN') {
+          adminView.classList.remove('hidden');
+          viewAdminBtn.className = activeClass;
+          renderAdminDashboard();
+        } else {
+          tvView.classList.remove('hidden');
+          viewTvBtn.className = activeClass;
+          setTimeout(() => {
+            roulette.initCanvasSize();
+            roulette.draw();
+          }, 100);
+        }
+        setBranch(branchSelect.value);
+      }
+
+      function updatePrizeDisplay(segment) {
+        prizeTitle.innerText = segment.prizeTitle;
+        prizeSubtitle.innerText = segment.prizeSubtitle;
+        prizeDisclaimer.innerText = segment.prizeDisclaimer;
+      }
+
+      function updateMobileSpinningUI() {
+        mobileStatusBox.className = "w-full mt-6 p-4 rounded-2xl bg-orange-950/70 border border-orange-500/70 text-center transition-all animate-pulse";
+        mobileStatusIcon.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-orange-400"></i>`;
+        mobileStatusText.innerText = "¡Comando enviado! La ruleta está girando...";
+        mobileStatusSub.innerText = "Mirá la pantalla gigante de la sucursal.";
+        mobileResultCard.classList.add('hidden');
+      }
+
+      function updateMobileResultUI(segment, ticket) {
+        if (navigator.vibrate) navigator.vibrate([150, 100, 200]);
+        mobileStatusBox.className = "w-full mt-6 p-4 rounded-2xl bg-purple-950/70 border border-purple-700/60 text-center transition-all";
+        mobileStatusIcon.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i>`;
+        mobileStatusText.innerText = "¡La ruleta se ha detenido! Descargá tu voucher.";
+        mobileStatusSub.innerText = "Presentá tu voucher descargado en caja.";
+
+        mobilePrizeValue.innerText = segment.prizeTitle;
+        mobilePrizeDesc.innerText = segment.prizeSubtitle;
+        if (ticket && ticket.codigo) {
+          mobileTicketCode.innerText = ticket.codigo;
+        }
+        mobileResultCard.classList.remove('hidden');
+      }
+
+      window.addEventListener('tunnel-url-updated', () => {
+        generateQrCodes(branchSelect.value);
+      });
+
+      fetch(`${API_BASE}/api/tunnel`)
+        .then(r => r.json())
+        .then(d => {
+          if (d && d.tunnelUrl) {
+            window.__LIVE_TUNNEL_URL__ = d.tunnelUrl;
+            generateQrCodes(branchSelect.value);
+          }
+        })
+        .catch(() => {});
+
+      function getRemoteUrl(branchId) {
+        const publicTunnelUrl = window.__LIVE_TUNNEL_URL__ || 'https://definition-kathy-marion-versus.trycloudflare.com/';
+        let baseUrl = window.location.href.split('?')[0].split('#')[0];
+        if (
+          baseUrl.includes('localhost') ||
+          baseUrl.includes('127.0.0.1') ||
+          baseUrl.includes('192.168.') ||
+          baseUrl.startsWith('file:')
+        ) {
+          baseUrl = publicTunnelUrl;
+        }
+        return `${baseUrl}?mode=CLIENT&branch=${branchId}&qr=${activeQrToken}`;
+      }
+
+      function generateQrCodes(branchId) {
+        const url = getRemoteUrl(branchId);
+        remoteUrlDisplay.innerText = url;
+
+        const miniContainer = document.getElementById('miniQrContainer');
+        const giantContainer = document.getElementById('giantQrContainer');
+        miniContainer.innerHTML = '';
+        giantContainer.innerHTML = '';
+
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(miniContainer, {
+            text: url,
+            width: 56,
+            height: 56,
+            colorDark: "#1a0438",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+
+          new QRCode(giantContainer, {
+            text: url,
+            width: 250,
+            height: 250,
+            colorDark: "#1a0438",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+          });
+        }
+      }
+
+      function updateSupabaseStatusBadge() {
+        if (ticketSystem.supabaseKey) {
+          sheetsConnStatus.innerHTML = `<span class="text-emerald-400 font-bold">🟢 Conectado a Supabase (${ticketSystem.supabaseUrl})</span>`;
+          if (adminSupabaseBadge) {
+            adminSupabaseBadge.className = "text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold";
+            adminSupabaseBadge.innerText = "🟢 Supabase Cloud Activo";
+          }
+        } else {
+          sheetsConnStatus.innerHTML = `<span class="text-amber-400 font-medium">🟡 URL configurada (${ticketSystem.supabaseUrl}) — Pega tu Anon Key para sincronización Cloud</span>`;
+          if (adminSupabaseBadge) {
+            adminSupabaseBadge.className = "text-[10px] px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold";
+            adminSupabaseBadge.innerText = "🟡 DB Local + Supabase URL Lista";
+          }
+        }
+      }
+    });
+
+    function updateSyncUI(online, text) {
+      const syncDot = document.getElementById('syncDot');
+      const syncText = document.getElementById('syncText');
+      if (syncDot && syncText) {
+        if (online) {
+          syncDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse";
+          syncText.innerText = text || "Sincronizado";
+        } else {
+          syncDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+          syncText.innerText = text || "Modo Local";
+        }
+      }
+    }
+  </script>
+</body>
+</html>
