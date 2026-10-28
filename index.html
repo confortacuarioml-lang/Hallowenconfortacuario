@@ -690,25 +690,30 @@
       <p class="text-xs text-purple-200/80 mt-1.5">Conectado a la pantalla de la sucursal</p>
     </div>
 
-    <!-- BOTÓN CENTRAL GIGANTE DE CONTROL REMOTO -->
-    <div class="w-full my-auto py-6 flex flex-col items-center">
+    <!-- BOTÓN CENTRAL GIGANTE DE CONTROL REMOTO (PULSADOR ARCADE) -->
+    <div class="w-full my-auto py-4 flex flex-col items-center justify-center">
       
-      <button id="spinBtnMobile" class="btn-halloween-3d w-full max-w-xs py-6 px-6 rounded-3xl font-black text-white text-2xl uppercase tracking-wider flex flex-col items-center justify-center gap-2 active:scale-95 shadow-2xl border-2 border-amber-300/40">
-        <span class="text-4xl filter drop-shadow">🎃</span>
-        <span class="text-xl sm:text-2xl">¡GIRAR LA RULETA!</span>
-        <span class="text-[11px] font-normal tracking-normal text-amber-200">Toca para lanzar la fortuna</span>
-      </button>
+      <div class="relative flex items-center justify-center my-2">
+        <!-- Aura resplandeciente del pulsador -->
+        <div class="absolute -inset-6 rounded-full bg-gradient-to-r from-orange-500/35 to-amber-500/35 blur-2xl animate-pulse"></div>
+        
+        <button id="spinBtnMobile" class="btn-halloween-3d relative z-10 w-64 h-64 sm:w-72 sm:h-72 rounded-full font-black text-white uppercase tracking-wider flex flex-col items-center justify-center gap-2 active:scale-95 shadow-[0_0_60px_rgba(255,140,0,0.65),0_12px_28px_rgba(0,0,0,0.9)] border-4 border-amber-300/80 cursor-pointer transition-transform">
+          <span class="text-5xl filter drop-shadow">🎃</span>
+          <span class="text-xl sm:text-2xl font-black text-white drop-shadow-md">¡PULSÁ PARA GIRAR!</span>
+          <span class="text-[11px] font-bold text-amber-200 tracking-normal px-4 py-1 rounded-full bg-black/50 border border-amber-400/40">Mirá la TV del local</span>
+        </button>
+      </div>
 
       <!-- Caja de Estado / Feedback Inmediato -->
-      <div id="mobileStatusBox" class="w-full mt-6 p-4 rounded-2xl bg-purple-950/70 border border-purple-700/60 text-center transition-all">
+      <div id="mobileStatusBox" class="w-full mt-4 p-4 rounded-2xl bg-purple-950/75 border border-purple-700/60 text-center transition-all shadow-lg">
         <div id="mobileStatusIcon" class="text-2xl text-amber-400 mb-1">
-          <i class="fa-solid fa-mobile-screen"></i>
+          <i class="fa-solid fa-gamepad"></i>
         </div>
         <div id="mobileStatusText" class="text-sm font-bold text-white">
-          Listo para jugar. Presiona el botón.
+          Listo para jugar. Presioná el pulsador.
         </div>
-        <div id="mobileStatusSub" class="text-xs text-purple-300 mt-1">
-          Tu toque activará la ruleta en la pantalla de la sucursal.
+        <div id="mobileStatusSub" class="text-xs text-purple-300 mt-0.5">
+          Tu toque activará la ruleta gigante en la TV de la sucursal.
         </div>
       </div>
 
@@ -2119,7 +2124,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         } catch (e) {}
       }
 
-      sendSpin(winningIndex = null, ticket = null, qrToken = null) {
+      sendSpin(winningIndex = null, ticket = null, qrToken = null, deviceId = null) {
         this.hostAckReceived = false;
         const payload = {
           eventId: `ev_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
@@ -2128,28 +2133,31 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           winningIndex: winningIndex,
           ticket: ticket,
           qrToken: qrToken,
+          deviceId: deviceId,
           timestamp: Date.now()
         };
         this.broadcast(payload);
       }
 
-      sendSpinAck() {
+      sendSpinAck(targetDeviceId = null) {
         const payload = {
           eventId: `ack_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
           type: 'SPIN_ACK',
           branch: this.currentBranch,
+          targetDeviceId: targetDeviceId,
           timestamp: Date.now()
         };
         this.broadcast(payload);
       }
 
-      sendResult(segment, ticket) {
+      sendResult(segment, ticket, targetDeviceId = null) {
         const payload = {
           eventId: `res_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
           type: 'WHEEL_RESULT',
           branch: this.currentBranch,
           segment: segment,
           ticket: ticket,
+          targetDeviceId: targetDeviceId,
           timestamp: Date.now()
         };
         this.broadcast(payload);
@@ -2209,18 +2217,23 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         }
 
         if (data.type === 'TRIGGER_SPIN') {
-          // Solo la TV central en modo Host responde a los giros remotos para animarse en pantalla grande
+          // Solo la TV central en modo Host responde al pulsador para hacer girar la ruleta física en pantalla grande
           if (this.isHost && typeof this.onSpinTriggered === 'function') {
-            this.sendSpinAck();
-            this.onSpinTriggered(data.winningIndex, data.ticket);
+            this.sendSpinAck(data.deviceId);
+            this.onSpinTriggered(data.winningIndex, data.ticket, data.deviceId, data.qrToken);
           }
         } else if (data.type === 'SPIN_ACK') {
           this.hostAckReceived = true;
         } else if (data.type === 'WHEEL_RESULT') {
-          // Solo la TV central en modo Host refleja el resultado final del voucher en el local.
-          // Los clientes en móvil NO deben recibir resultados ajenos para evitar que se pisen entre sí.
+          // 1. La TV en modo Host refleja el resultado final en la pantalla del local
           if (this.isHost && typeof this.onResultReceived === 'function') {
             this.onResultReceived(data.segment, data.ticket);
+          }
+          // 2. El celular del cliente recibe el resultado SOLO si va dirigido a su deviceId
+          if (!this.isHost && (!data.targetDeviceId || data.targetDeviceId === myDeviceId)) {
+            if (typeof this.onResultReceived === 'function') {
+              this.onResultReceived(data.segment, data.ticket);
+            }
           }
         }
       }
@@ -2932,6 +2945,18 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           if (prizeSubtitle) prizeSubtitle.innerText = savedTicket.prizeSubtitle || '';
           if (prizeDisclaimer) prizeDisclaimer.innerText = savedTicket.prizeDisclaimer || '';
           if (tvTicketCode) tvTicketCode.innerText = savedTicket.codigo || 'HW-CENTRAL-00000';
+
+          // Actualizar tarjeta de resultado en el celular del cliente (Pulsador)
+          if (mobilePrizeValue) mobilePrizeValue.innerText = savedTicket.prize || '$10.000';
+          if (mobilePrizeDesc) mobilePrizeDesc.innerText = savedTicket.prizeSubtitle || '';
+          if (mobileTicketCode) mobileTicketCode.innerText = savedTicket.codigo || 'HW-CENTRAL-00000';
+          if (mobileResultCard) mobileResultCard.classList.remove('hidden');
+          if (mobileStatusBox) {
+            mobileStatusBox.className = "w-full mt-4 p-4 rounded-2xl bg-purple-950/80 border border-purple-600/70 text-center";
+            mobileStatusIcon.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 text-3xl"></i>`;
+            mobileStatusText.innerText = "¡Tu voucher ya está generado!";
+            mobileStatusSub.innerText = "Límite: 1 giro por cliente. Descargalo y presentalo en caja.";
+          }
         }
         if (spinBtnTv) {
           spinBtnTv.disabled = true;
@@ -2943,6 +2968,8 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         }
         if (spinBtnMobile) {
           spinBtnMobile.disabled = true;
+          spinBtnMobile.className = "w-full max-w-xs py-5 px-6 rounded-3xl font-black text-amber-200 bg-purple-950/90 border-2 border-amber-500/50 text-sm sm:text-base uppercase tracking-wider flex items-center justify-center gap-2 opacity-90 cursor-not-allowed shadow-lg";
+          spinBtnMobile.innerHTML = `<i class="fa-solid fa-lock text-amber-400 mr-1.5"></i><span>GIRO UTILIZADO (1/1)</span>`;
         }
       }
 
@@ -2976,7 +3003,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         if (!isRemoteMirror) {
           await ticketSystem.registerTicket(newTicket);
           if (sync) {
-            sync.sendResult(winningSegment, newTicket);
+            sync.sendResult(winningSegment, newTicket, newTicket.deviceId);
           }
         }
 
@@ -3013,33 +3040,52 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
 
       // 2. Inicializar Sincronizador Multicanal
       sync = new SyncManager(
-        (remoteWinningIndex, remoteTicket) => {
-          // Si este celular ya utilizó su único giro, no permitir que giros ajenos sobrescriban su premio en pantalla
-          if (isClientQrMode && clientSpinLocked) return;
-          if (!isClientQrMode && remoteTicket && remoteTicket.qrToken === activeQrToken) {
+        (remoteWinningIndex, remoteTicket, remoteDeviceId, remoteQrToken) => {
+          // Cuando un cliente pulsa en su celular, la TV central (isHost = true) ejecuta el giro:
+          if (roulette.isSpinning) return;
+          if (!isClientQrMode && remoteQrToken && remoteQrToken === activeQrToken) {
             updateHostQrBadge(true);
           }
-          if (!roulette.isSpinning) {
-            spinBtnTv.disabled = true;
-            spinBtnMobile.disabled = true;
-            updateMobileSpinningUI();
-            if (remoteWinningIndex !== null && remoteWinningIndex !== undefined && remoteTicket) {
-              roulette.spin(remoteWinningIndex, remoteTicket, true);
-            } else {
-              roulette.spin();
-            }
-          }
+
+          const currentBranchId = branchSelect.value;
+          const currentBranch = BRANCHES[currentBranchId] || { name: 'Confort Central', code: 'CENTRAL' };
+
+          // Pre-calcular premio con 25% prob uniforme y generar voucher oficial
+          const winningIndex = (remoteWinningIndex !== null && remoteWinningIndex !== undefined)
+            ? remoteWinningIndex
+            : Math.floor(Math.random() * WHEEL_SEGMENTS.length);
+          const winningSegment = WHEEL_SEGMENTS[winningIndex];
+
+          const newTicket = remoteTicket || {
+            codigo: ticketSystem.generateCode(currentBranchId),
+            estado: 'PENDIENTE',
+            fechaEmision: new Date().toLocaleString('es-AR'),
+            branchId: currentBranchId,
+            branchName: currentBranch.name,
+            prize: winningSegment.prizeTitle,
+            prizeSubtitle: winningSegment.prizeSubtitle,
+            prizeDisclaimer: winningSegment.prizeDisclaimer,
+            qrToken: remoteQrToken || activeQrToken,
+            deviceId: remoteDeviceId || null,
+            cajeroNotas: remoteDeviceId ? `[DEV:${remoteDeviceId}]` : ''
+          };
+
+          spinBtnTv.disabled = true;
+          spinBtnMobile.disabled = true;
+
+          // Hacer girar la ruleta gigante en la pantalla de la TV del local
+          roulette.spin(winningIndex, newTicket, false);
         },
         (winningSegment, ticket) => {
-          if (isClientQrMode && clientSpinLocked) return;
           if (ticket) {
             lastGeneratedTicket = ticket;
-            tvTicketCode.innerText = ticket.codigo;
+            if (tvTicketCode) tvTicketCode.innerText = ticket.codigo;
           }
           if (winningSegment) {
             updatePrizeDisplay(winningSegment);
           }
           updateMobileResultUI(winningSegment, ticket);
+
           if (isClientQrMode) {
             lockClientSpinUI(ticket);
           } else {
@@ -3057,16 +3103,16 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       });
 
       if (isClientQrMode) {
-        // Cuando el cliente escanea el QR con su celular (con 4G/5G sin Wi-Fi), abre LA RULETA adaptada a Mobile y oculta los controles internos de Admin
+        // Cuando el cliente escanea el QR con su celular, abre la vista de PULSADOR REMOTO (sin duplicar la ruleta)
         const mainAdminHeader = document.getElementById('mainAdminHeader');
         const bottomQrCard = document.getElementById('bottomQrCard');
         const mobileClientTopBanner = document.getElementById('mobileClientTopBanner');
         const prizeResultSection = document.getElementById('prizeResultSection');
         if (mainAdminHeader) mainAdminHeader.classList.add('hidden');
         if (bottomQrCard) bottomQrCard.classList.add('hidden');
-        if (mobileClientTopBanner) mobileClientTopBanner.classList.remove('hidden');
+        if (mobileClientTopBanner) mobileClientTopBanner.classList.add('hidden');
         if (prizeResultSection) prizeResultSection.classList.add('hidden');
-        switchView('TV');
+        switchView('MOBILE');
 
         // 1) Verificar bloqueo inmutable local (LocalStorage + Cookie para este celular en todas las sucursales)
         try {
@@ -3112,7 +3158,6 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           return;
         }
         spinBtnTv.disabled = true;
-        spinBtnMobile.disabled = true;
 
         // Pre-calcular el premio (25% prob c/u) y el código de voucher para sincronizar Celular y TV al 100%
         const winningIndex = Math.floor(Math.random() * WHEEL_SEGMENTS.length);
@@ -3152,7 +3197,50 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
 
       spinBtnTv.addEventListener('click', triggerTvSpin);
       centerLogoBtn.addEventListener('click', triggerTvSpin);
-      spinBtnMobile.addEventListener('click', triggerTvSpin);
+
+      // ACCIÓN DEL PULSADOR EN EL CELULAR: Dispara el giro en la pantalla de la TV del local
+      spinBtnMobile.addEventListener('click', () => {
+        sound.init();
+        if (clientSpinLocked) {
+          alert('🔒 Ya utilizaste tu giro de Halloween (límite 1 por cliente). Presentá tu voucher en caja.');
+          return;
+        }
+        if (spinBtnMobile.disabled) return;
+        spinBtnMobile.disabled = true;
+        updateMobileSpinningUI();
+        if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+        sound.playSpinStart();
+
+        // Enviar la señal del PULSADOR a la pantalla gigante de la TV en el local
+        sync.sendSpin(null, null, clientQrToken, myDeviceId);
+
+        // Fallback de contingencia si no hay TV conectada al canal en ese momento
+        setTimeout(() => {
+          if (!sync.hostAckReceived && !clientSpinLocked) {
+            const winIdx = Math.floor(Math.random() * WHEEL_SEGMENTS.length);
+            const winSeg = WHEEL_SEGMENTS[winIdx];
+            const curBranch = branchSelect.value;
+            const branchObj = BRANCHES[curBranch] || { name: 'Confort Central', code: 'CENTRAL' };
+            const fallbackTicket = {
+              codigo: ticketSystem.generateCode(curBranch),
+              estado: 'PENDIENTE',
+              fechaEmision: new Date().toLocaleString('es-AR'),
+              branchId: curBranch,
+              branchName: branchObj.name,
+              prize: winSeg.prizeTitle,
+              prizeSubtitle: winSeg.prizeSubtitle,
+              prizeDisclaimer: winSeg.prizeDisclaimer,
+              qrToken: clientQrToken || 'PULSADOR',
+              deviceId: myDeviceId,
+              cajeroNotas: `[DEV:${myDeviceId}]`
+            };
+            ticketSystem.registerTicket(fallbackTicket).then(() => {
+              updateMobileResultUI(winSeg, fallbackTicket);
+              lockClientSpinUI(fallbackTicket);
+            });
+          }
+        }, 3200);
+      });
 
       // Descarga de Voucher en PNG (TV y Móvil)
       if (downloadVoucherTvBtn) {
@@ -3831,26 +3919,53 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       }
 
       function updateMobileSpinningUI() {
-        mobileStatusBox.className = "w-full mt-6 p-4 rounded-2xl bg-orange-950/70 border border-orange-500/70 text-center transition-all animate-pulse";
-        mobileStatusIcon.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-orange-400"></i>`;
-        mobileStatusText.innerText = "¡Comando enviado! La ruleta está girando...";
-        mobileStatusSub.innerText = "Mirá la pantalla gigante de la sucursal.";
-        mobileResultCard.classList.add('hidden');
+        if (spinBtnMobile) {
+          spinBtnMobile.disabled = true;
+          spinBtnMobile.className = "btn-halloween-3d relative z-10 w-64 h-64 sm:w-72 sm:h-72 rounded-full font-black text-amber-200 uppercase tracking-wider flex flex-col items-center justify-center gap-2 shadow-[0_0_50px_rgba(255,140,0,0.4)] border-4 border-amber-400/50 cursor-wait opacity-90 animate-pulse";
+          spinBtnMobile.innerHTML = `
+            <i class="fa-solid fa-spinner fa-spin text-5xl text-amber-400"></i>
+            <span class="text-xl sm:text-2xl font-black text-white">¡GIRANDO EN LA TV!</span>
+            <span class="text-[11px] font-bold text-amber-300 px-4 py-1 rounded-full bg-black/60 border border-amber-400/50">Mirá la pantalla gigante</span>
+          `;
+        }
+        if (mobileStatusBox) {
+          mobileStatusBox.className = "w-full mt-4 p-4 rounded-2xl bg-orange-950/80 border-2 border-orange-500/80 text-center transition-all animate-pulse shadow-lg";
+          mobileStatusIcon.innerHTML = `<i class="fa-solid fa-tv text-amber-400 text-3xl"></i>`;
+          mobileStatusText.innerText = "🌀 ¡La ruleta está girando en la TV!";
+          mobileStatusSub.innerText = "¡Mirá la pantalla de la sucursal para descubrir tu premio!";
+        }
+        if (mobileResultCard) mobileResultCard.classList.add('hidden');
       }
 
       function updateMobileResultUI(segment, ticket) {
-        if (navigator.vibrate) navigator.vibrate([150, 100, 200]);
-        mobileStatusBox.className = "w-full mt-6 p-4 rounded-2xl bg-purple-950/70 border border-purple-700/60 text-center transition-all";
-        mobileStatusIcon.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i>`;
-        mobileStatusText.innerText = "¡La ruleta se ha detenido! Descargá tu voucher.";
-        mobileStatusSub.innerText = "Presentá tu voucher descargado en caja.";
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 300]);
+        if (spinBtnMobile) {
+          spinBtnMobile.disabled = true;
+          spinBtnMobile.className = "btn-halloween-3d relative z-10 w-64 h-64 sm:w-72 sm:h-72 rounded-full font-black text-amber-200 uppercase tracking-wider flex flex-col items-center justify-center gap-2 shadow-[0_0_30px_rgba(74,222,128,0.4)] border-4 border-emerald-400/60 cursor-default";
+          spinBtnMobile.innerHTML = `
+            <span class="text-5xl filter drop-shadow">🎉</span>
+            <span class="text-2xl font-black text-amber-300">${(segment && segment.prizeTitle) || '$10.000'}</span>
+            <span class="text-[11px] font-bold text-emerald-300 px-3 py-1 rounded-full bg-black/60 border border-emerald-400/40">¡Voucher generado!</span>
+          `;
+        }
+        if (mobileStatusBox) {
+          mobileStatusBox.className = "w-full mt-4 p-4 rounded-2xl bg-emerald-950/80 border-2 border-emerald-500/80 text-center transition-all shadow-lg";
+          mobileStatusIcon.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 text-3xl"></i>`;
+          mobileStatusText.innerText = "🎉 ¡Felicitaciones! Ya tenés tu beneficio.";
+          mobileStatusSub.innerText = "Descargá tu voucher y presentalo en caja.";
+        }
 
-        mobilePrizeValue.innerText = segment.prizeTitle;
-        mobilePrizeDesc.innerText = segment.prizeSubtitle;
-        if (ticket && ticket.codigo) {
+        if (mobilePrizeValue) mobilePrizeValue.innerText = (segment && segment.prizeTitle) || '$10.000';
+        if (mobilePrizeDesc) mobilePrizeDesc.innerText = (segment && segment.prizeSubtitle) || '';
+        if (ticket && ticket.codigo && mobileTicketCode) {
           mobileTicketCode.innerText = ticket.codigo;
         }
-        mobileResultCard.classList.remove('hidden');
+        if (mobileResultCard) {
+          mobileResultCard.classList.remove('hidden');
+          setTimeout(() => {
+            mobileResultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 200);
+        }
       }
 
       window.addEventListener('tunnel-url-updated', () => {
