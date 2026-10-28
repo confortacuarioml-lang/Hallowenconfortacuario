@@ -747,24 +747,13 @@
         <p class="text-[10px] text-amber-300/80 mt-3 border-t border-purple-800/60 pt-2">
           Descargá tu voucher y mostrá el código al cajero de la sucursal para aplicar tu descuento.
         </p>
-
-        <!-- Botón para reiniciar prueba de giro en el celular -->
-        <div class="mt-3 pt-3 border-t border-purple-800/60">
-          <button id="mobileResetTestBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-extrabold text-xs transition flex items-center justify-center gap-2 shadow-lg active:scale-95">
-            <i class="fa-solid fa-rotate-right"></i>
-            <span>🔄 Probar Nuevo Giro (Reiniciar Prueba)</span>
-          </button>
-          <span class="text-[9px] text-amber-300/80 block mt-1">Simula un nuevo cliente para probar el pulsador</span>
-        </div>
       </div>
 
     </div>
 
     <!-- Pie del Móvil -->
-    <div class="w-full text-center pb-2 flex flex-col items-center gap-2">
-      <button id="mobileFooterResetBtn" type="button" class="text-[11px] text-orange-400 hover:text-amber-300 underline font-medium transition flex items-center gap-1">
-        <i class="fa-solid fa-rotate-right text-[10px]"></i> ¿Estás probando? Reiniciar para girar de nuevo
-      </button>
+    <div class="w-full text-center pb-2">
+      <span class="text-[10px] text-purple-300/60 font-medium">Confort Acuario • Halloween 2026</span>
     </div>
 
   </main>
@@ -3266,39 +3255,54 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         }
         if (spinBtnMobile.disabled) return;
         spinBtnMobile.disabled = true;
+
+        // 1. Pre-calcular premio (probabilidad 25% uniforme) y crear el voucher oficial
+        const winningIndex = Math.floor(Math.random() * WHEEL_SEGMENTS.length);
+        const winningSegment = WHEEL_SEGMENTS[winningIndex];
+        const curBranch = branchSelect.value;
+        const branchObj = BRANCHES[curBranch] || { name: 'Confort Central', code: 'CENTRAL' };
+        const clientTicket = {
+          codigo: ticketSystem.generateCode(curBranch),
+          estado: 'PENDIENTE',
+          fechaEmision: new Date().toLocaleString('es-AR'),
+          branchId: curBranch,
+          branchName: branchObj.name,
+          prize: winningSegment.prizeTitle,
+          prizeSubtitle: winningSegment.prizeSubtitle,
+          prizeDisclaimer: winningSegment.prizeDisclaimer,
+          qrToken: clientQrToken || 'PULSADOR',
+          deviceId: myDeviceId,
+          cajeroNotas: `[DEV:${myDeviceId}]`
+        };
+
+        // 2. Bloquear INMEDIATAMENTE este celular para que quede estrictamente restringido a 1 solo giro
+        clientSpinLocked = true;
+        try {
+          const storageKey = clientQrToken ? `hw_qr_ticket_${clientQrToken}` : 'hw_client_single_spin_ticket';
+          safeStorageSet(storageKey, JSON.stringify(clientTicket));
+          safeStorageSet('hw_client_single_spin_ticket', JSON.stringify(clientTicket));
+          safeStorageSet(`hw_ticket_${myDeviceId}`, JSON.stringify(clientTicket));
+          document.cookie = "hw_client_spun=1; max-age=31536000; path=/; SameSite=Lax";
+          if (clientQrToken) document.cookie = `hw_qr_spun_${clientQrToken}=1; max-age=31536000; path=/; SameSite=Lax`;
+        } catch (e) {}
+        ticketSystem.registerTicket(clientTicket).catch(() => {});
+
+        // 3. Feedback visual y sonoro en el pulsador móvil
         updateMobileSpinningUI();
         if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
         sound.playSpinStart();
 
-        // Enviar la señal del PULSADOR a la pantalla gigante de la TV en el local
-        sync.sendSpin(null, null, clientQrToken, myDeviceId);
+        // 4. Enviar orden a la TV del local con el índice exacto para que gire en pantalla gigante
+        sync.sendSpin(winningIndex, clientTicket, clientQrToken, myDeviceId);
 
-        // Fallback de contingencia si no hay TV conectada al canal en ese momento
+        // 5. Mostrar el voucher garantizado en el celular en 4.2 segundos (sincronizado al freno de la ruleta)
         setTimeout(() => {
-          if (!sync.hostAckReceived && !clientSpinLocked) {
-            const winIdx = Math.floor(Math.random() * WHEEL_SEGMENTS.length);
-            const winSeg = WHEEL_SEGMENTS[winIdx];
-            const curBranch = branchSelect.value;
-            const branchObj = BRANCHES[curBranch] || { name: 'Confort Central', code: 'CENTRAL' };
-            const fallbackTicket = {
-              codigo: ticketSystem.generateCode(curBranch),
-              estado: 'PENDIENTE',
-              fechaEmision: new Date().toLocaleString('es-AR'),
-              branchId: curBranch,
-              branchName: branchObj.name,
-              prize: winSeg.prizeTitle,
-              prizeSubtitle: winSeg.prizeSubtitle,
-              prizeDisclaimer: winSeg.prizeDisclaimer,
-              qrToken: clientQrToken || 'PULSADOR',
-              deviceId: myDeviceId,
-              cajeroNotas: `[DEV:${myDeviceId}]`
-            };
-            ticketSystem.registerTicket(fallbackTicket).then(() => {
-              updateMobileResultUI(winSeg, fallbackTicket);
-              lockClientSpinUI(fallbackTicket);
-            });
+          updateMobileResultUI(winningSegment, clientTicket);
+          lockClientSpinUI(clientTicket);
+          if (typeof confetti === 'function') {
+            try { confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } }); } catch (e) {}
           }
-        }, 3200);
+        }, 4200);
       });
 
       // Descarga de Voucher en PNG (TV y Móvil)
@@ -4035,12 +4039,10 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 300]);
         if (spinBtnMobile) {
           spinBtnMobile.disabled = true;
-          spinBtnMobile.className = "btn-halloween-3d relative z-10 w-64 h-64 sm:w-72 sm:h-72 rounded-full font-black text-amber-200 uppercase tracking-wider flex flex-col items-center justify-center gap-2 shadow-[0_0_30px_rgba(74,222,128,0.4)] border-4 border-emerald-400/60 cursor-default";
-          spinBtnMobile.innerHTML = `
-            <span class="text-5xl filter drop-shadow">🎉</span>
-            <span class="text-2xl font-black text-amber-300">${(segment && segment.prizeTitle) || '$10.000'}</span>
-            <span class="text-[11px] font-bold text-emerald-300 px-3 py-1 rounded-full bg-black/60 border border-emerald-400/40">¡Voucher generado!</span>
-          `;
+        }
+        const spinBtnMobileContainer = document.getElementById('spinBtnMobileContainer');
+        if (spinBtnMobileContainer) {
+          spinBtnMobileContainer.classList.add('hidden');
         }
         if (mobileStatusBox) {
           mobileStatusBox.className = "w-full mt-4 p-4 rounded-2xl bg-emerald-950/80 border-2 border-emerald-500/80 text-center transition-all shadow-lg";
