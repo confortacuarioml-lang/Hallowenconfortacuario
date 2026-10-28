@@ -619,30 +619,38 @@
 
         </div>
 
-        <!-- TARJETA INFERIOR SEPARADA: ACCESO QR CELULAR -->
-        <div id="bottomQrCard" class="w-full rounded-[20px] bg-[#0c051c]/85 backdrop-blur-md border border-purple-500/40 p-3 shadow-xl flex items-center gap-3">
-          <div id="miniQrContainer" class="w-16 h-16 bg-white p-1 rounded-xl shadow-md flex items-center justify-center overflow-hidden shrink-0"></div>
+        <!-- TARJETA INFERIOR: ACCESO QR CELULAR SUCURSAL -->
+        <div id="bottomQrCard" class="w-full rounded-[22px] bg-gradient-to-r from-[#170630]/95 via-[#0e0220]/95 to-[#1e073c]/95 backdrop-blur-md border-2 border-amber-500/40 p-3.5 shadow-2xl flex items-center gap-3.5">
+          <div class="relative group shrink-0">
+            <div id="miniQrContainer" class="w-[72px] h-[72px] bg-white p-1.5 rounded-2xl shadow-lg border-2 border-amber-400 flex items-center justify-center overflow-hidden"></div>
+            <div class="absolute -bottom-1 -right-1 bg-gradient-to-r from-amber-500 to-orange-500 text-black text-[9px] font-black w-5 h-5 rounded-full shadow flex items-center justify-center border border-black/40">
+              <i class="fa-solid fa-mobile-screen"></i>
+            </div>
+          </div>
 
           <div class="flex-1 min-w-0">
-            <div class="flex items-center flex-wrap gap-1.5">
-              <h4 class="text-xs font-extrabold text-amber-400">¡Girá desde tu celular!</h4>
-              <span id="qrStatusBadgeMini" class="text-[9px] bg-emerald-600/90 text-white font-extrabold px-2 py-0.5 rounded-full uppercase">🟢 1 USO</span>
+            <div class="flex items-center justify-between gap-1 mb-0.5">
+              <h4 class="text-xs sm:text-sm font-black text-amber-300 flex items-center gap-1.5 truncate">
+                <i class="fa-solid fa-qrcode text-amber-400"></i>
+                <span>¡GIRÁ DESDE TU MÓVIL!</span>
+              </h4>
+              <span id="qrStatusBadgeMini" class="text-[9px] bg-emerald-600/90 text-white font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0 shadow">🟢 1 USO</span>
             </div>
-            <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">Escaneá con tu móvil (4G/5G). Límite: 1 giro por cliente.</p>
+            <p class="text-[10px] text-purple-200/90 leading-tight">Escaneá con la cámara de tu celular. 1 giro por cliente.</p>
 
             <div class="grid grid-cols-3 gap-1.5 mt-2">
-              <button id="refreshQrTokenBtn" class="py-1.5 px-2 rounded-full bg-[#0d8a5f] hover:bg-[#10a371] text-white font-bold text-[10px] flex items-center justify-center gap-1 transition shadow">
-                <i class="fa-solid fa-qrcode text-[9px]"></i>
+              <button id="refreshQrTokenBtn" class="py-1.5 px-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[10px] flex items-center justify-center gap-1 transition shadow active:scale-95">
+                <i class="fa-solid fa-rotate text-[9px]"></i>
                 <span>Nuevo QR</span>
               </button>
 
-              <button id="openGiantQrBtn" class="py-1.5 px-2 rounded-full bg-[#6d28d9] hover:bg-[#7c3aed] text-white font-bold text-[10px] flex items-center justify-center gap-1 transition shadow">
+              <button id="openGiantQrBtn" class="py-1.5 px-2 rounded-xl bg-purple-700 hover:bg-purple-600 text-white font-bold text-[10px] flex items-center justify-center gap-1 transition shadow active:scale-95">
                 <i class="fa-solid fa-expand text-[9px]"></i>
                 <span>QR Gigante</span>
               </button>
 
-              <button id="openTestRemoteBtn" class="py-1.5 px-2 rounded-full bg-[#1e103a] hover:bg-[#2a1752] text-purple-200 border border-purple-500/40 font-bold text-[10px] flex items-center justify-center gap-1 transition">
-                <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+              <button id="openTestRemoteBtn" class="py-1.5 px-2 rounded-xl bg-amber-600/90 hover:bg-amber-500 text-black font-extrabold text-[10px] flex items-center justify-center gap-1 transition shadow active:scale-95">
+                <i class="fa-solid fa-play text-[9px]"></i>
                 <span>Probar</span>
               </button>
             </div>
@@ -1600,6 +1608,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
               supabaseTickets = data.map(row => {
                 const rawNotes = row.cajero_notas || '';
                 const qrMatch = rawNotes.match(/\[QR:([A-Z0-9-]+)\]/);
+                const devMatch = rawNotes.match(/\[DEV:([a-zA-Z0-9_-]+)\]/);
                 return {
                   codigo: row.codigo,
                   estado: row.estado,
@@ -1612,7 +1621,8 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
                   fechaCanje: row.fecha_canje ? new Date(row.fecha_canje).toLocaleString('es-AR') : '',
                   sucursalCanje: row.branch_canje || '',
                   cajeroNotas: rawNotes.replace(/\[QR:[A-Z0-9-]+\]\s*/g, ''),
-                  qrToken: qrMatch ? qrMatch[1] : null
+                  qrToken: qrMatch ? qrMatch[1] : null,
+                  deviceId: devMatch ? devMatch[1] : null
                 };
               });
             }
@@ -1652,6 +1662,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
 
         try {
           const qrTag = ticketData.qrToken ? `[QR:${ticketData.qrToken}] ` : '';
+          const devTag = ticketData.deviceId ? `[DEV:${ticketData.deviceId}] ` : '';
           const { error } = await this.supabase.from('tickets').insert([{
             codigo: ticketData.codigo,
             estado: 'PENDIENTE',
@@ -1661,7 +1672,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
             prize_subtitle: ticketData.prizeSubtitle || '',
             prize_disclaimer: ticketData.prizeDisclaimer || '',
             branch_canje: 'Pendiente de canje',
-            cajero_notas: `${qrTag}Sin canjear aún`
+            cajero_notas: `${qrTag}${devTag}${ticketData.cajeroNotas || 'Sin canjear aún'}`
           }]);
 
           if (error) {
@@ -2154,6 +2165,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         }
 
         if (data.type === 'TRIGGER_SPIN') {
+          // Solo la TV central en modo Host responde a los giros remotos para animarse en pantalla grande
           if (this.isHost && typeof this.onSpinTriggered === 'function') {
             this.sendSpinAck();
             this.onSpinTriggered(data.winningIndex, data.ticket);
@@ -2161,7 +2173,9 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         } else if (data.type === 'SPIN_ACK') {
           this.hostAckReceived = true;
         } else if (data.type === 'WHEEL_RESULT') {
-          if (typeof this.onResultReceived === 'function') {
+          // Solo la TV central en modo Host refleja el resultado final del voucher en el local.
+          // Los clientes en móvil NO deben recibir resultados ajenos para evitar que se pisen entre sí.
+          if (this.isHost && typeof this.onResultReceived === 'function') {
             this.onResultReceived(data.segment, data.ticket);
           }
         }
@@ -2777,6 +2791,19 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       const clientQrToken = (urlParams.get('qr') || '').trim();
       let clientSpinLocked = false;
 
+      // 1) Generar o recuperar ID único inmutable de este celular (persiste entre sesiones y sucursales)
+      function getOrCreateDeviceId() {
+        let devId = safeStorageGet('hw_device_uuid');
+        if (!devId) {
+          const matchCookie = document.cookie.match(/hw_device_uuid=([a-zA-Z0-9_-]+)/);
+          devId = matchCookie ? matchCookie[1] : ('DEV-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9).toUpperCase());
+          safeStorageSet('hw_device_uuid', devId);
+          try { document.cookie = `hw_device_uuid=${devId}; max-age=31536000; path=/; SameSite=Lax`; } catch (e) {}
+        }
+        return devId;
+      }
+      const myDeviceId = getOrCreateDeviceId();
+
       if (urlParams.get('branch') && BRANCHES[urlParams.get('branch')] && initialMode === 'ADMIN') {
         adminBranchFilter.value = urlParams.get('branch');
       }
@@ -2867,7 +2894,9 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           prize: winningSegment.prizeTitle,
           prizeSubtitle: winningSegment.prizeSubtitle,
           prizeDisclaimer: winningSegment.prizeDisclaimer,
-          qrToken: isClientQrMode ? (clientQrToken || 'DEVICE-SINGLE') : null
+          qrToken: isClientQrMode ? (clientQrToken || 'DEVICE-SINGLE') : null,
+          deviceId: isClientQrMode ? myDeviceId : null,
+          cajeroNotas: isClientQrMode ? `[DEV:${myDeviceId}]` : ''
         };
 
         lastGeneratedTicket = newTicket;
@@ -2886,13 +2915,14 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         updateMobileResultUI(winningSegment, newTicket);
 
         if (isClientQrMode) {
-          // Bloquear definitivamente para que el cliente que escaneó el QR solo pueda girar 1 única vez
+          // Bloquear definitivamente para que el cliente que escaneó el QR solo pueda girar 1 única vez en todas las sucursales
           try {
             const storageKey = clientQrToken ? `hw_qr_ticket_${clientQrToken}` : 'hw_client_single_spin_ticket';
-            localStorage.setItem(storageKey, JSON.stringify(newTicket));
-            localStorage.setItem('hw_client_single_spin_ticket', JSON.stringify(newTicket));
-            document.cookie = "hw_client_spun=1; max-age=31536000; path=/";
-            document.cookie = `hw_qr_spun_${clientQrToken || 'default'}=1; max-age=31536000; path=/`;
+            safeStorageSet(storageKey, JSON.stringify(newTicket));
+            safeStorageSet('hw_client_single_spin_ticket', JSON.stringify(newTicket));
+            safeStorageSet(`hw_ticket_${myDeviceId}`, JSON.stringify(newTicket));
+            document.cookie = "hw_client_spun=1; max-age=31536000; path=/; SameSite=Lax";
+            if (clientQrToken) document.cookie = `hw_qr_spun_${clientQrToken}=1; max-age=31536000; path=/; SameSite=Lax`;
           } catch (e) {}
           lockClientSpinUI(newTicket);
           setTimeout(() => {
@@ -2967,26 +2997,32 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         if (prizeResultSection) prizeResultSection.classList.add('hidden');
         switchView('TV');
 
-        // 1) Verificar en el navegador si este cliente/celular ya utilizó su único giro permitido
+        // 1) Verificar bloqueo inmutable local (LocalStorage + Cookie para este celular en todas las sucursales)
         try {
-          const storageKey = clientQrToken ? `hw_qr_ticket_${clientQrToken}` : 'hw_client_single_spin_ticket';
-          const prevTicketRaw = localStorage.getItem('hw_client_single_spin_ticket') || localStorage.getItem(storageKey);
-          const hasSpunCookie = document.cookie.includes('hw_client_spun=1') || document.cookie.includes(`hw_qr_spun_${clientQrToken || 'default'}=1`);
+          const prevTicketRaw = safeStorageGet('hw_client_single_spin_ticket') || safeStorageGet(`hw_ticket_${myDeviceId}`) || (clientQrToken ? safeStorageGet(`hw_qr_ticket_${clientQrToken}`) : null);
+          const hasSpunCookie = document.cookie.includes('hw_client_spun=1') || (clientQrToken && document.cookie.includes(`hw_qr_spun_${clientQrToken}=1`));
           if (prevTicketRaw || hasSpunCookie) {
             const parsedPrev = prevTicketRaw ? JSON.parse(prevTicketRaw) : null;
             lockClientSpinUI(parsedPrev);
           }
         } catch (e) {}
 
-        // 2) Verificar también en la base de datos si este QR ya fue utilizado (por si abren en incógnito)
-        if (clientQrToken) {
-          ticketSystem.getAllTickets().then(tickets => {
-            const usedTicket = (tickets || []).find(t => t.qrToken === clientQrToken);
-            if (usedTicket) {
-              lockClientSpinUI(usedTicket);
-            }
-          }).catch(() => {});
-        }
+        // 2) Verificar en Supabase si este dispositivo o este token ya giró en alguna de las 12 sucursales
+        ticketSystem.getAllTickets().then(tickets => {
+          if (!tickets || !tickets.length) return;
+          const alreadyUsed = tickets.find(t => {
+            if (clientQrToken && t.qrToken === clientQrToken) return true;
+            if (t.cajeroNotas && t.cajeroNotas.includes(myDeviceId)) return true;
+            if (t.deviceId && t.deviceId === myDeviceId) return true;
+            return false;
+          });
+          if (alreadyUsed) {
+            safeStorageSet('hw_client_single_spin_ticket', JSON.stringify(alreadyUsed));
+            safeStorageSet(`hw_ticket_${myDeviceId}`, JSON.stringify(alreadyUsed));
+            try { document.cookie = "hw_client_spun=1; max-age=31536000; path=/; SameSite=Lax"; } catch (e) {}
+            lockClientSpinUI(alreadyUsed);
+          }
+        }).catch(() => {});
       } else if (initialMode === 'ADMIN') {
         switchView('ADMIN');
       } else {
@@ -3001,7 +3037,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         sound.init();
         if (roulette.isSpinning) return;
         if (isClientQrMode && clientSpinLocked) {
-          alert('🔒 Ya utilizaste tu giro de Halloween (límite 1 vez por QR). Descargá tu voucher en pantalla y presentalo en caja.');
+          alert('🔒 Ya utilizaste tu giro de Halloween (límite 1 vez). Descargá tu voucher en pantalla y presentalo en caja.');
           return;
         }
         spinBtnTv.disabled = true;
@@ -3022,17 +3058,20 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           prize: winningSegment.prizeTitle,
           prizeSubtitle: winningSegment.prizeSubtitle,
           prizeDisclaimer: winningSegment.prizeDisclaimer,
-          qrToken: isClientQrMode ? (clientQrToken || 'DEVICE-SINGLE') : null
+          qrToken: isClientQrMode ? (clientQrToken || 'DEVICE-SINGLE') : null,
+          deviceId: isClientQrMode ? myDeviceId : null,
+          cajeroNotas: isClientQrMode ? `[DEV:${myDeviceId}]` : ''
         };
 
         if (isClientQrMode) {
           clientSpinLocked = true;
           try {
             const storageKey = clientQrToken ? `hw_qr_ticket_${clientQrToken}` : 'hw_client_single_spin_ticket';
-            localStorage.setItem(storageKey, JSON.stringify(preTicket));
-            localStorage.setItem('hw_client_single_spin_ticket', JSON.stringify(preTicket));
-            document.cookie = "hw_client_spun=1; max-age=31536000; path=/";
-            document.cookie = `hw_qr_spun_${clientQrToken || 'default'}=1; max-age=31536000; path=/`;
+            safeStorageSet(storageKey, JSON.stringify(preTicket));
+            safeStorageSet('hw_client_single_spin_ticket', JSON.stringify(preTicket));
+            safeStorageSet(`hw_ticket_${myDeviceId}`, JSON.stringify(preTicket));
+            document.cookie = "hw_client_spun=1; max-age=31536000; path=/; SameSite=Lax";
+            if (clientQrToken) document.cookie = `hw_qr_spun_${clientQrToken}=1; max-age=31536000; path=/; SameSite=Lax`;
           } catch (e) {}
         }
 
@@ -3042,22 +3081,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
 
       spinBtnTv.addEventListener('click', triggerTvSpin);
       centerLogoBtn.addEventListener('click', triggerTvSpin);
-
-      spinBtnMobile.addEventListener('click', () => {
-        sound.init();
-        if (roulette.isSpinning) return;
-        spinBtnMobile.disabled = true;
-        updateMobileSpinningUI();
-        if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
-        sync.sendSpin();
-
-        // Si la sucursal solo usa el QR impreso sin una TV encendida, el celular ejecuta el giro autónomamente y guarda en Supabase
-        setTimeout(() => {
-          if (!sync.hostAckReceived && !roulette.isSpinning) {
-            roulette.spin();
-          }
-        }, 350);
-      });
+      spinBtnMobile.addEventListener('click', triggerTvSpin);
 
       // Descarga de Voucher en PNG (TV y Móvil)
       if (downloadVoucherTvBtn) {
@@ -3239,92 +3263,181 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       if (downloadBranchQrPosterBtn) {
         downloadBranchQrPosterBtn.addEventListener('click', () => {
           const branchId = branchSelect.value;
-          const branch = BRANCHES[branchId] || { name: 'Confort Central', address: '', phone: '', code: 'CONFORT' };
+          const branch = BRANCHES[branchId] || { name: 'Confort Central', address: 'Salta 1278', phone: '11 7302-2222', code: 'CENTRAL' };
           const qrCanvas = document.querySelector('#giantQrContainer canvas');
           const qrImg = document.querySelector('#giantQrContainer img');
 
           const poster = document.createElement('canvas');
-          poster.width = 800;
-          poster.height = 1100;
+          poster.width = 900;
+          poster.height = 1260;
           const ctx = poster.getContext('2d');
 
-          // Fondo Halloween
+          // 1. Fondo atmosférico Halloween
           const bgGrad = ctx.createLinearGradient(0, 0, 0, poster.height);
-          bgGrad.addColorStop(0, '#1e0538');
-          bgGrad.addColorStop(0.5, '#110224');
-          bgGrad.addColorStop(1, '#260845');
+          bgGrad.addColorStop(0, '#1c0533');
+          bgGrad.addColorStop(0.5, '#0c0217');
+          bgGrad.addColorStop(1, '#23073e');
           ctx.fillStyle = bgGrad;
           ctx.fillRect(0, 0, poster.width, poster.height);
 
-          // Marco exterior naranja/dorado
-          ctx.strokeStyle = '#ff8c00';
-          ctx.lineWidth = 10;
-          ctx.strokeRect(24, 24, poster.width - 48, poster.height - 48);
+          // 2. Destellos decorativos en las esquinas
+          const drawStar = (cx, cy, r, color) => {
+            ctx.save();
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            for (let i = 0; i < 4; i++) {
+              ctx.lineTo(Math.cos((18 + i * 90) * Math.PI / 180) * r + cx, -Math.sin((18 + i * 90) * Math.PI / 180) * r + cy);
+              ctx.lineTo(Math.cos((63 + i * 90) * Math.PI / 180) * (r * 0.35) + cx, -Math.sin((63 + i * 90) * Math.PI / 180) * (r * 0.35) + cy);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          };
+          drawStar(80, 80, 14, '#ffd166');
+          drawStar(820, 80, 14, '#ffd166');
+          drawStar(80, 1180, 12, '#f59e0b');
+          drawStar(820, 1180, 12, '#f59e0b');
 
-          ctx.strokeStyle = '#ffd700';
-          ctx.lineWidth = 3;
-          ctx.strokeRect(38, 38, poster.width - 76, poster.height - 76);
+          // 3. Doble marco exterior dorado/naranja de lujo
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(24, 24, poster.width - 48, poster.height - 48, 28);
+          else ctx.rect(24, 24, poster.width - 48, poster.height - 48);
+          ctx.stroke();
 
-          // Encabezado
+          ctx.strokeStyle = '#ffd166';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(36, 36, poster.width - 72, poster.height - 72, 20);
+          else ctx.rect(36, 36, poster.width - 72, poster.height - 72);
+          ctx.stroke();
+
+          // 4. Pastilla de marca superior
+          ctx.fillStyle = 'rgba(32, 9, 58, 0.95)';
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(190, 56, 520, 46, 23);
+          else ctx.rect(190, 56, 520, 46);
+          ctx.fill();
+          ctx.stroke();
+
           ctx.textAlign = 'center';
-          ctx.fillStyle = '#ff9900';
-          ctx.font = '900 30px Montserrat, sans-serif';
-          ctx.fillText('🎃 CONFORT ACUARIO • ESPECIAL HALLOWEEN 🎃', poster.width / 2, 105);
+          ctx.fillStyle = '#ffd166';
+          ctx.font = "900 18px 'Montserrat', sans-serif";
+          ctx.fillText('🎃 CONFORT ACUARIO • ESPECIAL HALLOWEEN 🎃', poster.width / 2, 86);
 
+          // 5. Título Principal
           ctx.fillStyle = '#ffffff';
-          ctx.font = '900 54px Montserrat, sans-serif';
-          ctx.fillText('¡ESCANEÁ, GIRÁ Y GANÁ!', poster.width / 2, 175);
+          ctx.font = "900 46px 'Montserrat', sans-serif";
+          ctx.shadowColor = 'rgba(249, 115, 22, 0.75)';
+          ctx.shadowBlur = 14;
+          ctx.fillText('¡ESCANEÁ, GIRÁ Y GANÁ!', poster.width / 2, 152);
+          ctx.shadowBlur = 0;
 
-          ctx.fillStyle = '#d8b4fe';
-          ctx.font = 'bold 24px Montserrat, sans-serif';
-          ctx.fillText('Premios de hasta $100.000 y descuentos en el acto', poster.width / 2, 220);
+          // 6. Subtítulo con gancho de premios
+          ctx.fillStyle = '#ffd700';
+          ctx.font = "700 20px 'Montserrat', sans-serif";
+          ctx.fillText('Premios de hasta $100.000 y descuentos al instante', poster.width / 2, 192);
 
-          // Caja Blanca del QR
+          // 7. Tarjeta Central Blanca para el QR
           const qrBoxSize = 440;
           const qrBoxX = (poster.width - qrBoxSize) / 2;
-          const qrBoxY = 260;
+          const qrBoxY = 218;
+          const qrBoxH = 450;
 
           ctx.fillStyle = '#ffffff';
           ctx.beginPath();
-          ctx.roundRect(qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 28);
+          if (ctx.roundRect) ctx.roundRect(qrBoxX, qrBoxY, qrBoxSize, qrBoxH, 26);
+          else ctx.rect(qrBoxX, qrBoxY, qrBoxSize, qrBoxH);
           ctx.fill();
-          ctx.lineWidth = 8;
-          ctx.strokeStyle = '#ff9900';
+          ctx.lineWidth = 6;
+          ctx.strokeStyle = '#f59e0b';
           ctx.stroke();
 
           const drawFinalPoster = (sourceEl) => {
             if (sourceEl) {
-              ctx.drawImage(sourceEl, qrBoxX + 35, qrBoxY + 35, qrBoxSize - 70, qrBoxSize - 70);
+              ctx.drawImage(sourceEl, qrBoxX + 35, qrBoxY + 28, qrBoxSize - 70, qrBoxSize - 70);
             }
 
-            // Datos de la Sucursal Exclusiva
-            ctx.fillStyle = '#ffd700';
-            ctx.font = '900 40px Montserrat, sans-serif';
-            ctx.fillText(branch.name.toUpperCase(), poster.width / 2, 765);
-
-            ctx.fillStyle = '#e9d5ff';
-            ctx.font = 'bold 24px Montserrat, sans-serif';
-            ctx.fillText(`${branch.address}  •  Tel: ${branch.phone}`, poster.width / 2, 808);
-
-            // Pasos
-            ctx.fillStyle = 'rgba(255, 140, 0, 0.15)';
+            // Etiqueta guía debajo del QR dentro de la tarjeta
+            ctx.fillStyle = '#7c3aed';
             ctx.beginPath();
-            ctx.roundRect(70, 850, poster.width - 140, 140, 20);
+            if (ctx.roundRect) ctx.roundRect(280, 626, 340, 28, 14);
+            else ctx.rect(280, 626, 340, 28);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = "800 13px 'Montserrat', sans-serif";
+            ctx.fillText('📲 APUNTÁ TU CÁMARA AQUÍ', poster.width / 2, 645);
+
+            // 8. Datos de la Sucursal
+            ctx.fillStyle = '#ffd700';
+            ctx.font = "900 35px 'Montserrat', sans-serif";
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
+            ctx.shadowBlur = 6;
+            ctx.fillText(branch.name.toUpperCase(), poster.width / 2, 715);
+            ctx.shadowBlur = 0;
+
+            ctx.fillStyle = '#f3e8ff';
+            ctx.font = "700 20px 'Montserrat', sans-serif";
+            ctx.fillText(`${branch.address}  •  Tel: ${branch.phone}`, poster.width / 2, 752);
+
+            // 9. Caja de Instrucciones en 3 Pasos
+            ctx.fillStyle = 'rgba(26, 7, 50, 0.85)';
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(65, 786, 770, 215, 22);
+            else ctx.rect(65, 786, 770, 215);
             ctx.fill();
             ctx.lineWidth = 2;
-            ctx.strokeStyle = 'rgba(255, 180, 0, 0.5)';
+            ctx.strokeStyle = 'rgba(245, 158, 11, 0.5)';
             ctx.stroke();
 
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 23px Montserrat, sans-serif';
-            ctx.fillText('1. Escaneá el código QR con la cámara de tu celular', poster.width / 2, 892);
-            ctx.fillText('2. Presioná el botón para hacer girar la ruleta', poster.width / 2, 930);
-            ctx.fillText('3. Descargá tu Voucher y mostralo en Caja para tu descuento', poster.width / 2, 968);
+            // Filas de pasos con viñeta numerada
+            const drawStep = (y, num, text) => {
+              // Círculo número
+              ctx.fillStyle = '#f59e0b';
+              ctx.beginPath();
+              ctx.arc(110, y - 5, 16, 0, Math.PI * 2);
+              ctx.fill();
 
-            ctx.fillStyle = '#a855f7';
-            ctx.font = '600 16px monospace';
-            ctx.fillText(`QR Exclusivo Sucursal: ${branch.code} (${getRemoteUrl(branchId)})`, poster.width / 2, 1040);
+              ctx.fillStyle = '#000000';
+              ctx.font = "900 16px 'Montserrat', sans-serif";
+              ctx.textAlign = 'center';
+              ctx.fillText(String(num), 110, y + 1);
 
+              // Texto descriptivo
+              ctx.fillStyle = '#ffffff';
+              ctx.font = "700 18px 'Montserrat', sans-serif";
+              ctx.textAlign = 'left';
+              ctx.fillText(text, 145, y + 1);
+            };
+
+            drawStep(832, 1, 'Abrí la cámara de tu celular y apuntá al código QR');
+            drawStep(894, 2, 'Hacé girar la ruleta y descubrí tu beneficio en pantalla');
+            drawStep(956, 3, 'Descargá tu voucher y presentalo en caja para tu descuento');
+
+            // 10. Pastilla de Regla / Garantía
+            ctx.textAlign = 'center';
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.15)';
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(110, 1025, 680, 44, 22);
+            else ctx.rect(110, 1025, 680, 44);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#34d399';
+            ctx.font = "800 16px 'Montserrat', sans-serif";
+            ctx.fillText('✔ 1 GIRO POR CLIENTE • VÁLIDO EN TODAS LAS SUCURSALES', poster.width / 2, 1053);
+
+            // 11. Pie con Identificador de Sucursal sin desbordes
+            ctx.fillStyle = '#c084fc';
+            ctx.font = "600 13px monospace";
+            ctx.fillText(`ID Local: ${branch.code} • ${branch.name}`, poster.width / 2, 1100);
+
+            // 12. Generar y disparar descarga
             const link = document.createElement('a');
             link.download = `Cartel-QR-${branch.code}-${branch.name.replace(/\s+/g, '-')}.png`;
             link.href = poster.toDataURL('image/png');
@@ -3336,6 +3449,12 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           if (qrCanvas) {
             drawFinalPoster(qrCanvas);
           } else if (qrImg && qrImg.complete) {
+            drawFinalPoster(qrImg);
+          } else if (qrImg) {
+            qrImg.onload = () => drawFinalPoster(qrImg);
+          }
+        });
+      }
             drawFinalPoster(qrImg);
           } else if (qrImg) {
             qrImg.onload = () => drawFinalPoster(qrImg);
