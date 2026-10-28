@@ -693,7 +693,7 @@
     <!-- BOTÓN CENTRAL GIGANTE DE CONTROL REMOTO (PULSADOR ARCADE) -->
     <div class="w-full my-auto py-4 flex flex-col items-center justify-center">
       
-      <div class="relative flex items-center justify-center my-2">
+      <div id="spinBtnMobileContainer" class="relative flex items-center justify-center my-2">
         <!-- Aura resplandeciente del pulsador -->
         <div class="absolute -inset-6 rounded-full bg-gradient-to-r from-orange-500/35 to-amber-500/35 blur-2xl animate-pulse"></div>
         
@@ -747,12 +747,24 @@
         <p class="text-[10px] text-amber-300/80 mt-3 border-t border-purple-800/60 pt-2">
           Descargá tu voucher y mostrá el código al cajero de la sucursal para aplicar tu descuento.
         </p>
+
+        <!-- Botón para reiniciar prueba de giro en el celular -->
+        <div class="mt-3 pt-3 border-t border-purple-800/60">
+          <button id="mobileResetTestBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-extrabold text-xs transition flex items-center justify-center gap-2 shadow-lg active:scale-95">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>🔄 Probar Nuevo Giro (Reiniciar Prueba)</span>
+          </button>
+          <span class="text-[9px] text-amber-300/80 block mt-1">Simula un nuevo cliente para probar el pulsador</span>
+        </div>
       </div>
 
     </div>
 
     <!-- Pie del Móvil -->
-    <div class="w-full text-center pb-2">
+    <div class="w-full text-center pb-2 flex flex-col items-center gap-2">
+      <button id="mobileFooterResetBtn" type="button" class="text-[11px] text-orange-400 hover:text-amber-300 underline font-medium transition flex items-center gap-1">
+        <i class="fa-solid fa-rotate-right text-[10px]"></i> ¿Estás probando? Reiniciar para girar de nuevo
+      </button>
       <button id="mobileReturnToTv" class="text-xs text-purple-400 hover:text-amber-300 underline font-medium transition">
         <i class="fa-solid fa-arrow-left mr-1"></i> Volver a la Pantalla Principal (Modo TV)
       </button>
@@ -1511,6 +1523,9 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
     }
     function safeStorageSet(key, val) {
       try { if (window.localStorage) window.localStorage.setItem(key, val); } catch (e) {}
+    }
+    function safeStorageRemove(key) {
+      try { if (window.localStorage) window.localStorage.removeItem(key); } catch (e) {}
     }
 
     class TicketSystem {
@@ -2875,6 +2890,27 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       const clientQrToken = (urlParams.get('qr') || '').trim();
       let clientSpinLocked = false;
 
+      // Reset explícito por URL para pruebas (?reset=1 o ?test=1)
+      const isResetParam = (urlParams.get('reset') === '1' || urlParams.get('test') === '1');
+      if (isResetParam) {
+        try {
+          safeStorageRemove('hw_client_single_spin_ticket');
+          safeStorageRemove('hw_device_uuid');
+          document.cookie = "hw_client_spun=; max-age=0; path=/;";
+          document.cookie = "hw_device_uuid=; max-age=0; path=/;";
+          if (clientQrToken) {
+            document.cookie = `hw_qr_spun_${clientQrToken}=; max-age=0; path=/;`;
+            safeStorageRemove(`hw_qr_ticket_${clientQrToken}`);
+          }
+          document.cookie.split(';').forEach(c => {
+            const name = c.split('=')[0].trim();
+            if (name.startsWith('hw_')) {
+              document.cookie = `${name}=; max-age=0; path=/;`;
+            }
+          });
+        } catch (e) {}
+      }
+
       // 1) Generar o recuperar ID único inmutable de este celular (persiste entre sesiones y sucursales)
       function getOrCreateDeviceId() {
         let devId = safeStorageGet('hw_device_uuid');
@@ -2968,8 +3004,10 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         }
         if (spinBtnMobile) {
           spinBtnMobile.disabled = true;
-          spinBtnMobile.className = "w-full max-w-xs py-5 px-6 rounded-3xl font-black text-amber-200 bg-purple-950/90 border-2 border-amber-500/50 text-sm sm:text-base uppercase tracking-wider flex items-center justify-center gap-2 opacity-90 cursor-not-allowed shadow-lg";
-          spinBtnMobile.innerHTML = `<i class="fa-solid fa-lock text-amber-400 mr-1.5"></i><span>GIRO UTILIZADO (1/1)</span>`;
+        }
+        const spinBtnMobileContainer = document.getElementById('spinBtnMobileContainer');
+        if (spinBtnMobileContainer && savedTicket) {
+          spinBtnMobileContainer.classList.add('hidden');
         }
       }
 
@@ -3114,32 +3152,56 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         if (prizeResultSection) prizeResultSection.classList.add('hidden');
         switchView('MOBILE');
 
-        // 1) Verificar bloqueo inmutable local (LocalStorage + Cookie para este celular en todas las sucursales)
-        try {
-          const prevTicketRaw = safeStorageGet('hw_client_single_spin_ticket') || safeStorageGet(`hw_ticket_${myDeviceId}`) || (clientQrToken ? safeStorageGet(`hw_qr_ticket_${clientQrToken}`) : null);
-          const hasSpunCookie = document.cookie.includes('hw_client_spun=1') || (clientQrToken && document.cookie.includes(`hw_qr_spun_${clientQrToken}=1`));
-          if (prevTicketRaw || hasSpunCookie) {
-            const parsedPrev = prevTicketRaw ? JSON.parse(prevTicketRaw) : null;
-            lockClientSpinUI(parsedPrev);
-          }
-        } catch (e) {}
+        // Modo Test / Reset explícito por parámetro URL (?reset=1 o ?test=1)
+        const isResetParam = (urlParams.get('reset') === '1' || urlParams.get('test') === '1');
+        if (isResetParam) {
+          try {
+            safeStorageRemove('hw_client_single_spin_ticket');
+            safeStorageRemove(`hw_ticket_${myDeviceId}`);
+            safeStorageRemove('hw_device_uuid');
+            document.cookie = "hw_client_spun=; max-age=0; path=/;";
+            document.cookie = "hw_device_uuid=; max-age=0; path=/;";
+            if (clientQrToken) {
+              document.cookie = `hw_qr_spun_${clientQrToken}=; max-age=0; path=/;`;
+              safeStorageRemove(`hw_qr_ticket_${clientQrToken}`);
+            }
+            document.cookie.split(';').forEach(c => {
+              const name = c.split('=')[0].trim();
+              if (name.startsWith('hw_')) {
+                document.cookie = `${name}=; max-age=0; path=/;`;
+              }
+            });
+          } catch (e) {}
+        }
 
-        // 2) Verificar en Supabase si este dispositivo o este token ya giró en alguna de las 12 sucursales
-        ticketSystem.getAllTickets().then(tickets => {
-          if (!tickets || !tickets.length) return;
-          const alreadyUsed = tickets.find(t => {
-            if (clientQrToken && t.qrToken === clientQrToken) return true;
-            if (t.cajeroNotas && t.cajeroNotas.includes(myDeviceId)) return true;
-            if (t.deviceId && t.deviceId === myDeviceId) return true;
-            return false;
-          });
-          if (alreadyUsed) {
-            safeStorageSet('hw_client_single_spin_ticket', JSON.stringify(alreadyUsed));
-            safeStorageSet(`hw_ticket_${myDeviceId}`, JSON.stringify(alreadyUsed));
-            try { document.cookie = "hw_client_spun=1; max-age=31536000; path=/; SameSite=Lax"; } catch (e) {}
-            lockClientSpinUI(alreadyUsed);
-          }
-        }).catch(() => {});
+        if (!isResetParam) {
+          // 1) Verificar bloqueo inmutable local (LocalStorage + Cookie para este celular en todas las sucursales)
+          try {
+            const prevTicketRaw = safeStorageGet('hw_client_single_spin_ticket') || safeStorageGet(`hw_ticket_${myDeviceId}`) || (clientQrToken ? safeStorageGet(`hw_qr_ticket_${clientQrToken}`) : null);
+            const hasSpunCookie = document.cookie.includes('hw_client_spun=1') || (clientQrToken && document.cookie.includes(`hw_qr_spun_${clientQrToken}=1`));
+            if (prevTicketRaw || hasSpunCookie) {
+              const parsedPrev = prevTicketRaw ? JSON.parse(prevTicketRaw) : null;
+              lockClientSpinUI(parsedPrev);
+            }
+          } catch (e) {}
+
+          // 2) Verificar en Supabase si este dispositivo o este token ya giró en alguna de las 12 sucursales
+          ticketSystem.getAllTickets().then(tickets => {
+            if (!tickets || !tickets.length) return;
+            const alreadyUsed = tickets.find(t => {
+              if (clientQrToken && t.qrToken === clientQrToken) return true;
+              if (t.cajeroNotas && t.cajeroNotas.includes(myDeviceId)) return true;
+              if (t.deviceId && t.deviceId === myDeviceId) return true;
+              return false;
+            });
+            if (alreadyUsed) {
+              safeStorageSet('hw_client_single_spin_ticket', JSON.stringify(alreadyUsed));
+              safeStorageSet(`hw_ticket_${myDeviceId}`, JSON.stringify(alreadyUsed));
+              try { document.cookie = "hw_client_spun=1; max-age=31536000; path=/; SameSite=Lax"; } catch (e) {}
+              lockClientSpinUI(alreadyUsed);
+            }
+          }).catch(() => {});
+        }
       } else if (initialMode === 'ADMIN') {
         switchView('ADMIN');
       } else {
@@ -3336,6 +3398,35 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       viewAdminBtn.addEventListener('click', () => switchView('ADMIN'));
       mobileReturnToTv.addEventListener('click', () => switchView('TV'));
 
+      function resetClientTestState() {
+        try {
+          safeStorageRemove('hw_client_single_spin_ticket');
+          safeStorageRemove(`hw_ticket_${myDeviceId}`);
+          safeStorageRemove('hw_device_uuid');
+          document.cookie = "hw_client_spun=; max-age=0; path=/;";
+          document.cookie = "hw_device_uuid=; max-age=0; path=/;";
+          if (clientQrToken) {
+            document.cookie = `hw_qr_spun_${clientQrToken}=; max-age=0; path=/;`;
+            safeStorageRemove(`hw_qr_ticket_${clientQrToken}`);
+          }
+          document.cookie.split(';').forEach(c => {
+            const name = c.split('=')[0].trim();
+            if (name.startsWith('hw_')) {
+              document.cookie = `${name}=; max-age=0; path=/;`;
+            }
+          });
+        } catch (e) {}
+        const newUrl = new URL(window.location.href);
+        newUrl.searchParams.set('reset', '1');
+        newUrl.searchParams.set('t', Date.now().toString());
+        window.location.href = newUrl.toString();
+      }
+
+      const mobileResetTestBtn = document.getElementById('mobileResetTestBtn');
+      if (mobileResetTestBtn) mobileResetTestBtn.addEventListener('click', resetClientTestState);
+      const mobileFooterResetBtn = document.getElementById('mobileFooterResetBtn');
+      if (mobileFooterResetBtn) mobileFooterResetBtn.addEventListener('click', resetClientTestState);
+
       if (goToAdminFromModalBtn) {
         goToAdminFromModalBtn.addEventListener('click', () => {
           redeemTicketModal.classList.add('hidden');
@@ -3406,7 +3497,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       });
 
       openTestRemoteBtn.addEventListener('click', () => {
-        const url = getRemoteUrl(branchSelect.value);
+        const url = getRemoteUrl(branchSelect.value) + '&reset=1';
         window.open(url, '_blank', 'width=420,height=750');
       });
 
