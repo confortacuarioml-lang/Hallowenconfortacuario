@@ -1500,14 +1500,21 @@ ALTER TABLE tickets ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Acceso total tickets" ON tickets;
 CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK (true);`;
 
+    function safeStorageGet(key) {
+      try { return window.localStorage ? window.localStorage.getItem(key) : null; } catch (e) { return null; }
+    }
+    function safeStorageSet(key, val) {
+      try { if (window.localStorage) window.localStorage.setItem(key, val); } catch (e) {}
+    }
+
     class TicketSystem {
       constructor() {
-        const storedUrl = localStorage.getItem('hw_supabase_url');
-        const storedKey = localStorage.getItem('hw_supabase_key');
+        const storedUrl = safeStorageGet('hw_supabase_url');
+        const storedKey = safeStorageGet('hw_supabase_key');
         this.supabaseUrl = (storedUrl && storedUrl.startsWith('https://')) ? storedUrl : DEFAULT_SUPABASE_URL;
         this.supabaseKey = (storedKey && storedKey.startsWith('eyJ')) ? storedKey : DEFAULT_SUPABASE_KEY;
-        localStorage.setItem('hw_supabase_url', this.supabaseUrl);
-        localStorage.setItem('hw_supabase_key', this.supabaseKey);
+        safeStorageSet('hw_supabase_url', this.supabaseUrl);
+        safeStorageSet('hw_supabase_key', this.supabaseKey);
         this.supabase = null;
         this.onChangeCallbacks = [];
         this.globalChannel = null;
@@ -1563,8 +1570,8 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       setCredentials(url, key) {
         this.supabaseUrl = (url || DEFAULT_SUPABASE_URL).trim();
         this.supabaseKey = (key || DEFAULT_SUPABASE_KEY).trim();
-        localStorage.setItem('hw_supabase_url', this.supabaseUrl);
-        localStorage.setItem('hw_supabase_key', this.supabaseKey);
+        safeStorageSet('hw_supabase_url', this.supabaseUrl);
+        safeStorageSet('hw_supabase_key', this.supabaseKey);
         this.initClient();
         this.notifyListeners();
       }
@@ -1577,7 +1584,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
 
       getLocalTickets() {
         try {
-          return JSON.parse(localStorage.getItem('hw_local_tickets') || '[]');
+          return JSON.parse(safeStorageGet('hw_local_tickets') || '[]');
         } catch (e) {
           return [];
         }
@@ -1591,7 +1598,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         } else {
           tickets.unshift(ticket);
         }
-        localStorage.setItem('hw_local_tickets', JSON.stringify(tickets));
+        safeStorageSet('hw_local_tickets', JSON.stringify(tickets));
         if (this.globalChannel) {
           try { this.globalChannel.postMessage({ type: 'DB_UPDATED' }); } catch (e) {}
         }
@@ -1603,7 +1610,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         const item = tickets.find(t => t.codigo.toUpperCase() === codigo.toUpperCase());
         if (item) {
           Object.assign(item, updates);
-          localStorage.setItem('hw_local_tickets', JSON.stringify(tickets));
+          safeStorageSet('hw_local_tickets', JSON.stringify(tickets));
           if (this.globalChannel) {
             try { this.globalChannel.postMessage({ type: 'DB_UPDATED' }); } catch (e) {}
           }
@@ -2776,7 +2783,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       const urlParams = new URLSearchParams(window.location.search);
       const initialMode = (urlParams.get('mode') || '').toUpperCase();
       const isClientQrMode = (initialMode === 'REMOTE' || initialMode === 'MOBILE' || initialMode === 'CLIENT');
-      const savedTvBranch = !isClientQrMode ? localStorage.getItem('hw_saved_branch_id') : null;
+      const savedTvBranch = !isClientQrMode ? safeStorageGet('hw_saved_branch_id') : null;
       const initialBranch = urlParams.get('branch') || savedTvBranch || 'suc_01';
       const clientQrToken = (urlParams.get('qr') || '').trim();
       let clientSpinLocked = false;
@@ -2788,10 +2795,10 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       // Token único por Sucursal para cada QR en pantalla (Límite de 1 giro por QR)
       function getOrCreateBranchQrToken(branchId) {
         const key = `hw_active_qr_token_${branchId}`;
-        let tok = localStorage.getItem(key);
+        let tok = safeStorageGet(key);
         if (!tok) {
           tok = 'QR-' + Math.random().toString(36).slice(2, 8).toUpperCase();
-          try { localStorage.setItem(key, tok); } catch (e) {}
+          safeStorageSet(key, tok);
         }
         return tok;
       }
@@ -3099,7 +3106,9 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       function renderBranchLinksDirectory() {
         if (!branchLinksGrid) return;
         let baseUrl = window.location.href.split('?')[0].split('#')[0];
-        if (baseUrl.includes('localhost') || baseUrl.includes('127.0.0.1') || baseUrl.includes('192.168.') || baseUrl.startsWith('file:')) {
+        if (baseUrl.includes('-confort1.vercel.app')) {
+          baseUrl = 'https://halloween-roulette-jet.vercel.app/';
+        } else if (baseUrl.includes('localhost') || baseUrl.includes('127.0.0.1') || baseUrl.includes('192.168.') || baseUrl.startsWith('file:')) {
           baseUrl = window.__LIVE_TUNNEL_URL__ || baseUrl;
         }
         branchLinksGrid.innerHTML = Object.keys(BRANCHES).map(bKey => {
@@ -3690,7 +3699,9 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       function getRemoteUrl(branchId) {
         const publicTunnelUrl = window.__LIVE_TUNNEL_URL__ || 'https://principal-alone-tongue-spoke.trycloudflare.com/';
         let baseUrl = window.location.href.split('?')[0].split('#')[0];
-        if (
+        if (baseUrl.includes('-confort1.vercel.app')) {
+          baseUrl = 'https://halloween-roulette-jet.vercel.app/';
+        } else if (
           baseUrl.includes('localhost') ||
           baseUrl.includes('127.0.0.1') ||
           baseUrl.includes('192.168.') ||
