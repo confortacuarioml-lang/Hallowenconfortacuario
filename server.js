@@ -1,12 +1,26 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { spawn } = require('child_process');
 
 const PORT = 3000;
 const PUBLIC_DIR = __dirname;
 const DB_FILE = path.join(__dirname, 'tickets-db.json');
 
+function getLocalIP() {
+  const nets = os.networkInterfaces();
+  for (const name of Object.keys(nets)) {
+    for (const net of nets[name] || []) {
+      if (net.family === 'IPv4' && !net.internal) {
+        return net.address;
+      }
+    }
+  }
+  return '127.0.0.1';
+}
+
+const LOCAL_IP = getLocalIP();
 let currentTunnelUrl = '';
 
 // Cargar o inicializar base de datos local centralizada en el servidor
@@ -46,11 +60,11 @@ function startPublicTunnel() {
 
   try {
     const proc = useCloudflared
-      ? spawn(cloudflaredPath, ['tunnel', '--url', `http://192.168.2.193:${PORT}`])
+      ? spawn(cloudflaredPath, ['tunnel', '--url', `http://${LOCAL_IP}:${PORT}`])
       : spawn('ssh', [
           '-o', 'StrictHostKeyChecking=no',
           '-o', 'ServerAliveInterval=30',
-          '-R', `80:192.168.2.193:${PORT}`,
+          '-R', `80:${LOCAL_IP}:${PORT}`,
           'nokey@localhost.run'
         ]);
 
@@ -267,7 +281,7 @@ const handleRequest = async (req, res) => {
         }
         const injected = html.replace(
           '<script>',
-          `<script>window.__LIVE_TUNNEL_URL__ = ${JSON.stringify(currentTunnelUrl || '')};\n`
+          `<script>window.__LIVE_TUNNEL_URL__ = ${JSON.stringify(currentTunnelUrl || '')}; window.__LOCAL_SERVER_ORIGIN__ = ${JSON.stringify(`http://${LOCAL_IP}:${PORT}`)};\n`
         );
         res.end(injected);
       });
@@ -285,7 +299,7 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log(`\n======================================================`);
   console.log(`🎃 Servidor Ruleta Halloween + API Real-Time Activo`);
   console.log(`------------------------------------------------------`);
-  console.log(`📱 Red Local (Puerto 3000): http://192.168.2.193:${PORT}`);
+  console.log(`📱 Red Local (Puerto 3000): http://${LOCAL_IP}:${PORT}`);
   console.log(`======================================================\n`);
   startPublicTunnel();
 });
@@ -293,5 +307,5 @@ server.listen(PORT, '0.0.0.0', () => {
 const server80 = http.createServer(handleRequest);
 server80.on('error', () => {});
 server80.listen(80, '0.0.0.0', () => {
-  console.log(`✅ Puerto 80 también activo: http://192.168.2.193/`);
+  console.log(`✅ Puerto 80 también activo: http://${LOCAL_IP}/`);
 });

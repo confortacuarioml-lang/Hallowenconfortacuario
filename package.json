@@ -1,0 +1,9 @@
+{
+  "name": "halloween-confort-acuario",
+  "version": "1.0.0",
+  "description": "Ruleta Halloween Confort Acuario - 12 Sucursales en Simultáneo con Supabase + Vercel",
+  "main": "index.html",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

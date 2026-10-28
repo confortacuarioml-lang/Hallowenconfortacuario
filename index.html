@@ -653,6 +653,10 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5">
+        <button id="toggleBranchLinksBtn" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold flex items-center gap-1.5 transition shadow">
+          <i class="fa-solid fa-link"></i>
+          <span>Links 12 Sucursales</span>
+        </button>
         <button id="refreshAdminBtn" class="px-3.5 py-2 rounded-xl bg-purple-900 hover:bg-purple-800 text-amber-300 border border-purple-600 text-xs font-bold flex items-center gap-1.5 transition">
           <i class="fa-solid fa-rotate"></i>
           <span>Actualizar</span>
@@ -662,6 +666,23 @@
           <span>Exportar Excel (CSV)</span>
         </button>
       </div>
+    </div>
+
+    <!-- Panel Desplegable: Links Directos para las 12 Sucursales en Simultáneo (Vercel / Cloud) -->
+    <div id="branchLinksPanel" class="hidden mb-6 p-4 sm:p-5 rounded-2xl bg-purple-950/90 border-2 border-amber-500/50 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <h3 class="text-sm sm:text-base font-black text-amber-300 flex items-center gap-2">
+            <i class="fa-solid fa-network-wired"></i>
+            <span>LINKS DIRECTOS PARA LAS 12 SUCURSALES EN SIMULTÁNEO</span>
+          </h3>
+          <p class="text-xs text-purple-200 mt-0.5">Copiá y enviá a cada sucursal su link exclusivo de <b>TV 32"</b> y su link de <b>Caja</b>. Cada local opera en su propio canal sin mezclarse.</p>
+        </div>
+        <button id="closeBranchLinksBtn" class="w-8 h-8 rounded-lg bg-purple-900 hover:bg-purple-800 text-white flex items-center justify-center text-sm border border-purple-600">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="branchLinksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
     </div>
 
     <!-- Tarjetas de Métricas KPI en Vivo -->
@@ -1272,9 +1293,22 @@
        ============================================================ */
     const DEFAULT_SUPABASE_URL = 'https://dquomvpwdnzraoviyfqh.supabase.co';
     const DEFAULT_SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRxdW9tdnB3ZG56cmFvdml5ZnFoIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5MzExNDQ0MCwiZXhwIjoyMTA4NjkwNDQwfQ.1vlRQy-oUrwRje_RewQZ04GfhzucRWCTFxgWgY-pxpY';
-    const API_BASE = (window.location.hostname.includes('trycloudflare.com') || window.location.hostname.includes('lhr.life'))
-      ? ''
-      : 'http://192.168.2.193:3000';
+    const IS_CLOUD_HOSTED = (
+      window.location.hostname.includes('vercel.app') ||
+      window.location.hostname.includes('github.io') ||
+      window.location.hostname.includes('netlify.app') ||
+      (window.location.protocol === 'https:' &&
+       !window.location.hostname.includes('trycloudflare.com') &&
+       !window.location.hostname.includes('lhr.life') &&
+       !window.location.hostname.includes('localhost') &&
+       !window.location.hostname.includes('127.0.0.1') &&
+       !window.location.hostname.includes('192.168.'))
+    );
+    const API_BASE = IS_CLOUD_HOSTED
+      ? null
+      : ((window.location.hostname.includes('trycloudflare.com') || window.location.hostname.includes('lhr.life'))
+          ? ''
+          : (window.__LOCAL_SERVER_ORIGIN__ || (window.location.protocol.startsWith('http') && !window.location.hostname.includes('localhost') ? window.location.origin : 'http://192.168.2.205:3000')));
 
     const SUPABASE_SQL_SETUP = `-- Ejecutar en Supabase > SQL Editor > New Query
 CREATE TABLE IF NOT EXISTS tickets (
@@ -1414,13 +1448,15 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         const localTickets = this.getLocalTickets();
         let serverTickets = [];
 
-        try {
-          const resp = await fetch(`${API_BASE}/api/tickets`);
-          if (resp.ok) {
-            const json = await resp.json();
-            if (Array.isArray(json.tickets)) serverTickets = json.tickets;
-          }
-        } catch (e) {}
+        if (!IS_CLOUD_HOSTED && API_BASE !== null) {
+          try {
+            const resp = await fetch(`${API_BASE}/api/tickets`);
+            if (resp.ok) {
+              const json = await resp.json();
+              if (Array.isArray(json.tickets)) serverTickets = json.tickets;
+            }
+          } catch (e) {}
+        }
 
         let supabaseTickets = [];
         if (this.supabase) {
@@ -1429,22 +1465,27 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
               .from('tickets')
               .select('*')
               .order('fecha_emision', { ascending: false })
-              .limit(500);
+              .limit(1000);
 
             if (!error && data) {
-              supabaseTickets = data.map(row => ({
-                codigo: row.codigo,
-                estado: row.estado,
-                fechaEmision: row.fecha_emision ? new Date(row.fecha_emision).toLocaleString('es-AR') : '',
-                branchId: row.branch_id,
-                branchName: row.branch_name,
-                prize: row.prize_title,
-                prizeSubtitle: row.prize_subtitle || '',
-                prizeDisclaimer: row.prize_disclaimer || '',
-                fechaCanje: row.fecha_canje ? new Date(row.fecha_canje).toLocaleString('es-AR') : '',
-                sucursalCanje: row.branch_canje || '',
-                cajeroNotas: row.cajero_notas || ''
-              }));
+              supabaseTickets = data.map(row => {
+                const rawNotes = row.cajero_notas || '';
+                const qrMatch = rawNotes.match(/\[QR:([A-Z0-9-]+)\]/);
+                return {
+                  codigo: row.codigo,
+                  estado: row.estado,
+                  fechaEmision: row.fecha_emision ? new Date(row.fecha_emision).toLocaleString('es-AR') : '',
+                  branchId: row.branch_id,
+                  branchName: row.branch_name,
+                  prize: row.prize_title,
+                  prizeSubtitle: row.prize_subtitle || '',
+                  prizeDisclaimer: row.prize_disclaimer || '',
+                  fechaCanje: row.fecha_canje ? new Date(row.fecha_canje).toLocaleString('es-AR') : '',
+                  sucursalCanje: row.branch_canje || '',
+                  cajeroNotas: rawNotes.replace(/\[QR:[A-Z0-9-]+\]\s*/g, ''),
+                  qrToken: qrMatch ? qrMatch[1] : null
+                };
+              });
             }
           } catch (e) {}
         }
@@ -1466,19 +1507,22 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       async registerTicket(ticketData) {
         this.saveLocalTicket(ticketData);
 
-        try {
-          fetch(`${API_BASE}/api/tickets`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(ticketData)
-          }).catch(() => {});
-        } catch (e) {}
+        if (!IS_CLOUD_HOSTED && API_BASE !== null) {
+          try {
+            fetch(`${API_BASE}/api/tickets`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(ticketData)
+            }).catch(() => {});
+          } catch (e) {}
+        }
 
         if (!this.supabase) {
           return { success: true, localOnly: true, ticket: ticketData };
         }
 
         try {
+          const qrTag = ticketData.qrToken ? `[QR:${ticketData.qrToken}] ` : '';
           const { error } = await this.supabase.from('tickets').insert([{
             codigo: ticketData.codigo,
             estado: 'PENDIENTE',
@@ -1488,7 +1532,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
             prize_subtitle: ticketData.prizeSubtitle || '',
             prize_disclaimer: ticketData.prizeDisclaimer || '',
             branch_canje: 'Pendiente de canje',
-            cajero_notas: 'Sin canjear aún'
+            cajero_notas: `${qrTag}Sin canjear aún`
           }]);
 
           if (error) {
@@ -1521,7 +1565,8 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
               prizeSubtitle: found.prizeSubtitle || '',
               fechaCanje: found.fechaCanje || '',
               sucursalCanje: found.sucursalCanje || '',
-              cajeroNotas: found.cajeroNotas || ''
+              cajeroNotas: found.cajeroNotas || '',
+              qrToken: found.qrToken || null
             }
           };
         }
@@ -1555,28 +1600,31 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           cajeroNotas: notas || 'Canjeado en sucursal'
         });
 
-        try {
-          await fetch(`${API_BASE}/api/redeem`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              codigo,
-              sucursalCanje,
-              notas: notas || 'Canjeado en sucursal',
-              fechaCanje
-            })
-          });
-        } catch (e) {}
+        if (!IS_CLOUD_HOSTED && API_BASE !== null) {
+          try {
+            await fetch(`${API_BASE}/api/redeem`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                codigo,
+                sucursalCanje,
+                notas: notas || 'Canjeado en sucursal',
+                fechaCanje
+              })
+            });
+          } catch (e) {}
+        }
 
         if (this.supabase) {
           try {
+            const qrPrefix = check.ticket.qrToken ? `[QR:${check.ticket.qrToken}] ` : '';
             await this.supabase
               .from('tickets')
               .update({
                 estado: 'CANJEADO',
                 fecha_canje: nowIso,
                 branch_canje: sucursalCanje,
-                cajero_notas: notas || 'Canjeado en sucursal'
+                cajero_notas: `${qrPrefix}${notas || 'Canjeado en sucursal'}`
               })
               .eq('codigo', codigo);
           } catch (e) {}
@@ -1748,6 +1796,8 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         this.broadcastChannel = null;
         this.sseSource = null;
         this.supaChannel = null;
+        this.supaSubscribed = false;
+        this.pendingSupaBroadcasts = [];
         this.isHost = true;
         this.processedEvents = new Set();
       }
@@ -1757,36 +1807,39 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         this.isHost = isHost;
         this.cleanup();
 
-        // 1. Canal SSE en Tiempo Real del Servidor Local (Conecta Celular y PC en 5ms)
-        try {
-          this.sseSource = new EventSource(`${API_BASE}/api/stream`);
-          this.sseSource.onopen = () => {
-            updateSyncUI(true, this.isHost ? 'Ruleta Conectada (Red)' : 'Conectado a Ruleta');
-          };
-          this.sseSource.onmessage = (e) => {
-            try {
-              const data = JSON.parse(e.data);
-              if (data.tunnelUrl) {
-                window.__LIVE_TUNNEL_URL__ = data.tunnelUrl;
-                window.dispatchEvent(new CustomEvent('tunnel-url-updated'));
-              }
-              if (data.type === 'TUNNEL_URL_UPDATED') {
-                return;
-              }
-              if (data.type === 'DB_UPDATED') {
-                ticketSystem.notifyListeners();
-                return;
-              }
-              this.handleIncomingMessage(data);
-            } catch (err) {}
-          };
-        } catch (e) {}
+        // 1. Canal SSE en Tiempo Real del Servidor Local (solo en entorno local, omitido en Vercel Cloud)
+        if (!IS_CLOUD_HOSTED && API_BASE !== null) {
+          try {
+            this.sseSource = new EventSource(`${API_BASE}/api/stream`);
+            this.sseSource.onopen = () => {
+              updateSyncUI(true, this.isHost ? 'Ruleta Conectada (Red)' : 'Conectado a Ruleta');
+            };
+            this.sseSource.onmessage = (e) => {
+              try {
+                const data = JSON.parse(e.data);
+                if (data.tunnelUrl) {
+                  window.__LIVE_TUNNEL_URL__ = data.tunnelUrl;
+                  window.dispatchEvent(new CustomEvent('tunnel-url-updated'));
+                }
+                if (data.type === 'TUNNEL_URL_UPDATED') {
+                  return;
+                }
+                if (data.type === 'DB_UPDATED') {
+                  ticketSystem.notifyListeners();
+                  return;
+                }
+                this.handleIncomingMessage(data);
+              } catch (err) {}
+            };
+          } catch (e) {}
+        }
 
-        // 2. Canal Broadcast en Tiempo Real vía Supabase (Funciona incluso con 4G/Datos Móviles)
+        // 2. Canal Broadcast en Tiempo Real vía Supabase (Aislado por Sucursal: suc_01 a suc_12 en Vercel + 4G/5G)
         try {
           if (ticketSystem && ticketSystem.supabase) {
+            this.supaSubscribed = false;
             this.supaChannel = ticketSystem.supabase.channel(`hw-live-${this.currentBranch}`, {
-              config: { broadcast: { self: false } }
+              config: { broadcast: { self: false, ack: true } }
             });
             this.supaChannel
               .on('broadcast', { event: 'roulette-msg' }, (payload) => {
@@ -1796,7 +1849,15 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
               })
               .subscribe((status) => {
                 if (status === 'SUBSCRIBED') {
-                  updateSyncUI(true, 'Sincronizado (Cloud + Red)');
+                  this.supaSubscribed = true;
+                  updateSyncUI(true, IS_CLOUD_HOSTED ? 'Sincronizado (Cloud 12 Suc.)' : 'Sincronizado (Cloud + Red)');
+                  // Enviar eventos en cola si el cliente giró mientras abría el WebSocket en 4G
+                  while (this.pendingSupaBroadcasts.length > 0) {
+                    const queued = this.pendingSupaBroadcasts.shift();
+                    try {
+                      this.supaChannel.send({ type: 'broadcast', event: 'roulette-msg', payload: queued });
+                    } catch (err) {}
+                  }
                 }
               });
           }
@@ -1915,24 +1976,30 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           this.processedEvents.add(payload.eventId);
         }
 
-        // 1. Enviar al Servidor Local (/api/event) -> llega en 5ms a la PC y celulares
-        try {
-          fetch(`${API_BASE}/api/event`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          }).catch(() => {});
-        } catch (e) {}
-
-        // 2. Enviar por Supabase Realtime Broadcast
-        if (this.supaChannel) {
+        // 1. Enviar al Servidor Local (/api/event) cuando corre en red local
+        if (!IS_CLOUD_HOSTED && API_BASE !== null) {
           try {
-            this.supaChannel.send({
-              type: 'broadcast',
-              event: 'roulette-msg',
-              payload: payload
-            });
+            fetch(`${API_BASE}/api/event`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            }).catch(() => {});
           } catch (e) {}
+        }
+
+        // 2. Enviar por Supabase Realtime Broadcast (con cola garantizada para 4G/Vercel)
+        if (this.supaChannel) {
+          if (this.supaSubscribed) {
+            try {
+              this.supaChannel.send({
+                type: 'broadcast',
+                event: 'roulette-msg',
+                payload: payload
+              });
+            } catch (e) {}
+          } else {
+            this.pendingSupaBroadcasts.push(payload);
+          }
         }
 
         // 3. PeerJS + BroadcastChannel + Storage
@@ -2484,33 +2551,48 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
 
       // Leer parámetros URL (?mode=CLIENT&branch=suc_XX&qr=QR-XXXX o ?mode=ADMIN)
       const urlParams = new URLSearchParams(window.location.search);
-      const initialBranch = urlParams.get('branch') || 'suc_01';
       const initialMode = (urlParams.get('mode') || '').toUpperCase();
-      const clientQrToken = (urlParams.get('qr') || '').trim();
       const isClientQrMode = (initialMode === 'REMOTE' || initialMode === 'MOBILE' || initialMode === 'CLIENT');
+      const savedTvBranch = !isClientQrMode ? localStorage.getItem('hw_saved_branch_id') : null;
+      const initialBranch = urlParams.get('branch') || savedTvBranch || 'suc_01';
+      const clientQrToken = (urlParams.get('qr') || '').trim();
       let clientSpinLocked = false;
 
-      // Token único para cada QR en pantalla (Límite de 1 giro por QR)
-      let activeQrToken = localStorage.getItem('hw_active_qr_token') || ('QR-' + Math.random().toString(36).slice(2, 8).toUpperCase());
-      localStorage.setItem('hw_active_qr_token', activeQrToken);
+      if (urlParams.get('branch') && BRANCHES[urlParams.get('branch')] && initialMode === 'ADMIN') {
+        adminBranchFilter.value = urlParams.get('branch');
+      }
+
+      // Token único por Sucursal para cada QR en pantalla (Límite de 1 giro por QR)
+      function getOrCreateBranchQrToken(branchId) {
+        const key = `hw_active_qr_token_${branchId}`;
+        let tok = localStorage.getItem(key);
+        if (!tok) {
+          tok = 'QR-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+          try { localStorage.setItem(key, tok); } catch (e) {}
+        }
+        return tok;
+      }
+
+      let activeQrToken = getOrCreateBranchQrToken(initialBranch);
 
       function updateHostQrBadge(used) {
         const badge = document.getElementById('qrStatusBadgeMini');
         if (!badge) return;
         if (used) {
-          badge.className = "text-[10px] bg-red-600 text-white font-extrabold px-2 py-0.5 rounded uppercase";
+          badge.className = "text-[9px] bg-red-600 text-white font-extrabold px-1.5 py-0.5 rounded uppercase";
           badge.innerText = "🔒 QR Usado (1/1)";
         } else {
-          badge.className = "text-[10px] bg-emerald-600 text-white font-extrabold px-2 py-0.5 rounded uppercase";
-          badge.innerText = "🟢 1 Uso Disponible";
+          badge.className = "text-[9px] bg-emerald-600 text-white font-extrabold px-1.5 py-0.5 rounded uppercase";
+          badge.innerText = "🟢 1 Uso";
         }
       }
 
       function createNewQrToken() {
+        const bId = branchSelect.value || 'suc_01';
         activeQrToken = 'QR-' + Math.random().toString(36).slice(2, 8).toUpperCase();
-        try { localStorage.setItem('hw_active_qr_token', activeQrToken); } catch (e) {}
+        try { localStorage.setItem(`hw_active_qr_token_${bId}`, activeQrToken); } catch (e) {}
         updateHostQrBadge(false);
-        generateQrCodes(branchSelect.value);
+        generateQrCodes(bId);
       }
 
       const refreshQrTokenBtn = document.getElementById('refreshQrTokenBtn');
@@ -2772,8 +2854,78 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
 
       branchSelect.addEventListener('change', (e) => {
         const newBranch = e.target.value;
+        if (!isClientQrMode) {
+          try {
+            localStorage.setItem('hw_saved_branch_id', newBranch);
+            const nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set('branch', newBranch);
+            window.history.replaceState(null, '', nextUrl.toString());
+          } catch (err) {}
+        }
+        activeQrToken = getOrCreateBranchQrToken(newBranch);
+        updateHostQrBadge(false);
         setBranch(newBranch);
       });
+
+      // Panel Directorio de Links para las 12 Sucursales en Simultáneo
+      const toggleBranchLinksBtn = document.getElementById('toggleBranchLinksBtn');
+      const closeBranchLinksBtn = document.getElementById('closeBranchLinksBtn');
+      const branchLinksPanel = document.getElementById('branchLinksPanel');
+      const branchLinksGrid = document.getElementById('branchLinksGrid');
+
+      function renderBranchLinksDirectory() {
+        if (!branchLinksGrid) return;
+        let baseUrl = window.location.href.split('?')[0].split('#')[0];
+        if (baseUrl.includes('localhost') || baseUrl.includes('127.0.0.1') || baseUrl.includes('192.168.') || baseUrl.startsWith('file:')) {
+          baseUrl = window.__LIVE_TUNNEL_URL__ || baseUrl;
+        }
+        branchLinksGrid.innerHTML = Object.keys(BRANCHES).map(bKey => {
+          const b = BRANCHES[bKey];
+          const tvLink = `${baseUrl}?branch=${bKey}`;
+          const cajaLink = `${baseUrl}?mode=ADMIN&branch=${bKey}`;
+          return `
+            <div class="p-3 rounded-xl bg-black/50 border border-purple-700/60 flex flex-col justify-between gap-2">
+              <div>
+                <div class="text-xs font-black text-amber-300">${b.name}</div>
+                <div class="text-[10px] text-purple-300 truncate">${b.address}</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button data-copy-link="${tvLink}" class="btn-copy-branch-link flex-1 py-1.5 px-2 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-bold text-[10px] flex items-center justify-center gap-1 transition">
+                  <i class="fa-solid fa-tv"></i>
+                  <span>Copiar Link TV 32"</span>
+                </button>
+                <button data-copy-link="${cajaLink}" class="btn-copy-branch-link flex-1 py-1.5 px-2 rounded-lg bg-purple-800 hover:bg-purple-700 text-amber-300 border border-amber-500/30 font-bold text-[10px] flex items-center justify-center gap-1 transition">
+                  <i class="fa-solid fa-cash-register"></i>
+                  <span>Link Caja</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        branchLinksGrid.querySelectorAll('.btn-copy-branch-link').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const urlToCopy = btn.getAttribute('data-copy-link');
+            navigator.clipboard.writeText(urlToCopy).then(() => {
+              const prevHtml = btn.innerHTML;
+              btn.innerHTML = `<i class="fa-solid fa-check"></i><span>¡Copiado!</span>`;
+              setTimeout(() => { btn.innerHTML = prevHtml; }, 1500);
+            });
+          });
+        });
+      }
+
+      if (toggleBranchLinksBtn && branchLinksPanel) {
+        toggleBranchLinksBtn.addEventListener('click', () => {
+          branchLinksPanel.classList.toggle('hidden');
+          if (!branchLinksPanel.classList.contains('hidden')) {
+            renderBranchLinksDirectory();
+          }
+        });
+      }
+      if (closeBranchLinksBtn && branchLinksPanel) {
+        closeBranchLinksBtn.addEventListener('click', () => branchLinksPanel.classList.add('hidden'));
+      }
 
       viewTvBtn.addEventListener('click', () => switchView('TV'));
       viewMobileBtn.addEventListener('click', () => switchView('MOBILE'));
@@ -3300,18 +3452,20 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         generateQrCodes(branchSelect.value);
       });
 
-      fetch(`${API_BASE}/api/tunnel`)
-        .then(r => r.json())
-        .then(d => {
-          if (d && d.tunnelUrl) {
-            window.__LIVE_TUNNEL_URL__ = d.tunnelUrl;
-            generateQrCodes(branchSelect.value);
-          }
-        })
-        .catch(() => {});
+      if (!IS_CLOUD_HOSTED && API_BASE !== null) {
+        fetch(`${API_BASE}/api/tunnel`)
+          .then(r => r.json())
+          .then(d => {
+            if (d && d.tunnelUrl) {
+              window.__LIVE_TUNNEL_URL__ = d.tunnelUrl;
+              generateQrCodes(branchSelect.value);
+            }
+          })
+          .catch(() => {});
+      }
 
       function getRemoteUrl(branchId) {
-        const publicTunnelUrl = window.__LIVE_TUNNEL_URL__ || 'https://definition-kathy-marion-versus.trycloudflare.com/';
+        const publicTunnelUrl = window.__LIVE_TUNNEL_URL__ || 'https://principal-alone-tongue-spoke.trycloudflare.com/';
         let baseUrl = window.location.href.split('?')[0].split('#')[0];
         if (
           baseUrl.includes('localhost') ||
