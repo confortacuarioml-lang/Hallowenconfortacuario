@@ -765,9 +765,6 @@
       <button id="mobileFooterResetBtn" type="button" class="text-[11px] text-orange-400 hover:text-amber-300 underline font-medium transition flex items-center gap-1">
         <i class="fa-solid fa-rotate-right text-[10px]"></i> ¿Estás probando? Reiniciar para girar de nuevo
       </button>
-      <button id="mobileReturnToTv" class="text-xs text-purple-400 hover:text-amber-300 underline font-medium transition">
-        <i class="fa-solid fa-arrow-left mr-1"></i> Volver a la Pantalla Principal (Modo TV)
-      </button>
     </div>
 
   </main>
@@ -3396,7 +3393,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       viewTvBtn.addEventListener('click', () => switchView('TV'));
       viewMobileBtn.addEventListener('click', () => switchView('MOBILE'));
       viewAdminBtn.addEventListener('click', () => switchView('ADMIN'));
-      mobileReturnToTv.addEventListener('click', () => switchView('TV'));
+      if (mobileReturnToTv) mobileReturnToTv.addEventListener('click', () => switchView('TV'));
 
       function resetClientTestState() {
         try {
