@@ -331,8 +331,8 @@
         <span id="syncText" class="text-purple-200 font-medium">Sincronizado</span>
       </div>
 
-      <!-- Botones de Gestión de Vouchers y Conexión Supabase -->
-      <div class="flex items-center gap-2">
+      <!-- Botones de Gestión de Vouchers y Conexión Supabase (Ocultos del Header) -->
+      <div class="hidden">
         <button id="openRedeemModalBtn" class="px-3 py-1.5 rounded-xl bg-purple-900/80 hover:bg-purple-800 text-amber-300 hover:text-white border border-amber-500/40 font-bold text-xs flex items-center space-x-1.5 transition shadow">
           <i class="fa-solid fa-ticket text-orange-400"></i>
           <span>Canjear Rápido</span>
@@ -3616,22 +3616,28 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       }
 
       // Modal Canjear Voucher Rápido
-      openRedeemModalBtn.addEventListener('click', () => {
-        redeemTicketModal.classList.remove('hidden');
-        redeemBranchSelect.value = branchSelect.value;
-        redeemCodeInput.focus();
-      });
-      closeRedeemModalBtn.addEventListener('click', () => redeemTicketModal.classList.add('hidden'));
-      redeemTicketModal.addEventListener('click', (e) => {
-        if (e.target === redeemTicketModal) redeemTicketModal.classList.add('hidden');
-      });
+      if (openRedeemModalBtn) {
+        openRedeemModalBtn.addEventListener('click', () => {
+          redeemTicketModal.classList.remove('hidden');
+          redeemBranchSelect.value = branchSelect.value;
+          redeemCodeInput.focus();
+        });
+      }
+      if (closeRedeemModalBtn) closeRedeemModalBtn.addEventListener('click', () => redeemTicketModal.classList.add('hidden'));
+      if (redeemTicketModal) {
+        redeemTicketModal.addEventListener('click', (e) => {
+          if (e.target === redeemTicketModal) redeemTicketModal.classList.add('hidden');
+        });
+      }
 
       // Modal Configurar Supabase
-      openSheetsModalBtn.addEventListener('click', () => sheetsConfigModal.classList.remove('hidden'));
-      closeSheetsModalBtn.addEventListener('click', () => sheetsConfigModal.classList.add('hidden'));
-      sheetsConfigModal.addEventListener('click', (e) => {
-        if (e.target === sheetsConfigModal) sheetsConfigModal.classList.add('hidden');
-      });
+      if (openSheetsModalBtn) openSheetsModalBtn.addEventListener('click', () => sheetsConfigModal.classList.remove('hidden'));
+      if (closeSheetsModalBtn) closeSheetsModalBtn.addEventListener('click', () => sheetsConfigModal.classList.add('hidden'));
+      if (sheetsConfigModal) {
+        sheetsConfigModal.addEventListener('click', (e) => {
+          if (e.target === sheetsConfigModal) sheetsConfigModal.classList.add('hidden');
+        });
+      }
 
       saveSheetsUrlBtn.addEventListener('click', () => {
         const url = supabaseUrlInput ? supabaseUrlInput.value.trim() : DEFAULT_SUPABASE_URL;
