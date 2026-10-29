@@ -472,146 +472,149 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- COLUMNA DERECHA (30%): PANEL DE CONTROL FLOTANTE COMPACTO                 -->
     <!-- ========================================================================= -->
-    <aside class="w-full lg:w-[32%] xl:w-[30%] px-3 sm:px-4 lg:pr-5 py-2.5 flex flex-col justify-center items-center">
-      <div class="w-full max-w-[410px] flex flex-col gap-2">
+    <!-- COLUMNA DERECHA: PANEL DE CONTROL Y QR DINÁMICO PROMINENTE               -->
+    <!-- ========================================================================= -->
+    <aside class="w-full lg:w-[34%] xl:w-[32%] px-3 sm:px-4 lg:pr-5 py-2.5 flex flex-col justify-center items-center">
+      <div class="w-full max-w-[420px] flex flex-col gap-2.5">
 
-        <!-- TARJETA PRINCIPAL DE GIRO Y PREMIO -->
-        <div class="rounded-[22px] bg-[#0c051c]/85 backdrop-blur-md border border-purple-500/40 p-3.5 sm:p-4 shadow-[0_0_45px_rgba(0,0,0,0.85)]">
+        <!-- 1. TARJETA PROMINENTE: QR DINÁMICO DE TURNO ÚNICO -->
+        <div id="dynamicQrCard" class="w-full rounded-[24px] bg-gradient-to-b from-[#1a0836]/95 via-[#0f0422]/95 to-[#1c0838]/95 backdrop-blur-md border-2 border-amber-500/60 p-4 sm:p-5 shadow-[0_0_40px_rgba(255,140,0,0.35)] flex flex-col items-center text-center relative overflow-hidden">
+          
+          <!-- Efecto de resplandor superior -->
+          <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-24 bg-gradient-to-b from-amber-500/30 to-transparent blur-2xl pointer-events-none"></div>
 
-          <!-- Botón Principal Naranja Brillante con Ícono de Rueda y Flecha -->
-          <div class="mb-3">
-            <button id="spinBtnTv" class="btn-spin-glossy w-full py-3.5 px-5 rounded-2xl font-black text-white text-base sm:text-lg uppercase tracking-wider flex items-center justify-center gap-3">
-              <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="12" cy="12" r="9.5" />
-                <circle cx="12" cy="12" r="2.2" fill="currentColor" />
-                <line x1="12" y1="2.5" x2="12" y2="9.8" />
-                <line x1="12" y1="14.2" x2="12" y2="21.5" />
-                <line x1="2.5" y1="12" x2="9.8" y2="12" />
-                <line x1="14.2" y1="12" x2="21.5" y2="12" />
-                <line x1="5.3" y1="5.3" x2="10.4" y2="10.4" />
-                <line x1="13.6" y1="13.6" x2="18.7" y2="18.7" />
-                <line x1="18.7" y1="5.3" x2="13.6" y2="10.4" />
-                <line x1="10.4" y1="13.6" x2="5.3" y2="18.7" />
-              </svg>
-              <span>GIRAR LA RULETA</span>
-              <i class="fa-solid fa-arrow-right text-sm ml-1"></i>
+          <!-- Encabezado con Ícono y Título -->
+          <div class="flex items-center gap-2 mb-1 z-10">
+            <span class="text-xl animate-bounce">📱</span>
+            <h3 class="text-base sm:text-lg font-black text-amber-300 font-festive tracking-wide uppercase drop-shadow">
+              ¡GIRÁ DESDE TU MÓVIL!
+            </h3>
+            <span class="text-xl animate-bounce" style="animation-delay: 0.3s;">🎃</span>
+          </div>
+
+          <!-- Badge de Estado del Turno -->
+          <div class="flex items-center gap-2 mb-3 z-10">
+            <span id="qrStatusBadgeMini" class="text-[11px] bg-emerald-600/90 text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow animate-pulse">
+              🟢 TURNO LISTO (1 USO)
+            </span>
+            <span id="tvAutoRotateNotice" class="hidden text-[10px] font-bold text-amber-300 px-2.5 py-0.5 rounded-full bg-orange-600/30 border border-orange-500/40">
+              ⏳ Próximo turno en 3s...
+            </span>
+          </div>
+
+          <!-- CONTENEDOR DEL QR GIGANTE Y CENTRADO -->
+          <div class="relative group my-1 z-10">
+            <!-- Aura brillante detrás del QR -->
+            <div class="absolute -inset-2.5 rounded-3xl bg-gradient-to-r from-amber-500/40 via-orange-500/40 to-purple-600/40 blur-lg animate-pulse"></div>
+            
+            <div id="miniQrContainer" class="relative w-[140px] h-[140px] sm:w-[150px] sm:h-[150px] bg-white p-2 rounded-2xl shadow-2xl border-2 border-amber-400 flex items-center justify-center overflow-hidden"></div>
+          </div>
+
+          <!-- Instrucciones de 3 Pasos Rápidos -->
+          <div class="mt-3 w-full bg-black/40 rounded-xl p-2 border border-purple-500/25 z-10">
+            <p class="text-[11px] text-amber-200 font-bold leading-tight flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-camera text-orange-400 text-xs"></i>
+              <span>1. Escaneá con la cámara de tu celular</span>
+            </p>
+            <p class="text-[10px] text-purple-200/90 mt-0.5">
+              Tu teléfono es el <b>Pulsador</b> • 1 giro por turno • Rota automáticamente
+            </p>
+          </div>
+
+          <!-- Botones de Control Auxiliar -->
+          <div class="grid grid-cols-3 gap-1.5 w-full mt-2.5 z-10">
+            <button id="refreshQrTokenBtn" class="py-1.5 px-2 rounded-xl bg-purple-900/80 hover:bg-purple-800 text-amber-300 border border-amber-500/30 font-bold text-[10px] flex items-center justify-center gap-1 transition shadow active:scale-95">
+              <i class="fa-solid fa-rotate text-[9px]"></i>
+              <span>Nuevo Turno</span>
+            </button>
+            <button id="openGiantQrBtn" class="py-1.5 px-2 rounded-xl bg-purple-900/80 hover:bg-purple-800 text-white border border-purple-500/40 font-bold text-[10px] flex items-center justify-center gap-1 transition shadow active:scale-95">
+              <i class="fa-solid fa-expand text-[9px]"></i>
+              <span>QR Gigante</span>
+            </button>
+            <button id="openTestRemoteBtn" class="py-1.5 px-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-extrabold text-[10px] flex items-center justify-center gap-1 transition shadow active:scale-95">
+              <i class="fa-solid fa-play text-[9px]"></i>
+              <span>Probar</span>
             </button>
           </div>
 
-          <!-- Grilla 2x2 de Premios con Íconos -->
-          <div class="grid grid-cols-2 gap-2 mb-3">
-            <!-- $10.000 -->
-            <div class="bg-[#161124] border border-amber-500/20 rounded-xl px-2.5 py-2 flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-orange-500/15 flex items-center justify-center text-orange-400 shrink-0 text-base">
-                <i class="fa-solid fa-gift"></i>
-              </div>
-              <div class="min-w-0 leading-tight">
-                <div class="text-sm sm:text-base font-black text-amber-400">$10.000</div>
-                <div class="text-[10px] text-slate-300 truncate">En compras +$100.000</div>
-              </div>
-            </div>
+        </div>
 
-            <!-- $50.000 -->
-            <div class="bg-[#1c103b] border border-purple-400/30 rounded-xl px-2.5 py-2 flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-300 shrink-0 text-base">
-                <i class="fa-solid fa-gift"></i>
-              </div>
-              <div class="min-w-0 leading-tight">
-                <div class="text-sm sm:text-base font-black text-amber-400">$50.000</div>
-                <div class="text-[10px] text-purple-200 truncate">En compras +$500.000</div>
-              </div>
-            </div>
+        <!-- 2. TARJETA SECUNDARIA: PREMIOS EN JUEGO Y RESULTADO DEL GIRO -->
+        <div class="rounded-[22px] bg-[#0c051c]/85 backdrop-blur-md border border-purple-500/40 p-3.5 shadow-xl">
 
-            <!-- 5% DESC. -->
-            <div class="bg-[#161124] border border-amber-500/20 rounded-xl px-2.5 py-2 flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-black font-black shrink-0 text-xs">
-                %
-              </div>
-              <div class="min-w-0 leading-tight">
-                <div class="text-sm sm:text-base font-black text-amber-400">5% DESC.</div>
-                <div class="text-[10px] text-slate-300 truncate">Próxima compra</div>
-              </div>
-            </div>
-
-            <!-- $100.000 -->
-            <div class="bg-[#1c103b] border border-purple-400/30 rounded-xl px-2.5 py-2 flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-300 shrink-0 text-base">
-                <i class="fa-solid fa-gift"></i>
-              </div>
-              <div class="min-w-0 leading-tight">
-                <div class="text-sm sm:text-base font-black text-amber-400">$100.000</div>
-                <div class="text-[10px] text-purple-200 truncate">En compras +$1.000.000</div>
-              </div>
-            </div>
+          <!-- Botón de Giro Manual de Respaldo para la TV -->
+          <div class="mb-2.5">
+            <button id="spinBtnTv" class="btn-spin-glossy w-full py-2.5 px-4 rounded-xl font-black text-white text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+              <i class="fa-solid fa-arrows-rotate text-sm"></i>
+              <span>GIRAR RULETA DESDE PANTALLA</span>
+            </button>
           </div>
 
-          <!-- SECCIÓN DE PREMIO Y VOUCHER OFICIAL -->
+          <!-- SECCIÓN DE PREMIO Y VOUCHER REVELADO -->
           <div id="prizeResultSection">
-            <!-- Encabezado "¡Tu premio es!" -->
-            <div class="text-center mb-1.5">
-              <p class="text-sm sm:text-base font-extrabold text-white tracking-wide flex items-center justify-center gap-1.5">
+            <div class="text-center mb-1">
+              <p class="text-xs sm:text-sm font-extrabold text-white tracking-wide flex items-center justify-center gap-1">
                 <span>🎉</span>
-                <span>¡Tu premio es!</span>
+                <span>¡Último Premio Entregado!</span>
               </p>
             </div>
 
-            <!-- Tarjeta Violeta del Premio Principal -->
-            <div class="text-center mb-2.5 py-3 px-3.5 rounded-2xl bg-gradient-to-b from-[#291061] to-[#1d0b46] border border-purple-400/35 shadow-inner">
-              <div class="flex items-center justify-center gap-2.5">
-                <i class="fa-solid fa-gift text-amber-400 text-2xl sm:text-3xl filter drop-shadow"></i>
-                <div id="prizeTitle" class="text-3xl sm:text-4xl font-black text-amber-400 tracking-tight font-festive">
+            <!-- Tarjeta Violeta del Premio -->
+            <div class="text-center mb-2 py-2.5 px-3 rounded-xl bg-gradient-to-b from-[#291061] to-[#1d0b46] border border-purple-400/35 shadow-inner">
+              <div class="flex items-center justify-center gap-2">
+                <i class="fa-solid fa-gift text-amber-400 text-xl sm:text-2xl filter drop-shadow"></i>
+                <div id="prizeTitle" class="text-2xl sm:text-3xl font-black text-amber-400 tracking-tight font-festive">
                   $10.000
                 </div>
               </div>
-              <div id="prizeSubtitle" class="text-xs sm:text-[13px] font-bold text-white mt-1 leading-snug">
+              <div id="prizeSubtitle" class="text-[11px] font-bold text-white mt-0.5 leading-tight">
                 En compras superiores a $100.000. Consultá cómo canjearlo.
               </div>
             </div>
 
             <!-- Tarjeta Código de Voucher Oficial -->
-            <div id="tvTicketContainer" class="p-3 rounded-2xl bg-[#110927] border border-purple-500/30 flex flex-col items-center">
-              <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-amber-400 font-extrabold">
+            <div id="tvTicketContainer" class="p-2.5 rounded-xl bg-[#110927] border border-purple-500/30 flex flex-col items-center">
+              <div class="flex items-center gap-1.5 text-[9px] uppercase tracking-widest text-amber-400 font-extrabold">
                 <i class="fa-solid fa-ticket"></i>
                 <span>CÓDIGO DE VOUCHER OFICIAL</span>
               </div>
 
-              <div class="w-full max-w-[260px] my-1.5 py-1.5 px-4 rounded-xl bg-[#080314] border border-purple-400/25 text-center">
-                <div id="tvTicketCode" class="text-sm sm:text-base font-mono font-extrabold text-white tracking-wider">
+              <div class="w-full max-w-[240px] my-1 py-1 px-3 rounded-lg bg-[#080314] border border-purple-400/25 text-center">
+                <div id="tvTicketCode" class="text-sm font-mono font-extrabold text-white tracking-wider">
                   HW-CENTRAL-00000
                 </div>
               </div>
 
-              <div id="tvTicketSyncStatus" class="text-[10px] text-purple-200/80 font-medium flex items-center gap-1.5 mb-2">
+              <div id="tvTicketSyncStatus" class="text-[9px] text-purple-200/80 font-medium flex items-center gap-1 mb-1.5">
                 <i class="fa-solid fa-database text-purple-300"></i>
                 <span>Registrado en Base de Datos Supabase</span>
               </div>
 
-              <button id="downloadVoucherTvBtn" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#f59e0b] via-[#ff8c00] to-[#f97316] hover:from-[#fbbf24] hover:to-[#fb923c] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition active:scale-95">
+              <button id="downloadVoucherTvBtn" class="w-full py-2 px-3 rounded-lg bg-gradient-to-r from-[#f59e0b] via-[#ff8c00] to-[#f97316] hover:from-[#fbbf24] hover:to-[#fb923c] text-black font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 shadow transition active:scale-95">
                 <i class="fa-solid fa-download"></i>
                 <span>DESCARGAR VOUCHER (PNG)</span>
               </button>
             </div>
 
             <!-- Letra chica -->
-            <div class="text-center mt-2">
-              <p id="prizeDisclaimer" class="text-[10px] text-purple-300/75 leading-snug">
-                Premio de $10.000 válido en compras superiores a $100.000. Consultá las condiciones de canje en el local.
+            <div class="text-center mt-1.5">
+              <p id="prizeDisclaimer" class="text-[9px] text-purple-300/75 leading-snug">
+                Premio de $10.000 válido en compras superiores a $100.000.
               </p>
             </div>
           </div>
 
           <!-- Pie con Ubicación de Sucursal y Estado En Línea -->
-          <div class="mt-2.5 pt-2.5 border-t border-purple-800/40 flex items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2 min-w-0">
-              <i class="fa-solid fa-location-dot text-amber-400 text-sm shrink-0"></i>
+          <div class="mt-2 pt-2 border-t border-purple-800/40 flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <i class="fa-solid fa-location-dot text-amber-400 text-xs shrink-0"></i>
               <div class="truncate">
-                <span id="tvBranchNameDisplay" class="font-bold text-white block truncate text-xs">Confort Central</span>
-                <span id="tvBranchDetailsDisplay" class="text-[10px] text-slate-400 block truncate">Salta 1278 • Tel: 11 7302-2222</span>
+                <span id="tvBranchNameDisplay" class="font-bold text-white block truncate text-[11px]">Confort Central</span>
+                <span id="tvBranchDetailsDisplay" class="text-[9px] text-slate-400 block truncate">Salta 1278 • Tel: 11 7302-2222</span>
               </div>
             </div>
-            <span class="text-emerald-400 font-bold flex items-center gap-1.5 shrink-0 text-[11px]">
+            <span class="text-emerald-400 font-bold flex items-center gap-1 shrink-0 text-[10px]">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse inline-block"></span>
               <span>En línea</span>
             </span>
@@ -619,43 +622,8 @@
 
         </div>
 
-        <!-- TARJETA INFERIOR: ACCESO QR CELULAR SUCURSAL -->
-        <div id="bottomQrCard" class="w-full rounded-[22px] bg-gradient-to-r from-[#170630]/95 via-[#0e0220]/95 to-[#1e073c]/95 backdrop-blur-md border-2 border-amber-500/40 p-3.5 shadow-2xl flex items-center gap-3.5">
-          <div class="relative group shrink-0">
-            <div id="miniQrContainer" class="w-[72px] h-[72px] bg-white p-1.5 rounded-2xl shadow-lg border-2 border-amber-400 flex items-center justify-center overflow-hidden"></div>
-            <div class="absolute -bottom-1 -right-1 bg-gradient-to-r from-amber-500 to-orange-500 text-black text-[9px] font-black w-5 h-5 rounded-full shadow flex items-center justify-center border border-black/40">
-              <i class="fa-solid fa-mobile-screen"></i>
-            </div>
-          </div>
-
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between gap-1 mb-0.5">
-              <h4 class="text-xs sm:text-sm font-black text-amber-300 flex items-center gap-1.5 truncate">
-                <i class="fa-solid fa-qrcode text-amber-400"></i>
-                <span>¡GIRÁ DESDE TU MÓVIL!</span>
-              </h4>
-              <span id="qrStatusBadgeMini" class="text-[9px] bg-emerald-600/90 text-white font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0 shadow">🟢 1 USO</span>
-            </div>
-            <p class="text-[10px] text-purple-200/90 leading-tight">Escaneá con la cámara de tu celular. 1 giro por cliente.</p>
-
-            <div class="grid grid-cols-3 gap-1.5 mt-2">
-              <button id="refreshQrTokenBtn" class="py-1.5 px-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[10px] flex items-center justify-center gap-1 transition shadow active:scale-95">
-                <i class="fa-solid fa-rotate text-[9px]"></i>
-                <span>Nuevo QR</span>
-              </button>
-
-              <button id="openGiantQrBtn" class="py-1.5 px-2 rounded-xl bg-purple-700 hover:bg-purple-600 text-white font-bold text-[10px] flex items-center justify-center gap-1 transition shadow active:scale-95">
-                <i class="fa-solid fa-expand text-[9px]"></i>
-                <span>QR Gigante</span>
-              </button>
-
-              <button id="openTestRemoteBtn" class="py-1.5 px-2 rounded-xl bg-amber-600/90 hover:bg-amber-500 text-black font-extrabold text-[10px] flex items-center justify-center gap-1 transition shadow active:scale-95">
-                <i class="fa-solid fa-play text-[9px]"></i>
-                <span>Probar</span>
-              </button>
-            </div>
-          </div>
-        </div>
+      </div>
+    </aside>
 
       </div>
     </aside>
@@ -2931,19 +2899,21 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         const badge = document.getElementById('qrStatusBadgeMini');
         if (!badge) return;
         if (used) {
-          badge.className = "text-[9px] bg-red-600/90 text-white font-extrabold px-2 py-0.5 rounded-full uppercase";
-          badge.innerText = "🔒 QR USADO (1/1)";
+          badge.className = "text-[11px] bg-red-600/90 text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow";
+          badge.innerText = "🔒 TURNO COMPLETADO";
         } else {
-          badge.className = "text-[9px] bg-emerald-600/90 text-white font-extrabold px-2 py-0.5 rounded-full uppercase";
-          badge.innerText = "🟢 1 USO";
+          badge.className = "text-[11px] bg-emerald-600/90 text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow animate-pulse";
+          badge.innerText = `🟢 TURNO LISTO (${activeQrToken})`;
         }
       }
 
       function createNewQrToken() {
         const bId = branchSelect.value || 'suc_01';
-        activeQrToken = 'QR-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+        activeQrToken = 'TURNO-' + Math.random().toString(36).slice(2, 7).toUpperCase();
         try { localStorage.setItem(`hw_active_qr_token_${bId}`, activeQrToken); } catch (e) {}
         updateHostQrBadge(false);
+        const autoRotateNotice = document.getElementById('tvAutoRotateNotice');
+        if (autoRotateNotice) autoRotateNotice.classList.add('hidden');
         generateQrCodes(bId);
       }
 
@@ -2975,9 +2945,16 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           if (mobileResultCard) mobileResultCard.classList.remove('hidden');
           if (mobileStatusBox) {
             mobileStatusBox.className = "w-full mt-4 p-4 rounded-2xl bg-purple-950/80 border border-purple-600/70 text-center";
-            mobileStatusIcon.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 text-3xl"></i>`;
-            mobileStatusText.innerText = "¡Tu voucher ya está generado!";
-            mobileStatusSub.innerText = "Límite: 1 giro por cliente. Descargalo y presentalo en caja.";
+            const isTurnUsedByAnother = (clientQrToken && savedTicket.qrToken === clientQrToken && savedTicket.deviceId && savedTicket.deviceId !== myDeviceId);
+            if (isTurnUsedByAnother) {
+              mobileStatusIcon.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400 text-3xl"></i>`;
+              mobileStatusText.innerText = "⚠️ Este turno ya fue utilizado";
+              mobileStatusSub.innerText = "Por favor escaneá el nuevo código QR que aparece en la pantalla del local.";
+            } else {
+              mobileStatusIcon.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 text-3xl"></i>`;
+              mobileStatusText.innerText = "¡Tu voucher ya está generado!";
+              mobileStatusSub.innerText = "Límite: 1 giro por cliente. Descargalo y presentalo en caja.";
+            }
           }
         }
         if (spinBtnTv) {
@@ -3056,8 +3033,27 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         } else {
           spinBtnTv.disabled = false;
           spinBtnMobile.disabled = false;
-          if (newTicket && newTicket.qrToken && newTicket.qrToken === activeQrToken) {
-            updateHostQrBadge(true);
+          updateHostQrBadge(true);
+
+          // Rotación automática del QR tras el giro para que el siguiente cliente pueda escanear
+          const autoRotateNotice = document.getElementById('tvAutoRotateNotice');
+          if (autoRotateNotice) {
+            autoRotateNotice.classList.remove('hidden');
+            let secs = 3;
+            autoRotateNotice.innerText = `⏳ Próximo turno en ${secs}s...`;
+            const interval = setInterval(() => {
+              secs--;
+              if (secs > 0) {
+                autoRotateNotice.innerText = `⏳ Próximo turno en ${secs}s...`;
+              } else {
+                clearInterval(interval);
+                createNewQrToken();
+              }
+            }, 1000);
+          } else {
+            setTimeout(() => {
+              createNewQrToken();
+            }, 3500);
           }
         }
       });
@@ -3067,8 +3063,12 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         (remoteWinningIndex, remoteTicket, remoteDeviceId, remoteQrToken) => {
           // Cuando un cliente pulsa en su celular, la TV central (isHost = true) ejecuta el giro:
           if (roulette.isSpinning) return;
-          if (!isClientQrMode && remoteQrToken && remoteQrToken === activeQrToken) {
-            updateHostQrBadge(true);
+          if (!isClientQrMode) {
+            const badge = document.getElementById('qrStatusBadgeMini');
+            if (badge) {
+              badge.className = "text-[11px] bg-amber-600/90 text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow animate-bounce";
+              badge.innerText = "🌀 GIRANDO... TURNO EN JUEGO";
+            }
           }
 
           const currentBranchId = branchSelect.value;
@@ -4108,8 +4108,8 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         if (typeof QRCode !== 'undefined') {
           new QRCode(miniContainer, {
             text: url,
-            width: 56,
-            height: 56,
+            width: 135,
+            height: 135,
             colorDark: "#1a0438",
             colorLight: "#ffffff",
             correctLevel: QRCode.CorrectLevel.M
