@@ -573,8 +573,8 @@
               </div>
             </div>
 
-            <!-- Tarjeta Código de Voucher Oficial -->
-            <div id="tvTicketContainer" class="p-2.5 rounded-xl bg-[#110927] border border-purple-500/30 flex flex-col items-center">
+            <!-- Tarjeta Código de Voucher Oficial (Oculta en pantalla pública TV; disponible exclusivamente en el celular del cliente) -->
+            <div id="tvTicketContainer" class="hidden p-2.5 rounded-xl bg-[#110927] border border-purple-500/30 flex flex-col items-center">
               <div class="flex items-center gap-1.5 text-[9px] uppercase tracking-widest text-amber-400 font-extrabold">
                 <i class="fa-solid fa-ticket"></i>
                 <span>CÓDIGO DE VOUCHER OFICIAL</span>
@@ -3010,7 +3010,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
 
         // Actualizar UI en TV y Móvil
         updatePrizeDisplay(winningSegment);
-        tvTicketCode.innerText = newTicket.codigo;
+        if (tvTicketCode) tvTicketCode.innerText = newTicket.codigo;
         updateMobileResultUI(winningSegment, newTicket);
 
         if (isClientQrMode) {
@@ -3202,7 +3202,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         sound.init();
         if (roulette.isSpinning) return;
         if (isClientQrMode && clientSpinLocked) {
-          alert('🔒 Ya utilizaste tu giro de Halloween (límite 1 vez). Descargá tu voucher en pantalla y presentalo en caja.');
+          alert('🔒 Ya utilizaste tu giro de Halloween (límite 1 vez). Presentá el voucher de tu celular en caja.');
           return;
         }
         spinBtnTv.disabled = true;
@@ -3313,7 +3313,16 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       }
       if (downloadVoucherMobileBtn) {
         downloadVoucherMobileBtn.addEventListener('click', () => {
-          VoucherGenerator.downloadPNG(lastGeneratedTicket);
+          let ticketToDownload = lastGeneratedTicket;
+          if (!ticketToDownload || !ticketToDownload.codigo) {
+            try {
+              const raw = safeStorageGet('hw_client_single_spin_ticket') || safeStorageGet(`hw_ticket_${myDeviceId}`) || (clientQrToken ? safeStorageGet(`hw_qr_ticket_${clientQrToken}`) : null);
+              if (raw) ticketToDownload = JSON.parse(raw);
+            } catch (e) {}
+          }
+          if (ticketToDownload) {
+            VoucherGenerator.downloadPNG(ticketToDownload);
+          }
         });
       }
 
