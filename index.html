@@ -663,7 +663,7 @@
       
       <div id="spinBtnMobileContainer" class="relative flex items-center justify-center my-2">
         <!-- Aura resplandeciente del pulsador -->
-        <div class="absolute -inset-6 rounded-full bg-gradient-to-r from-orange-500/35 to-amber-500/35 blur-2xl animate-pulse"></div>
+        <div class="absolute -inset-6 rounded-full bg-gradient-to-r from-orange-500/35 to-amber-500/35 blur-2xl animate-pulse pointer-events-none"></div>
         
         <button id="spinBtnMobile" class="btn-halloween-3d relative z-10 w-64 h-64 sm:w-72 sm:h-72 rounded-full font-black text-white uppercase tracking-wider flex flex-col items-center justify-center gap-2 active:scale-95 shadow-[0_0_60px_rgba(255,140,0,0.65),0_12px_28px_rgba(0,0,0,0.9)] border-4 border-amber-300/80 cursor-pointer transition-transform">
           <span class="text-5xl filter drop-shadow">🎃</span>
@@ -1450,7 +1450,7 @@
       ? null
       : ((window.location.hostname.includes('trycloudflare.com') || window.location.hostname.includes('lhr.life'))
           ? ''
-          : (window.__LOCAL_SERVER_ORIGIN__ || (window.location.protocol.startsWith('http') && !window.location.hostname.includes('localhost') ? window.location.origin : 'http://192.168.2.205:3000')));
+          : (window.__LOCAL_SERVER_ORIGIN__ || (window.location.protocol.startsWith('http') && !window.location.hostname.includes('localhost') ? window.location.origin : 'http://192.168.2.192:3000')));
 
     const SUPABASE_SQL_SETUP = `-- Ejecutar en Supabase > SQL Editor > New Query
 CREATE TABLE IF NOT EXISTS tickets (
@@ -3161,32 +3161,56 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         }
 
         if (!isResetParam) {
-          // 1) Verificar bloqueo inmutable local (LocalStorage + Cookie para este celular en todas las sucursales)
-          try {
-            const prevTicketRaw = safeStorageGet('hw_client_single_spin_ticket') || safeStorageGet(`hw_ticket_${myDeviceId}`) || (clientQrToken ? safeStorageGet(`hw_qr_ticket_${clientQrToken}`) : null);
-            const hasSpunCookie = document.cookie.includes('hw_client_spun=1') || (clientQrToken && document.cookie.includes(`hw_qr_spun_${clientQrToken}=1`));
+          if (clientQrToken) {
+            // REGLA: Cada código QR representa un turno único de 1 solo uso.
+            const tokenTicketRaw = safeStorageGet(`hw_qr_ticket_${clientQrToken}`);
+            const tokenSpunCookie = document.cookie.includes(`hw_qr_spun_${clientQrToken}=1`);
+
+            if (tokenTicketRaw || tokenSpunCookie) {
+              const parsedTokenTicket = tokenTicketRaw ? JSON.parse(tokenTicketRaw) : null;
+              lockClientSpinUI(parsedTokenTicket);
+            } else {
+              // TURNO NUEVO Y FRESCO: Habilitar botón para que el cliente pueda tocar y girar
+              clientSpinLocked = false;
+              if (spinBtnMobile) {
+                spinBtnMobile.disabled = false;
+                spinBtnMobile.className = "btn-halloween-3d relative z-10 w-64 h-64 sm:w-72 sm:h-72 rounded-full font-black text-white uppercase tracking-wider flex flex-col items-center justify-center gap-2 active:scale-95 shadow-[0_0_60px_rgba(255,140,0,0.65),0_12px_28px_rgba(0,0,0,0.9)] border-4 border-amber-300/80 cursor-pointer transition-transform";
+                spinBtnMobile.innerHTML = `
+                  <span class="text-5xl filter drop-shadow">🎃</span>
+                  <span class="text-xl sm:text-2xl font-black text-white drop-shadow-md">¡PULSÁ PARA GIRAR!</span>
+                  <span class="text-[11px] font-bold text-amber-200 tracking-normal px-4 py-1 rounded-full bg-black/50 border border-amber-400/40">Mirá la TV del local</span>
+                `;
+              }
+              const spinBtnMobileContainer = document.getElementById('spinBtnMobileContainer');
+              if (spinBtnMobileContainer) spinBtnMobileContainer.classList.remove('hidden');
+              if (mobileResultCard) mobileResultCard.classList.add('hidden');
+              if (mobileStatusBox) {
+                mobileStatusBox.className = "w-full mt-4 p-4 rounded-2xl bg-purple-950/75 border border-purple-700/60 text-center transition-all shadow-lg";
+                mobileStatusIcon.innerHTML = `<i class="fa-solid fa-gamepad text-amber-400 text-2xl"></i>`;
+                mobileStatusText.innerText = "Listo para jugar. Presioná el pulsador.";
+                mobileStatusSub.innerText = "Tu toque activará la ruleta gigante en la TV de la sucursal.";
+              }
+            }
+
+            // Consultar si este token específico ya fue registrado en la base de datos
+            ticketSystem.getAllTickets().then(tickets => {
+              if (!tickets || !tickets.length) return;
+              const qrUsedInDB = tickets.find(t => t.qrToken === clientQrToken);
+              if (qrUsedInDB) {
+                safeStorageSet(`hw_qr_ticket_${clientQrToken}`, JSON.stringify(qrUsedInDB));
+                try { document.cookie = `hw_qr_spun_${clientQrToken}=1; max-age=31536000; path=/; SameSite=Lax`; } catch (e) {}
+                lockClientSpinUI(qrUsedInDB);
+              }
+            }).catch(() => {});
+          } else {
+            // Acceso sin parámetro de QR: verificar si ya giró previamente
+            const prevTicketRaw = safeStorageGet('hw_client_single_spin_ticket') || safeStorageGet(`hw_ticket_${myDeviceId}`);
+            const hasSpunCookie = document.cookie.includes('hw_client_spun=1');
             if (prevTicketRaw || hasSpunCookie) {
               const parsedPrev = prevTicketRaw ? JSON.parse(prevTicketRaw) : null;
               lockClientSpinUI(parsedPrev);
             }
-          } catch (e) {}
-
-          // 2) Verificar en Supabase si este dispositivo o este token ya giró en alguna de las 12 sucursales
-          ticketSystem.getAllTickets().then(tickets => {
-            if (!tickets || !tickets.length) return;
-            const alreadyUsed = tickets.find(t => {
-              if (clientQrToken && t.qrToken === clientQrToken) return true;
-              if (t.cajeroNotas && t.cajeroNotas.includes(myDeviceId)) return true;
-              if (t.deviceId && t.deviceId === myDeviceId) return true;
-              return false;
-            });
-            if (alreadyUsed) {
-              safeStorageSet('hw_client_single_spin_ticket', JSON.stringify(alreadyUsed));
-              safeStorageSet(`hw_ticket_${myDeviceId}`, JSON.stringify(alreadyUsed));
-              try { document.cookie = "hw_client_spun=1; max-age=31536000; path=/; SameSite=Lax"; } catch (e) {}
-              lockClientSpinUI(alreadyUsed);
-            }
-          }).catch(() => {});
+          }
         }
       } else if (initialMode === 'ADMIN') {
         switchView('ADMIN');
@@ -4090,19 +4114,24 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       }
 
       function getRemoteUrl(branchId) {
-        const publicTunnelUrl = window.__LIVE_TUNNEL_URL__ || 'https://principal-alone-tongue-spoke.trycloudflare.com/';
+        const liveTunnel = (window.__LIVE_TUNNEL_URL__ && window.__LIVE_TUNNEL_URL__.startsWith('http')) ? window.__LIVE_TUNNEL_URL__ : null;
+        const localServer = (window.__LOCAL_SERVER_ORIGIN__ && window.__LOCAL_SERVER_ORIGIN__.startsWith('http')) ? window.__LOCAL_SERVER_ORIGIN__ : 'http://192.168.2.192:3000';
+        const cloudProdUrl = 'https://halloween-roulette-jet.vercel.app/';
+
         let baseUrl = window.location.href.split('?')[0].split('#')[0];
-        if (baseUrl.includes('-confort1.vercel.app')) {
-          baseUrl = 'https://halloween-roulette-jet.vercel.app/';
+        if (baseUrl.includes('-confort1.vercel.app') || baseUrl.includes('vercel.app')) {
+          baseUrl = cloudProdUrl;
         } else if (
           baseUrl.includes('localhost') ||
           baseUrl.includes('127.0.0.1') ||
           baseUrl.includes('192.168.') ||
           baseUrl.startsWith('file:')
         ) {
-          baseUrl = publicTunnelUrl;
+          // Si hay túnel Cloudflare activo se usa para 4G/5G; de lo contrario se usa la IP de la red local
+          baseUrl = liveTunnel || localServer;
         }
-        return `${baseUrl}?mode=CLIENT&branch=${branchId}&qr=${activeQrToken}`;
+        const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+        return `${cleanBase}?mode=CLIENT&branch=${branchId}&qr=${activeQrToken}`;
       }
 
       function generateQrCodes(branchId) {

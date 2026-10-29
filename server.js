@@ -280,7 +280,7 @@ const handleRequest = async (req, res) => {
           return;
         }
         const injected = html.replace(
-          '<script>',
+          /<script>/i,
           `<script>window.__LIVE_TUNNEL_URL__ = ${JSON.stringify(currentTunnelUrl || '')}; window.__LOCAL_SERVER_ORIGIN__ = ${JSON.stringify(`http://${LOCAL_IP}:${PORT}`)};\n`
         );
         res.end(injected);
