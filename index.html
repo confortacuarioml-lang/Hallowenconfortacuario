@@ -712,8 +712,27 @@
           </button>
         </div>
 
+        <!-- Banner Requisito de Canje: Instagram Oficial -->
+        <div class="mt-3.5 p-3.5 rounded-2xl bg-gradient-to-r from-purple-950/90 via-[#270742]/90 to-pink-950/90 border-2 border-pink-500/60 flex flex-col items-center shadow-xl text-center">
+          <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-pink-500/20 border border-pink-400/40 text-[10px] font-extrabold text-pink-300 uppercase tracking-wider mb-1.5">
+            <i class="fa-brands fa-instagram text-pink-400 text-xs"></i>
+            <span>Requisito para Canjear en Caja</span>
+          </div>
+          <p class="text-xs sm:text-sm font-black text-white leading-snug">
+            ¡Seguinos en Instagram para validar tu premio!
+          </p>
+          <p class="text-[10px] text-purple-200/90 mt-1 mb-2.5 leading-tight">
+            Para hacer efectivo tu descuento al abonar, mostrá al cajero que seguís nuestra cuenta oficial:
+          </p>
+          <a href="https://www.instagram.com/confortacuario.ok" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition active:scale-95 bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] hover:brightness-110">
+            <i class="fa-brands fa-instagram text-base"></i>
+            <span>SEGUIR A @CONFORTACUARIO.OK</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+
         <p class="text-[10px] text-amber-300/80 mt-3 border-t border-purple-800/60 pt-2">
-          Descargá tu voucher y mostrá el código al cajero de la sucursal para aplicar tu descuento.
+          Descargá tu voucher, seguinos en Instagram y mostrá el código al cajero de la sucursal para aplicar tu descuento.
         </p>
       </div>
 
@@ -1917,19 +1936,23 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           barX += w + ((i % 4 === 0) ? 7 : 4);
         }
 
-        // 7. Pie de Fecha y Condiciones Legales
+        // 7. Pie de Fecha, Redes y Condiciones Legales
+        ctx.fillStyle = '#ff70a6';
+        ctx.font = 'bold 20px Poppins, sans-serif';
+        ctx.fillText('📸 Seguinos en Instagram: @confortacuario.ok', canvas.width / 2, 855);
+
         ctx.fillStyle = '#d8b4fe';
-        ctx.font = '600 18px Poppins, sans-serif';
-        ctx.fillText(`Fecha de Emisión: ${ticket.fechaEmision || new Date().toLocaleString('es-AR')}`, canvas.width / 2, 890);
+        ctx.font = '600 17px Poppins, sans-serif';
+        ctx.fillText(`Fecha de Emisión: ${ticket.fechaEmision || new Date().toLocaleString('es-AR')}`, canvas.width / 2, 895);
 
         ctx.fillStyle = '#4ade80';
-        ctx.font = 'bold 20px Poppins, sans-serif';
+        ctx.font = 'bold 19px Poppins, sans-serif';
         ctx.fillText('✔ VOUCHER VÁLIDO POR ÚNICA VEZ SUJETO A VERIFICACIÓN EN SISTEMA', canvas.width / 2, 935);
 
         ctx.fillStyle = 'rgba(255,255,255,0.65)';
-        ctx.font = '400 16px Poppins, sans-serif';
+        ctx.font = '400 15px Poppins, sans-serif';
         const disc = ticket.prizeDisclaimer || 'Válido en sucursales Confort Acuario. Consultá condiciones de canje en el local.';
-        ctx.fillText(disc.slice(0, 75), canvas.width / 2, 985);
+        ctx.fillText(disc.slice(0, 75), canvas.width / 2, 980);
 
         // 8. Disparar descarga del PNG
         const link = document.createElement('a');
