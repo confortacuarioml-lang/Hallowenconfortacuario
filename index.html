@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Ruleta de la Fortuna Interactiva de Halloween - Confort Acuario</title>
+  <title>Ruleta de la Fortuna Interactiva de Navidad - Confort Acuario</title>
   <link rel="icon" type="image/png" href="logo-centro.png">
   <link rel="shortcut icon" type="image/png" href="logo-centro.png">
   <link rel="apple-touch-icon" href="logo-centro.png">
@@ -55,38 +55,38 @@
   </script>
 
   <style>
-    /* Estilos generales y animaciones de Halloween */
+    /* Estilos generales y animaciones de Navidad */
     body {
-      background-color: #0d021f;
+      background-color: #050a1f;
       color: #fff;
       min-height: 100vh;
       overflow-x: hidden;
       user-select: none;
     }
 
-    /* Título brillante de Halloween con relieve 3D */
+    /* Título brillante de Navidad con relieve 3D */
     .halloween-title {
       font-family: 'Fredoka', cursive, sans-serif;
       text-transform: uppercase;
       font-weight: 800;
       letter-spacing: 2px;
-      color: #ff9d00;
-      background: linear-gradient(180deg, #fff3a1 0%, #ff9400 45%, #e64a00 80%, #991b00 100%);
+      color: #ffd166;
+      background: linear-gradient(180deg, #fff8cc 0%, #ffb703 48%, #d97706 85%, #991b1b 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 10px rgba(255, 122, 0, 0.7)) drop-shadow(0 0 25px rgba(230, 74, 0, 0.5));
+      filter: drop-shadow(0 4px 10px rgba(255, 183, 3, 0.65)) drop-shadow(0 0 24px rgba(220, 38, 38, 0.45));
     }
 
-    /* Títulos 3D Apilados Estilo Escenario Halloween */
+    /* Títulos 3D Apilados Estilo Escenario Navidad */
     .title-feliz-3d {
       font-family: 'Fredoka', 'Poppins', sans-serif;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      background: linear-gradient(180deg, #ffffff 0%, #f1ebff 65%, #cbb8ff 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #eef4ff 68%, #c7d9ff 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 0 #1b073b) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85));
+      filter: drop-shadow(0 4px 0 #081236) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85));
     }
 
     .title-halloween-3d {
@@ -94,18 +94,18 @@
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      background: linear-gradient(180deg, #ffd43b 0%, #ff8c00 52%, #e64a00 100%);
+      background: linear-gradient(180deg, #ffe98a 0%, #ffb703 52%, #e07a00 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 5px 0 #3f0e00) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.9));
+      filter: drop-shadow(0 5px 0 #3b1700) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.9));
     }
 
     .scenic-stage-bg {
-      background-color: #110428;
+      background-color: #060d24;
     }
 
     .scenic-bg-left {
-      background-image: url('fondo-halloween.png');
+      background-image: url('fondo-navidad.jpg');
       background-repeat: no-repeat;
       background-size: cover;
       background-position: center bottom;
@@ -118,7 +118,7 @@
     }
 
     .scenic-bg-right {
-      background-image: url('fondo-halloween.png');
+      background-image: url('fondo-navidad.jpg');
       background-repeat: no-repeat;
       background-size: cover;
       background-position: right center;
@@ -127,13 +127,14 @@
     }
 
     .btn-spin-glossy {
-      background: linear-gradient(90deg, #ffa200 0%, #ff7300 50%, #ea580c 100%);
-      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.45), 0 6px 22px rgba(255, 115, 0, 0.45);
+      background: linear-gradient(180deg, #d91c24 0%, #b30c14 55%, #8a060c 100%);
+      border: 1.5px solid rgba(235, 208, 132, 0.8);
+      box-shadow: inset 0 1.5px 1px rgba(255, 220, 200, 0.35), 0 6px 22px rgba(185, 16, 24, 0.45);
       transition: all 0.15s ease-in-out;
     }
     .btn-spin-glossy:hover:not(:disabled) {
-      background: linear-gradient(90deg, #ffb319 0%, #ff8000 50%, #f96316 100%);
-      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.55), 0 8px 28px rgba(255, 130, 0, 0.65);
+      background: linear-gradient(180deg, #ef232b 0%, #c81018 55%, #9b080e 100%);
+      box-shadow: inset 0 1.5px 1px rgba(255, 235, 210, 0.5), 0 8px 28px rgba(220, 38, 38, 0.6);
       transform: translateY(-1px);
     }
     .btn-spin-glossy:active:not(:disabled) {
@@ -148,10 +149,10 @@
     .roulette-hero-aura {
       background: radial-gradient(
         circle,
-        rgba(255, 170, 0, 0.52) 0%,
-        rgba(255, 102, 0, 0.28) 38%,
-        rgba(147, 51, 234, 0.24) 58%,
-        rgba(0, 0, 0, 0) 75%
+        rgba(255, 200, 60, 0.55) 0%,
+        rgba(220, 38, 38, 0.24) 40%,
+        rgba(16, 185, 129, 0.16) 60%,
+        rgba(0, 0, 0, 0) 76%
       );
       animation: pulseWheelAura 3.2s ease-in-out infinite alternate;
     }
@@ -209,19 +210,19 @@
       60% { filter: drop-shadow(0 0 12px rgba(255, 120, 0, 0.7)) drop-shadow(0 0 28px rgba(255, 60, 0, 0.3)); }
     }
 
-    /* Botón 3D Halloween Gigante */
+    /* Botón 3D Navidad Gigante */
     .btn-halloween-3d {
-      background: linear-gradient(180deg, #ff9400 0%, #e65100 50%, #b32600 100%);
-      box-shadow: 0 8px 0 #6e1500, 0 12px 25px rgba(255, 102, 0, 0.6);
+      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 52%, #7f1d1d 100%);
+      box-shadow: 0 8px 0 #450a0a, 0 12px 25px rgba(220, 38, 38, 0.55);
       transition: all 0.15s ease-in-out;
     }
     .btn-halloween-3d:hover {
-      background: linear-gradient(180deg, #ffa726 0%, #f57c00 50%, #c43800 100%);
-      box-shadow: 0 6px 0 #6e1500, 0 10px 28px rgba(255, 120, 0, 0.75);
+      background: linear-gradient(180deg, #f87171 0%, #dc2626 52%, #991b1b 100%);
+      box-shadow: 0 6px 0 #450a0a, 0 10px 28px rgba(239, 68, 68, 0.7);
       transform: translateY(2px);
     }
     .btn-halloween-3d:active {
-      box-shadow: 0 2px 0 #6e1500, 0 4px 15px rgba(255, 102, 0, 0.5);
+      box-shadow: 0 2px 0 #450a0a, 0 4px 15px rgba(220, 38, 38, 0.5);
       transform: translateY(6px);
     }
     .btn-halloween-3d:disabled {
@@ -260,7 +261,7 @@
 
     /* Modal Backdrop */
     .modal-backdrop {
-      background: rgba(8, 1, 20, 0.90);
+      background: rgba(3, 18, 10, 0.90);
       backdrop-filter: blur(10px);
     }
 
@@ -269,36 +270,36 @@
       width: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #0d021f;
+      background: #041c0e;
     }
     ::-webkit-scrollbar-thumb {
-      background: #ff7a00;
+      background: #d9a441;
       border-radius: 4px;
     }
   </style>
 </head>
 <body class="relative flex flex-col justify-between min-h-screen">
 
-  <!-- FONDO COMPLETO OFICIAL ILUSTRADO DE HALLOWEEN (100% PANTALLA) -->
+  <!-- FONDO COMPLETO OFICIAL ILUSTRADO DE NAVIDAD (100% PANTALLA) -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <img src="fondo-halloween.png?v=3" alt="" class="w-full h-full object-cover object-bottom select-none" />
-    <div class="absolute inset-0 bg-black/15"></div>
+    <img src="fondo-navidad.jpg?v=1" alt="" class="w-full h-full object-cover object-center select-none" />
+    <div class="absolute inset-0 bg-[#04081a]/20"></div>
   </div>
 
   <!-- ========================================== -->
   <!-- BARRA DE NAVEGACIÓN Y CONFIGURACIÓN GLOBAL -->
   <!-- ========================================== -->
-  <header id="mainAdminHeader" class="relative z-20 px-4 py-3 bg-black/40 backdrop-blur-md border-b border-purple-900/50 flex flex-wrap items-center justify-between gap-3">
+  <header id="mainAdminHeader" class="relative z-20 px-4 py-3 bg-[#041d0f]/90 backdrop-blur-md border-b border-[#ebd084]/35 flex flex-wrap items-center justify-between gap-3">
     <!-- Identificador de Marca -->
     <div class="flex items-center space-x-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-[#2a0845] to-[#120224] border-2 border-amber-400/80 flex items-center justify-center p-1.5 shadow-lg shadow-amber-500/20">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-[#0a3d20] to-[#03170b] border-2 border-[#ebd084]/85 flex items-center justify-center p-1.5 shadow-lg shadow-amber-500/20">
         <img src="logo-centro.png" alt="Confort Acuario" class="w-full h-full object-contain filter drop-shadow-[0_0_6px_rgba(255,190,0,0.5)]" />
       </div>
       <div>
-        <div class="text-xs uppercase tracking-widest text-amber-400/80 font-bold">Confort Acuario</div>
+        <div class="text-xs uppercase tracking-widest text-[#f5d076] font-bold">Confort Acuario</div>
         <div class="text-sm font-extrabold text-white flex items-center gap-2">
           <span>Ruleta de Fortuna</span>
-          <span class="text-xs px-2 py-0.5 rounded-full bg-orange-600/40 text-orange-300 border border-orange-500/30">Halloween 2026</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#c81018] to-[#9b080e] text-[#fef3c7] border border-[#ebd084]/55 font-bold">Navidad 2026</span>
         </div>
       </div>
     </div>
@@ -306,35 +307,35 @@
     <!-- Controles de Sucursal y Modo -->
     <div class="flex flex-wrap items-center gap-2 sm:gap-3">
       <!-- Selector de 12 Sucursales Reales -->
-      <div class="flex items-center space-x-2 bg-purple-950/80 border border-purple-700/60 rounded-xl px-3 py-1.5 shadow-inner">
-        <i class="fa-solid fa-location-dot text-orange-400 text-sm"></i>
-        <label for="branchSelect" class="text-xs text-purple-200 font-medium hidden sm:inline">Sucursal:</label>
+      <div class="flex items-center space-x-2 bg-[#07331a]/90 border border-[#ebd084]/45 rounded-xl px-3 py-1.5 shadow-inner">
+        <i class="fa-solid fa-location-dot text-[#f5d076] text-sm"></i>
+        <label for="branchSelect" class="text-xs text-[#d5e3d8] font-medium hidden sm:inline">Sucursal:</label>
         <select id="branchSelect" class="bg-transparent text-white font-semibold text-xs sm:text-sm focus:outline-none cursor-pointer max-w-[190px] sm:max-w-[280px]">
-          <option value="suc_01" class="bg-slate-900">1. CENTRAL (Salta 1278)</option>
-          <option value="suc_02" class="bg-slate-900">2. COLCHONERIA AMENEDO (Salta 1298)</option>
-          <option value="suc_03" class="bg-slate-900">3. DECO (Salta 1219)</option>
-          <option value="suc_04" class="bg-slate-900">4. FRIAS (Salta 1065)</option>
-          <option value="suc_05" class="bg-slate-900">5. 245 (Salta 245)</option>
-          <option value="suc_06" class="bg-slate-900">6. HUDSON (Av. Otto Bemberg 5229)</option>
-          <option value="suc_07" class="bg-slate-900">7. RESTELLI (Restelli 1631)</option>
-          <option value="suc_08" class="bg-slate-900">8. BURZACO (Av. Espora 3105)</option>
-          <option value="suc_09" class="bg-slate-900">9. COLCHONERIA BURZACO (Av. Espora 3133)</option>
-          <option value="suc_10" class="bg-slate-900">10. VARELA (Av. Eva Perón 5685)</option>
-          <option value="suc_11" class="bg-slate-900">11. EZPELETA (Av. Centenario 5337)</option>
-          <option value="suc_12" class="bg-slate-900">12. RANELAGH (Av. Ranelagh 4083)</option>
+          <option value="suc_01" class="bg-[#041f0f]">1. CENTRAL (Salta 1278)</option>
+          <option value="suc_02" class="bg-[#041f0f]">2. COLCHONERIA AMENEDO (Salta 1298)</option>
+          <option value="suc_03" class="bg-[#041f0f]">3. DECO (Salta 1219)</option>
+          <option value="suc_04" class="bg-[#041f0f]">4. FRIAS (Salta 1065)</option>
+          <option value="suc_05" class="bg-[#041f0f]">5. 245 (Salta 245)</option>
+          <option value="suc_06" class="bg-[#041f0f]">6. HUDSON (Av. Otto Bemberg 5229)</option>
+          <option value="suc_07" class="bg-[#041f0f]">7. RESTELLI (Restelli 1631)</option>
+          <option value="suc_08" class="bg-[#041f0f]">8. BURZACO (Av. Espora 3105)</option>
+          <option value="suc_09" class="bg-[#041f0f]">9. COLCHONERIA BURZACO (Av. Espora 3133)</option>
+          <option value="suc_10" class="bg-[#041f0f]">10. VARELA (Av. Eva Perón 5685)</option>
+          <option value="suc_11" class="bg-[#041f0f]">11. EZPELETA (Av. Centenario 5337)</option>
+          <option value="suc_12" class="bg-[#041f0f]">12. RANELAGH (Av. Ranelagh 4083)</option>
         </select>
       </div>
 
       <!-- Estado de Sincronización WebRTC / Fallback -->
-      <div id="syncBadge" class="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-purple-900/50 border border-purple-600/40 text-xs">
+      <div id="syncBadge" class="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-[#07331a]/80 border border-[#ebd084]/35 text-xs">
         <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="syncText" class="text-purple-200 font-medium">Sincronizado</span>
+        <span id="syncText" class="text-emerald-100 font-medium">Sincronizado</span>
       </div>
 
       <!-- Botones de Gestión de Vouchers y Conexión Supabase (Ocultos del Header) -->
       <div class="hidden">
-        <button id="openRedeemModalBtn" class="px-3 py-1.5 rounded-xl bg-purple-900/80 hover:bg-purple-800 text-amber-300 hover:text-white border border-amber-500/40 font-bold text-xs flex items-center space-x-1.5 transition shadow">
-          <i class="fa-solid fa-ticket text-orange-400"></i>
+        <button id="openRedeemModalBtn" class="px-3 py-1.5 rounded-xl bg-[#0a4623] hover:bg-[#0d5a2d] text-[#f5d076] hover:text-white border border-[#ebd084]/45 font-bold text-xs flex items-center space-x-1.5 transition shadow">
+          <i class="fa-solid fa-ticket text-[#f5d076]"></i>
           <span>Canjear Rápido</span>
         </button>
 
@@ -345,16 +346,16 @@
       </div>
 
       <!-- Toggle de Vistas: Pantalla TV vs Celular Remoto vs Admin Central -->
-      <div class="flex bg-black/60 p-1 rounded-xl border border-purple-800/60">
-        <button id="viewTvBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 bg-orange-600 text-white shadow-md">
+      <div class="flex bg-[#03150b]/85 p-1 rounded-xl border border-[#ebd084]/35">
+        <button id="viewTvBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 bg-gradient-to-r from-[#c81018] to-[#9b080e] border border-[#ebd084]/50 text-white shadow-md">
           <i class="fa-solid fa-tv"></i>
           <span class="hidden sm:inline">PANTALLA TV</span>
         </button>
-        <button id="viewMobileBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 text-purple-300 hover:text-white">
+        <button id="viewMobileBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 text-[#d5e3d8] hover:text-white">
           <i class="fa-solid fa-mobile-screen"></i>
           <span class="hidden sm:inline">CONTROL MÓVIL</span>
         </button>
-        <button id="viewAdminBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 text-amber-300 hover:text-white">
+        <button id="viewAdminBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 text-[#f5d076] hover:text-white">
           <i class="fa-solid fa-shield-halved"></i>
           <span class="hidden sm:inline">ADMIN / CAJA</span>
         </button>
@@ -370,10 +371,10 @@
     <!-- ========================================================================= -->
     <!-- ESCENARIO IZQUIERDO (70%): RULETA GIGANTE PROTAGONISTA SOBRE EL FONDO     -->
     <!-- ========================================================================= -->
-    <section class="w-full lg:w-[68%] xl:w-[70%] relative overflow-hidden flex flex-col items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-5 py-2 lg:py-2.5">
+    <section class="w-full lg:w-[68%] xl:w-[70%] relative overflow-hidden flex flex-col items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-4 py-1.5 lg:py-2">
 
       <!-- BARRA SUPERIOR EXCLUSIVA PARA CELULARES (MODO QR CLIENTE) -->
-      <div id="mobileClientTopBanner" class="hidden relative z-10 w-full max-w-md mb-1 px-3.5 py-2 rounded-2xl bg-purple-950/90 border border-amber-500/40 shadow-lg flex items-center justify-between gap-2">
+      <div id="mobileClientTopBanner" class="hidden relative z-10 w-full max-w-md mb-1 px-3.5 py-2 rounded-2xl bg-[#052613]/95 border border-[#ebd084]/65 shadow-lg flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <img src="logo-centro.png" alt="Logo" class="w-6 h-6 object-contain shrink-0" />
           <div class="truncate">
@@ -389,13 +390,16 @@
       <!-- BLOQUE DE TÍTULO 3D COMPACTO PARA DAR MÁXIMO PROTAGONISMO A LA RULETA -->
       <div class="relative z-10 flex flex-col items-center text-center">
         <div class="flex items-center justify-center gap-2 sm:gap-3">
-          <!-- Fantasmita flotante izquierdo (solo en móvil) -->
-          <div class="sm:hidden floating-ghost w-9 h-9 xs:w-11 xs:h-11 flex items-center justify-center shrink-0 -mt-1">
-            <svg viewBox="0 0 100 100" class="w-full h-full filter drop-shadow-[0_4px_14px_rgba(255,255,255,0.55)]">
-              <path d="M52 12 C32 12 22 32 20 58 C19 78 26 84 33 80 C40 76 44 86 51 84 C58 82 63 88 70 81 C77 75 84 82 85 68 C87 42 74 12 52 12 Z" fill="#f8f7ff" />
-              <ellipse cx="42" cy="43" rx="4.8" ry="7" fill="#170533" transform="rotate(-6 42 43)" />
-              <ellipse cx="60" cy="41" rx="4.8" ry="7" fill="#170533" transform="rotate(-6 60 41)" />
-              <ellipse cx="51" cy="56" rx="5.5" ry="7" fill="#170533" />
+          <!-- Acebo y bayas navideñas izquierda -->
+          <div class="w-8 h-8 sm:w-11 sm:h-11 lg:w-12 lg:h-12 flex items-center justify-center shrink-0 mt-3 filter drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)]">
+            <svg viewBox="0 0 64 64" class="w-full h-full">
+              <path d="M32 34 C22 22, 10 22, 6 30 C13 33, 14 39, 9 44 C17 44, 24 41, 32 34 Z" fill="#15803d" stroke="#052e16" stroke-width="2" />
+              <path d="M32 34 C28 18, 20 10, 14 12 C18 19, 14 25, 8 27 C17 31, 24 34, 32 34 Z" fill="#22c55e" stroke="#052e16" stroke-width="2" />
+              <circle cx="33" cy="35" r="5.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5" />
+              <circle cx="26" cy="40" r="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5" />
+              <circle cx="36" cy="43" r="5" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.5" />
+              <circle cx="31.5" cy="33.5" r="1.6" fill="#fecaca" />
+              <circle cx="24.5" cy="38.5" r="1.4" fill="#fecaca" />
             </svg>
           </div>
 
@@ -405,51 +409,54 @@
               ¡FELIZ
             </span>
             <h1 class="title-halloween-3d text-3xl xs:text-4xl sm:text-5xl lg:text-[52px] xl:text-[58px] leading-none">
-              HALLOWEEN!
+              NAVIDAD!
             </h1>
+          </div>
+
+          <!-- Acebo y bayas navideñas derecha -->
+          <div class="w-8 h-8 sm:w-11 sm:h-11 lg:w-12 lg:h-12 flex items-center justify-center shrink-0 mt-3 filter drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)] scale-x-[-1]">
+            <svg viewBox="0 0 64 64" class="w-full h-full">
+              <path d="M32 34 C22 22, 10 22, 6 30 C13 33, 14 39, 9 44 C17 44, 24 41, 32 34 Z" fill="#15803d" stroke="#052e16" stroke-width="2" />
+              <path d="M32 34 C28 18, 20 10, 14 12 C18 19, 14 25, 8 27 C17 31, 24 34, 32 34 Z" fill="#22c55e" stroke="#052e16" stroke-width="2" />
+              <circle cx="33" cy="35" r="5.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5" />
+              <circle cx="26" cy="40" r="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5" />
+              <circle cx="36" cy="43" r="5" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.5" />
+              <circle cx="31.5" cy="33.5" r="1.6" fill="#fecaca" />
+              <circle cx="24.5" cy="38.5" r="1.4" fill="#fecaca" />
+            </svg>
           </div>
         </div>
 
-        <!-- Subtítulo con líneas naranjas laterales -->
+        <!-- Subtítulo con líneas doradas laterales -->
         <div class="flex items-center justify-center gap-2.5 mt-1">
-          <span class="w-6 sm:w-10 h-[2px] rounded-full bg-gradient-to-r from-transparent to-amber-500"></span>
+          <span class="w-6 sm:w-10 h-[2px] rounded-full bg-gradient-to-r from-transparent to-amber-400"></span>
           <p class="text-xs sm:text-sm lg:text-base font-bold text-white/95 tracking-wide drop-shadow">
             Girá la ruleta y descubrí tu premio
           </p>
-          <span class="w-6 sm:w-10 h-[2px] rounded-full bg-gradient-to-l from-transparent to-amber-500"></span>
+          <span class="w-6 sm:w-10 h-[2px] rounded-full bg-gradient-to-l from-transparent to-amber-400"></span>
         </div>
       </div>
 
-      <!-- RULETA GIGANTE PROTAGONISTA CON HALO DE ESCENARIO, ARO DORADO Y LUCES -->
-      <div class="relative z-10 flex flex-col items-center justify-center my-0.5">
+      <!-- RULETA GIGANTE PROTAGONISTA CON HALO DE ESCENARIO, CORONA NAVIDEÑA Y LUCES -->
+      <div class="relative z-10 flex flex-col items-center justify-center -my-2 sm:-my-3 lg:-my-5">
         <div class="relative flex items-center justify-center">
-          <!-- Spotlight / Aura Luminosa detrás de la Ruleta -->
-          <div class="roulette-hero-aura pointer-events-none absolute -inset-7 sm:-inset-10 lg:-inset-12 rounded-full blur-xl"></div>
+          <!-- Spotlight / Aura Luminosa detrás de la Ruleta (ajustada al diámetro real de la boa sin borde duro) -->
+          <div class="roulette-hero-aura pointer-events-none absolute inset-4 sm:inset-6 lg:inset-7 rounded-full blur-2xl"></div>
 
-          <div class="relative rounded-full ring-2 ring-amber-400/40 shadow-[0_0_85px_rgba(255,145,0,0.6),0_0_150px_rgba(147,51,234,0.35)] flex items-center justify-center">
+          <div class="relative flex items-center justify-center">
 
-            <!-- CANVAS DE LA RULETA (TAMAÑO HERO 70%+ DE LA ALTURA ÚTIL EN TV/MONITOR) -->
-            <canvas id="rouletteCanvas" width="820" height="820" class="w-[min(86vw,340px)] h-[min(86vw,340px)] sm:w-[490px] sm:h-[490px] lg:w-[min(71vh,650px)] lg:h-[min(71vh,650px)] xl:w-[min(74vh,720px)] xl:h-[min(74vh,720px)] 2xl:w-[min(76vh,780px)] 2xl:h-[min(76vh,780px)] max-w-full drop-shadow-[0_20px_45px_rgba(0,0,0,0.85)]"></canvas>
+            <!-- CANVAS DE LA RULETA (PORCIONES GIRATORIAS INTERIORES - ESCALA HERO AGRANDADA) -->
+            <canvas id="rouletteCanvas" width="960" height="960" class="relative z-10 w-[min(94vw,420px)] h-[min(94vw,420px)] sm:w-[580px] sm:h-[580px] md:w-[min(86vw,680px)] md:h-[min(86vw,680px)] lg:w-[min(86vh,820px)] lg:h-[min(86vh,820px)] xl:w-[min(88vh,900px)] xl:h-[min(88vh,900px)] 2xl:w-[min(90vh,960px)] 2xl:h-[min(90vh,960px)] max-w-full"></canvas>
 
-            <!-- PUNTERO TRIANGULAR DORADO 3D SUPERIOR (12 EN PUNTO) -->
-            <div class="absolute -top-3.5 sm:-top-5 left-1/2 transform -translate-x-1/2 z-30 filter drop-shadow-[0_8px_14px_rgba(0,0,0,0.9)]">
-              <svg width="58" height="66" viewBox="0 0 58 66" class="w-10 h-12 sm:w-12 sm:h-14 lg:w-14 lg:h-16">
-                <defs>
-                  <linearGradient id="pointerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#fff8cc" />
-                    <stop offset="45%" stop-color="#ffb703" />
-                    <stop offset="100%" stop-color="#c2410c" />
-                  </linearGradient>
-                </defs>
-                <polygon points="6,5 52,5 29,58" fill="url(#pointerGrad)" stroke="#3b1700" stroke-width="3.2" stroke-linejoin="round" />
-                <polygon points="14,10 44,10 29,44" fill="#fffbeb" opacity="0.4" />
-                <circle cx="29" cy="13" r="4.2" fill="#dc2626" stroke="#fde68a" stroke-width="1.5" />
-              </svg>
-            </div>
+            <!-- CORONA NAVIDEÑA ORIGINAL (BOA DE PINO, NIEVE, BASTÓN, MOÑO ROJO Y PUNTERO) -->
+            <img src="boa-navidad.png?v=3" alt="" class="pointer-events-none select-none absolute inset-0 w-full h-full z-20 drop-shadow-[0_18px_36px_rgba(0,0,0,0.8)]" />
+
+            <!-- CAPA DE LUCES NAVIDEÑAS ANIMADAS ALINEADAS A LAS BOMBILLAS DE LA BOA -->
+            <canvas id="rouletteLightsCanvas" width="960" height="960" class="pointer-events-none select-none absolute inset-0 w-full h-full z-[25]"></canvas>
 
             <!-- BOTÓN / MEDALLÓN CENTRAL DE CONFORT -->
-            <div id="centerLogoBtn" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[23.5%] h-[23.5%] rounded-full bg-gradient-to-b from-[#fff099] via-[#f59e0b] to-[#78350f] p-1 sm:p-1.5 lg:p-2 shadow-[0_0_38px_rgba(255,185,0,0.6),0_8px_24px_rgba(0,0,0,0.9)] cursor-pointer group hover:scale-105 active:scale-95 transition-transform z-20">
-              <div class="w-full h-full rounded-full bg-gradient-to-b from-[#2b1266] via-[#190942] to-[#0c0324] border-2 border-amber-300/75 flex items-center justify-center p-2 sm:p-3 lg:p-3.5 shadow-inner">
+            <div id="centerLogoBtn" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[20.5%] h-[20.5%] rounded-full bg-gradient-to-b from-[#fff099] via-[#f59e0b] to-[#78350f] p-1 sm:p-1.5 lg:p-2 shadow-[0_0_32px_rgba(255,185,0,0.55),0_8px_24px_rgba(0,0,0,0.9)] cursor-pointer group hover:scale-105 active:scale-95 transition-transform z-30">
+              <div class="w-full h-full rounded-full bg-gradient-to-b from-[#1f1215] via-[#0e0709] to-[#040203] border-2 border-amber-300/80 flex items-center justify-center p-2 sm:p-3 lg:p-3.5 shadow-inner">
                 <img src="logo-centro.png" alt="Logo Central" class="w-full h-full object-contain filter drop-shadow-[0_0_10px_rgba(255,195,0,0.65)] select-none pointer-events-none" />
               </div>
             </div>
@@ -458,13 +465,13 @@
         </div>
 
         <!-- Sombra de apoyo profunda bajo la ruleta -->
-        <div class="w-[70%] h-4 bg-black/80 rounded-full blur-md -mt-1"></div>
+        <div class="w-[58%] h-4 bg-black/75 rounded-full blur-md -mt-4"></div>
       </div>
 
-      <!-- PÍLDORA INFERIOR CON BORDE NARANJA -->
-      <div class="relative z-10 flex items-center justify-center text-[11px] sm:text-xs lg:text-sm text-white font-bold px-4 sm:px-6 py-1.5 rounded-full bg-[#110626]/90 border border-orange-500/80 shadow-[0_0_20px_rgba(255,122,0,0.22)]">
+      <!-- PÍLDORA INFERIOR VERDE PINO CON BORDE DORADO NAVIDEÑO -->
+      <div class="relative z-10 flex items-center justify-center text-[11px] sm:text-xs lg:text-sm text-white font-bold px-4 sm:px-6 py-1.5 rounded-full bg-[#052412]/95 border-2 border-[#ebd084]/85 shadow-[0_0_24px_rgba(235,208,132,0.28)]">
         <span class="flex items-center gap-2">
-          <i class="fa-solid fa-hand-pointer text-orange-400"></i>
+          <i class="fa-solid fa-hand-pointer text-[#f5d076]"></i>
           <span>Tocá el centro de la ruleta o el botón para girar</span>
         </span>
       </div>
@@ -479,60 +486,60 @@
       <div class="w-full max-w-[420px] flex flex-col gap-2.5">
 
         <!-- 1. TARJETA PROMINENTE: QR DINÁMICO DE TURNO ÚNICO -->
-        <div id="dynamicQrCard" class="w-full rounded-[24px] bg-gradient-to-b from-[#1a0836]/95 via-[#0f0422]/95 to-[#1c0838]/95 backdrop-blur-md border-2 border-amber-500/60 p-4 sm:p-5 shadow-[0_0_40px_rgba(255,140,0,0.35)] flex flex-col items-center text-center relative overflow-hidden">
+        <div id="dynamicQrCard" class="w-full rounded-[24px] bg-gradient-to-b from-[#062e17]/95 via-[#042111]/95 to-[#062915]/95 backdrop-blur-md border-2 border-[#ebd084]/85 p-4 sm:p-5 shadow-[0_0_40px_rgba(235,208,132,0.25)] flex flex-col items-center text-center relative overflow-hidden">
           
           <!-- Efecto de resplandor superior -->
-          <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-24 bg-gradient-to-b from-amber-500/30 to-transparent blur-2xl pointer-events-none"></div>
+          <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-24 bg-gradient-to-b from-[#f5d076]/25 to-transparent blur-2xl pointer-events-none"></div>
 
           <!-- Encabezado con Ícono y Título -->
           <div class="flex items-center gap-2 mb-1 z-10">
             <span class="text-xl animate-bounce">📱</span>
-            <h3 class="text-base sm:text-lg font-black text-amber-300 font-festive tracking-wide uppercase drop-shadow">
+            <h3 class="text-base sm:text-lg font-black text-[#f5d076] font-festive tracking-wide uppercase drop-shadow">
               ¡GIRÁ DESDE TU MÓVIL!
             </h3>
-            <span class="text-xl animate-bounce" style="animation-delay: 0.3s;">🎃</span>
+            <span class="text-xl animate-bounce" style="animation-delay: 0.3s;">🎅</span>
           </div>
 
           <!-- Badge de Estado del Turno -->
           <div class="flex items-center gap-2 mb-3 z-10">
-            <span id="qrStatusBadgeMini" class="text-[11px] bg-emerald-600/90 text-white font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow animate-pulse">
+            <span id="qrStatusBadgeMini" class="text-[11px] bg-[#0e7a3d] text-white font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-[0_0_16px_rgba(16,185,129,0.45)] border border-emerald-400/50 animate-pulse">
               🟢 TURNO LISTO (1 USO)
             </span>
-            <span id="tvAutoRotateNotice" class="hidden text-[10px] font-bold text-amber-300 px-2.5 py-0.5 rounded-full bg-orange-600/30 border border-orange-500/40">
+            <span id="tvAutoRotateNotice" class="hidden text-[10px] font-bold text-[#f5d076] px-2.5 py-0.5 rounded-full bg-[#b80c14]/40 border border-[#ebd084]/50">
               ⏳ Próximo turno en 3s...
             </span>
           </div>
 
           <!-- CONTENEDOR DEL QR GIGANTE Y CENTRADO -->
           <div class="relative group my-1 z-10">
-            <!-- Aura brillante detrás del QR -->
-            <div class="absolute -inset-2.5 rounded-3xl bg-gradient-to-r from-amber-500/40 via-orange-500/40 to-purple-600/40 blur-lg animate-pulse"></div>
+            <!-- Aura brillante dorada detrás del QR -->
+            <div class="absolute -inset-2.5 rounded-3xl bg-gradient-to-r from-[#f5d076]/40 via-amber-300/35 to-emerald-400/30 blur-lg animate-pulse"></div>
             
-            <div id="miniQrContainer" class="relative w-[140px] h-[140px] sm:w-[150px] sm:h-[150px] bg-white p-2 rounded-2xl shadow-2xl border-2 border-amber-400 flex items-center justify-center overflow-hidden"></div>
+            <div id="miniQrContainer" class="relative w-[140px] h-[140px] sm:w-[150px] sm:h-[150px] bg-white p-2 rounded-2xl shadow-2xl border-2 border-[#ebd084] flex items-center justify-center overflow-hidden"></div>
           </div>
 
           <!-- Instrucciones de 3 Pasos Rápidos -->
-          <div class="mt-3 w-full bg-black/40 rounded-xl p-2 border border-purple-500/25 z-10">
-            <p class="text-[11px] text-amber-200 font-bold leading-tight flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-camera text-orange-400 text-xs"></i>
+          <div class="mt-3 w-full bg-[#03190c]/85 rounded-xl p-2.5 border border-[#ebd084]/45 z-10">
+            <p class="text-[11px] text-[#f5d076] font-bold leading-tight flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-camera text-[#f5d076] text-xs"></i>
               <span>1. Escaneá con la cámara de tu celular</span>
             </p>
-            <p class="text-[10px] text-purple-200/90 mt-0.5">
+            <p class="text-[10px] text-[#d5e3d8] mt-0.5">
               Tu teléfono es el <b>Pulsador</b> • 1 giro por turno • Rota automáticamente
             </p>
           </div>
 
           <!-- Botones de Control Auxiliar -->
           <div class="grid grid-cols-3 gap-1.5 w-full mt-2.5 z-10">
-            <button id="refreshQrTokenBtn" class="py-1.5 px-2 rounded-xl bg-purple-900/80 hover:bg-purple-800 text-amber-300 border border-amber-500/30 font-bold text-[10px] flex items-center justify-center gap-1 transition shadow active:scale-95">
-              <i class="fa-solid fa-rotate text-[9px]"></i>
+            <button id="refreshQrTokenBtn" class="py-1.5 px-2 rounded-full bg-[#0a4b25] hover:bg-[#0d6030] text-white border border-[#ebd084]/65 font-bold text-[10px] flex items-center justify-center gap-1 transition shadow active:scale-95">
+              <i class="fa-solid fa-rotate text-[9px] text-[#f5d076]"></i>
               <span>Nuevo Turno</span>
             </button>
-            <button id="openGiantQrBtn" class="py-1.5 px-2 rounded-xl bg-purple-900/80 hover:bg-purple-800 text-white border border-purple-500/40 font-bold text-[10px] flex items-center justify-center gap-1 transition shadow active:scale-95">
-              <i class="fa-solid fa-expand text-[9px]"></i>
+            <button id="openGiantQrBtn" class="py-1.5 px-2 rounded-full bg-[#0a4b25] hover:bg-[#0d6030] text-white border border-[#ebd084]/65 font-bold text-[10px] flex items-center justify-center gap-1 transition shadow active:scale-95">
+              <i class="fa-solid fa-expand text-[9px] text-[#f5d076]"></i>
               <span>QR Gigante</span>
             </button>
-            <button id="openTestRemoteBtn" class="py-1.5 px-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-extrabold text-[10px] flex items-center justify-center gap-1 transition shadow active:scale-95">
+            <button id="openTestRemoteBtn" class="py-1.5 px-2 rounded-full bg-gradient-to-b from-[#d91c24] to-[#9b080e] hover:from-[#ef232b] hover:to-[#b30a12] border border-[#f2d084]/75 text-white font-extrabold text-[10px] flex items-center justify-center gap-1 transition shadow active:scale-95">
               <i class="fa-solid fa-play text-[9px]"></i>
               <span>Probar</span>
             </button>
@@ -541,7 +548,7 @@
         </div>
 
         <!-- 2. TARJETA SECUNDARIA: PREMIOS EN JUEGO Y RESULTADO DEL GIRO -->
-        <div class="rounded-[22px] bg-[#0c051c]/85 backdrop-blur-md border border-purple-500/40 p-3.5 shadow-xl">
+        <div class="rounded-[22px] bg-gradient-to-b from-[#062d17]/95 to-[#041f0f]/95 backdrop-blur-md border-2 border-[#ebd084]/85 p-3.5 shadow-[0_0_35px_rgba(235,208,132,0.2)]">
 
           <!-- Botón de Giro Manual de Respaldo para la TV -->
           <div class="mb-2.5">
@@ -560,11 +567,11 @@
               </p>
             </div>
 
-            <!-- Tarjeta Violeta del Premio -->
-            <div class="text-center mb-2 py-2.5 px-3 rounded-xl bg-gradient-to-b from-[#291061] to-[#1d0b46] border border-purple-400/35 shadow-inner">
+            <!-- Tarjeta Verde Pino del Premio -->
+            <div class="text-center mb-2 py-2.5 px-3 rounded-xl bg-gradient-to-b from-[#0a4623] to-[#063017] border border-[#ebd084]/65 shadow-inner">
               <div class="flex items-center justify-center gap-2">
-                <i class="fa-solid fa-gift text-amber-400 text-xl sm:text-2xl filter drop-shadow"></i>
-                <div id="prizeTitle" class="text-2xl sm:text-3xl font-black text-amber-400 tracking-tight font-festive">
+                <i class="fa-solid fa-gift text-[#f7cf59] text-xl sm:text-2xl filter drop-shadow"></i>
+                <div id="prizeTitle" class="text-2xl sm:text-3xl font-black text-[#f7cf59] tracking-tight font-festive">
                   $10.000
                 </div>
               </div>
@@ -574,24 +581,24 @@
             </div>
 
             <!-- Tarjeta Código de Voucher Oficial (Oculta en pantalla pública TV; disponible exclusivamente en el celular del cliente) -->
-            <div id="tvTicketContainer" class="hidden p-2.5 rounded-xl bg-[#110927] border border-purple-500/30 flex flex-col items-center">
-              <div class="flex items-center gap-1.5 text-[9px] uppercase tracking-widest text-amber-400 font-extrabold">
+            <div id="tvTicketContainer" class="hidden p-2.5 rounded-xl bg-[#031a0d] border border-[#ebd084]/45 flex flex-col items-center">
+              <div class="flex items-center gap-1.5 text-[9px] uppercase tracking-widest text-[#f5d076] font-extrabold">
                 <i class="fa-solid fa-ticket"></i>
                 <span>CÓDIGO DE VOUCHER OFICIAL</span>
               </div>
 
-              <div class="w-full max-w-[240px] my-1 py-1 px-3 rounded-lg bg-[#080314] border border-purple-400/25 text-center">
+              <div class="w-full max-w-[240px] my-1 py-1 px-3 rounded-lg bg-[#021108] border border-[#ebd084]/35 text-center">
                 <div id="tvTicketCode" class="text-sm font-mono font-extrabold text-white tracking-wider">
                   HW-CENTRAL-00000
                 </div>
               </div>
 
-              <div id="tvTicketSyncStatus" class="text-[9px] text-purple-200/80 font-medium flex items-center gap-1 mb-1.5">
-                <i class="fa-solid fa-database text-purple-300"></i>
+              <div id="tvTicketSyncStatus" class="text-[9px] text-[#d5e3d8]/85 font-medium flex items-center gap-1 mb-1.5">
+                <i class="fa-solid fa-database text-emerald-400"></i>
                 <span>Registrado en Base de Datos Supabase</span>
               </div>
 
-              <button id="downloadVoucherTvBtn" class="w-full py-2 px-3 rounded-lg bg-gradient-to-r from-[#f59e0b] via-[#ff8c00] to-[#f97316] hover:from-[#fbbf24] hover:to-[#fb923c] text-black font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 shadow transition active:scale-95">
+              <button id="downloadVoucherTvBtn" class="w-full py-2 px-3 rounded-lg bg-gradient-to-r from-[#e5b84b] via-[#f5d076] to-[#d9a436] hover:brightness-110 text-[#041f0f] font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 shadow transition active:scale-95">
                 <i class="fa-solid fa-download"></i>
                 <span>DESCARGAR VOUCHER (PNG)</span>
               </button>
@@ -599,19 +606,19 @@
 
             <!-- Letra chica y Condiciones -->
             <div class="text-center mt-1.5">
-              <p id="prizeDisclaimer" class="text-[9px] text-purple-300/80 leading-snug">
-                Premio de $10.000 válido en compras superiores a $100.000. Válido hasta el 30 de noviembre de 2026. Promoción no acumulable con otras promociones ni descuentos vigentes.
+              <p id="prizeDisclaimer" class="text-[9px] text-[#d5e3d8]/85 leading-snug">
+                Premio de $10.000 válido en compras superiores a $100.000. Son válidos del 14 de diciembre al 28 de febrero del 2027 únicamente abonando contado y financiera. Promoción no acumulable con otras promociones ni descuentos vigentes.
               </p>
             </div>
           </div>
 
           <!-- Pie con Ubicación de Sucursal y Estado En Línea -->
-          <div class="mt-2 pt-2 border-t border-purple-800/40 flex items-center justify-between gap-2 text-xs">
+          <div class="mt-2 pt-2 border-t border-[#ebd084]/25 flex items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-1.5 min-w-0">
-              <i class="fa-solid fa-location-dot text-amber-400 text-xs shrink-0"></i>
+              <i class="fa-solid fa-location-dot text-[#f5d076] text-xs shrink-0"></i>
               <div class="truncate">
                 <span id="tvBranchNameDisplay" class="font-bold text-white block truncate text-[11px]">Confort Central</span>
-                <span id="tvBranchDetailsDisplay" class="text-[9px] text-slate-400 block truncate">Salta 1278 • Tel: 11 7302-2222</span>
+                <span id="tvBranchDetailsDisplay" class="text-[9px] text-[#c7d9cb] block truncate">Salta 1278 • Tel: 11 7302-2222</span>
               </div>
             </div>
             <span class="text-emerald-400 font-bold flex items-center gap-1 shrink-0 text-[10px]">
@@ -638,24 +645,24 @@
     
     <div class="w-full text-center">
       <div class="flex items-center justify-center gap-3 mb-2">
-        <span class="text-2xl animate-bounce">👻</span>
+        <span class="text-2xl animate-bounce">🎄</span>
         <h2 class="halloween-title text-3xl font-extrabold tracking-wide">
-          CONTROL HALLOWEEN
+          CONTROL NAVIDAD
         </h2>
-        <span class="text-2xl animate-bounce" style="animation-delay: 0.3s;">🎃</span>
+        <span class="text-2xl animate-bounce" style="animation-delay: 0.3s;">🎅</span>
       </div>
 
       <!-- Sucursal Actual Vinculada -->
-      <div class="inline-flex flex-col items-center gap-0.5 px-5 py-2 rounded-2xl bg-purple-950/80 border border-amber-500/40 text-center shadow-lg">
-        <div class="flex items-center gap-1.5 text-xs text-amber-300 font-extrabold">
-          <i class="fa-solid fa-location-dot text-orange-400"></i>
+      <div class="inline-flex flex-col items-center gap-0.5 px-5 py-2 rounded-2xl bg-[#052613]/90 border border-[#ebd084]/65 text-center shadow-lg">
+        <div class="flex items-center gap-1.5 text-xs text-[#f5d076] font-extrabold">
+          <i class="fa-solid fa-location-dot text-[#f5d076]"></i>
           <span id="mobileBranchName">Confort Central</span>
         </div>
-        <div id="mobileBranchDetails" class="text-[10px] text-purple-200">
+        <div id="mobileBranchDetails" class="text-[10px] text-[#d5e3d8]">
           Salta 1278 • Tel: 11 7302-2222
         </div>
       </div>
-      <p class="text-xs text-purple-200/80 mt-1.5">Conectado a la pantalla de la sucursal</p>
+      <p class="text-xs text-[#d5e3d8]/85 mt-1.5">Conectado a la pantalla de la sucursal</p>
     </div>
 
     <!-- BOTÓN CENTRAL GIGANTE DE CONTROL REMOTO (PULSADOR ARCADE) -->
@@ -663,77 +670,77 @@
       
       <div id="spinBtnMobileContainer" class="relative flex items-center justify-center my-2">
         <!-- Aura resplandeciente del pulsador -->
-        <div class="absolute -inset-6 rounded-full bg-gradient-to-r from-orange-500/35 to-amber-500/35 blur-2xl animate-pulse pointer-events-none"></div>
+        <div class="absolute -inset-6 rounded-full bg-gradient-to-r from-[#d91c24]/40 via-[#f5d076]/35 to-[#0d6030]/40 blur-2xl animate-pulse pointer-events-none"></div>
         
-        <button id="spinBtnMobile" class="btn-halloween-3d relative z-10 w-64 h-64 sm:w-72 sm:h-72 rounded-full font-black text-white uppercase tracking-wider flex flex-col items-center justify-center gap-2 active:scale-95 shadow-[0_0_60px_rgba(255,140,0,0.65),0_12px_28px_rgba(0,0,0,0.9)] border-4 border-amber-300/80 cursor-pointer transition-transform">
-          <span class="text-5xl filter drop-shadow">🎃</span>
+        <button id="spinBtnMobile" class="btn-halloween-3d relative z-10 w-64 h-64 sm:w-72 sm:h-72 rounded-full font-black text-white uppercase tracking-wider flex flex-col items-center justify-center gap-2 active:scale-95 shadow-[0_0_60px_rgba(220,38,38,0.6),0_12px_28px_rgba(0,0,0,0.9)] border-4 border-[#ebd084]/90 cursor-pointer transition-transform">
+          <span class="text-5xl filter drop-shadow">🎁</span>
           <span class="text-xl sm:text-2xl font-black text-white drop-shadow-md">¡PULSÁ PARA GIRAR!</span>
-          <span class="text-[11px] font-bold text-amber-200 tracking-normal px-4 py-1 rounded-full bg-black/50 border border-amber-400/40">Mirá la TV del local</span>
+          <span class="text-[11px] font-bold text-[#fef3c7] tracking-normal px-4 py-1 rounded-full bg-[#041d0f]/75 border border-[#ebd084]/55">Mirá la TV del local</span>
         </button>
       </div>
 
       <!-- Caja de Estado / Feedback Inmediato -->
-      <div id="mobileStatusBox" class="w-full mt-4 p-4 rounded-2xl bg-purple-950/75 border border-purple-700/60 text-center transition-all shadow-lg">
-        <div id="mobileStatusIcon" class="text-2xl text-amber-400 mb-1">
+      <div id="mobileStatusBox" class="w-full mt-4 p-4 rounded-2xl bg-[#052613]/90 border border-[#ebd084]/55 text-center transition-all shadow-lg">
+        <div id="mobileStatusIcon" class="text-2xl text-[#f5d076] mb-1">
           <i class="fa-solid fa-gamepad"></i>
         </div>
         <div id="mobileStatusText" class="text-sm font-bold text-white">
           Listo para jugar. Presioná el pulsador.
         </div>
-        <div id="mobileStatusSub" class="text-xs text-purple-300 mt-0.5">
+        <div id="mobileStatusSub" class="text-xs text-[#d5e3d8] mt-0.5">
           Tu toque activará la ruleta gigante en la TV de la sucursal.
         </div>
       </div>
 
       <!-- Tarjeta Revelación de Premio Obtenido en el Celular -->
-      <div id="mobileResultCard" class="hidden w-full mt-4 p-5 rounded-2xl bg-gradient-to-b from-orange-950/80 to-purple-950/90 border-2 border-amber-400 text-center shadow-2xl animate-fade-in">
-        <div class="text-xs uppercase font-extrabold tracking-widest text-amber-400 mb-1">
-          🎉 ¡FELICITACIONES! 🎉
+      <div id="mobileResultCard" class="hidden w-full mt-4 p-5 rounded-2xl bg-gradient-to-b from-[#07341a]/95 to-[#041d0f]/95 border-2 border-[#ebd084] text-center shadow-2xl animate-fade-in">
+        <div class="text-xs uppercase font-extrabold tracking-widest text-[#f5d076] mb-1">
+          🎄 ¡FELICITACIONES! 🎄
         </div>
-        <div class="text-xs text-purple-200 mb-2">Has ganado:</div>
-        <div id="mobilePrizeValue" class="text-3xl font-black text-amber-300 font-festive">
+        <div class="text-xs text-[#d5e3d8] mb-2">Has ganado:</div>
+        <div id="mobilePrizeValue" class="text-3xl font-black text-[#f7cf59] font-festive">
           $10.000
         </div>
-        <div id="mobilePrizeDesc" class="text-xs font-semibold text-white/90 mt-2">
+        <div id="mobilePrizeDesc" class="text-xs font-semibold text-white/95 mt-2">
           En compras mayores a $100.000.
         </div>
 
         <!-- Código de Voucher Oficial para el Cliente -->
-        <div class="mt-3 p-3.5 rounded-2xl bg-black/60 border border-amber-500/50 flex flex-col items-center">
-          <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">CÓDIGO DE VOUCHER OFICIAL</span>
-          <span id="mobileTicketCode" class="text-2xl font-mono font-black text-amber-300 tracking-wider my-0.5">HW-CENTRAL-00000</span>
+        <div class="mt-3 p-3.5 rounded-2xl bg-[#03170b]/90 border border-[#ebd084]/60 flex flex-col items-center">
+          <span class="text-[10px] uppercase tracking-wider text-[#f5d076] font-bold">CÓDIGO DE VOUCHER OFICIAL</span>
+          <span id="mobileTicketCode" class="text-2xl font-mono font-black text-[#f7cf59] tracking-wider my-0.5">HW-CENTRAL-00000</span>
           <span id="mobileTicketSyncStatus" class="text-[10px] text-emerald-400 mt-0.5 flex items-center gap-1 mb-2">
             <i class="fa-solid fa-database"></i>
             <span>Guardado en Base de Datos</span>
           </span>
 
-          <!-- Tarjeta de Vigencia y Condiciones (Rediseño) -->
-          <div class="w-full my-2 py-2 px-3 rounded-xl bg-gradient-to-r from-purple-950/95 via-[#1a0533] to-purple-950/95 border border-amber-400/50 text-center shadow-inner">
-            <div class="inline-flex items-center justify-center gap-1.5 text-xs font-black text-amber-300">
-              <i class="fa-solid fa-calendar-check text-amber-400 text-sm"></i>
-              <span>Válido hasta el 30 de noviembre de 2026</span>
+          <!-- Tarjeta de Vigencia y Condiciones (Navidad) -->
+          <div class="w-full my-2 py-2 px-3 rounded-xl bg-gradient-to-r from-[#0a4623]/95 via-[#062e17] to-[#0a4623]/95 border border-[#ebd084]/55 text-center shadow-inner">
+            <div class="inline-flex items-center justify-center gap-1.5 text-[11px] font-black text-[#f5d076] leading-snug">
+              <i class="fa-solid fa-calendar-check text-[#f5d076] text-sm shrink-0"></i>
+              <span>SON VÁLIDOS DEL 14 DE DICIEMBRE AL 28 DE FEBRERO DEL 2027</span>
             </div>
-            <div class="text-[10px] text-purple-200 font-bold mt-0.5 leading-snug">
-              ⚠️ Promoción no acumulable con otras promociones ni descuentos vigentes
+            <div class="text-[10px] text-[#d5e3d8] font-bold mt-0.5 leading-snug">
+              ⚠️ ÚNICAMENTE ABONANDO CONTADO Y FINANCIERA.
             </div>
           </div>
 
-          <button id="downloadVoucherMobileBtn" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition active:scale-95">
-            <i class="fa-solid fa-download text-sm"></i>
+          <button id="downloadVoucherMobileBtn" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-b from-[#d91c24] to-[#9b080e] hover:from-[#ef232b] hover:to-[#b30a12] border border-[#ebd084]/75 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition active:scale-95">
+            <i class="fa-solid fa-download text-sm text-[#f5d076]"></i>
             <span>DESCARGAR VOUCHER DE DESCUENTO</span>
           </button>
         </div>
 
         <!-- Banner Requisito de Canje: Instagram Oficial -->
-        <div class="mt-3.5 p-3.5 rounded-2xl bg-gradient-to-r from-purple-950/90 via-[#270742]/90 to-pink-950/90 border-2 border-pink-500/60 flex flex-col items-center shadow-xl text-center">
-          <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-pink-500/20 border border-pink-400/40 text-[10px] font-extrabold text-pink-300 uppercase tracking-wider mb-1.5">
-            <i class="fa-brands fa-instagram text-pink-400 text-xs"></i>
+        <div class="mt-3.5 p-3.5 rounded-2xl bg-gradient-to-r from-[#08381d]/95 via-[#052412]/95 to-[#2b0910]/95 border-2 border-[#ebd084]/65 flex flex-col items-center shadow-xl text-center">
+          <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#c81018]/25 border border-[#ebd084]/50 text-[10px] font-extrabold text-[#f5d076] uppercase tracking-wider mb-1.5">
+            <i class="fa-brands fa-instagram text-[#f5d076] text-xs"></i>
             <span>Requisito para Canjear en Caja</span>
           </div>
           <p class="text-xs sm:text-sm font-black text-white leading-snug">
             ¡Seguinos en Instagram para validar tu premio!
           </p>
-          <p class="text-[10px] text-purple-200/90 mt-1 mb-2.5 leading-tight">
+          <p class="text-[10px] text-[#d5e3d8] mt-1 mb-2.5 leading-tight">
             Para hacer efectivo tu descuento al abonar, mostrá al cajero que seguís nuestra cuenta oficial:
           </p>
           <a href="https://www.instagram.com/confortacuario.ok" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition active:scale-95 bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] hover:brightness-110">
@@ -743,7 +750,7 @@
           </a>
         </div>
 
-        <p class="text-[10px] text-amber-300/80 mt-3 border-t border-purple-800/60 pt-2">
+        <p class="text-[10px] text-[#f5d076]/90 mt-3 border-t border-[#ebd084]/25 pt-2">
           Descargá tu voucher, seguinos en Instagram y mostrá el código al cajero de la sucursal para aplicar tu descuento.
         </p>
       </div>
@@ -752,7 +759,7 @@
 
     <!-- Pie del Móvil -->
     <div class="w-full text-center pb-2">
-      <span class="text-[10px] text-purple-300/60 font-medium">Confort Acuario • Halloween 2026</span>
+      <span class="text-[10px] text-[#d5e3d8]/75 font-medium">Confort Acuario • Navidad 2026</span>
     </div>
 
   </main>
@@ -764,9 +771,9 @@
   <main id="adminView" class="hidden relative z-10 flex-1 flex flex-col px-4 py-6 max-w-7xl mx-auto w-full">
     
     <!-- Cabecera del Panel Admin / Caja -->
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 bg-purple-950/70 border border-amber-500/40 rounded-3xl p-5 shadow-2xl backdrop-blur-md">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 bg-[#052613]/90 border-2 border-[#ebd084]/65 rounded-3xl p-5 shadow-2xl backdrop-blur-md">
       <div class="flex items-center gap-4">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-orange-600 to-amber-400 flex items-center justify-center text-2xl text-black shadow-lg">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#9b080e] via-[#c81018] to-[#f5d076] border border-[#ebd084]/70 flex items-center justify-center text-2xl text-white shadow-lg">
           <i class="fa-solid fa-shield-halved"></i>
         </div>
         <div>
@@ -778,22 +785,22 @@
               Supabase Conectado
             </span>
           </div>
-          <p class="text-xs text-purple-200 mt-0.5">
+          <p class="text-xs text-[#d5e3d8] mt-0.5">
             Control unificado de vouchers emitidos en las 12 sucursales y validación de canjes en caja
           </p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5">
-        <button id="toggleBranchLinksBtn" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold flex items-center gap-1.5 transition shadow">
+        <button id="toggleBranchLinksBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-b from-[#f5d076] to-[#d9a436] hover:brightness-110 text-[#041f0f] text-xs font-extrabold flex items-center gap-1.5 transition shadow">
           <i class="fa-solid fa-link"></i>
           <span>Links 12 Sucursales</span>
         </button>
-        <button id="refreshAdminBtn" class="px-3.5 py-2 rounded-xl bg-purple-900 hover:bg-purple-800 text-amber-300 border border-purple-600 text-xs font-bold flex items-center gap-1.5 transition">
+        <button id="refreshAdminBtn" class="px-3.5 py-2 rounded-xl bg-[#0a4b25] hover:bg-[#0d6030] text-[#f5d076] border border-[#ebd084]/55 text-xs font-bold flex items-center gap-1.5 transition">
           <i class="fa-solid fa-rotate"></i>
           <span>Actualizar</span>
         </button>
-        <button id="exportCsvBtn" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5 transition shadow">
+        <button id="exportCsvBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-b from-[#d91c24] to-[#9b080e] hover:from-[#ef232b] hover:to-[#b30a12] border border-[#ebd084]/60 text-white text-xs font-bold flex items-center gap-1.5 transition shadow">
           <i class="fa-solid fa-file-csv"></i>
           <span>Exportar Excel (CSV)</span>
         </button>
@@ -801,16 +808,16 @@
     </div>
 
     <!-- Panel Desplegable: Links Directos para las 12 Sucursales en Simultáneo (Vercel / Cloud) -->
-    <div id="branchLinksPanel" class="hidden mb-6 p-4 sm:p-5 rounded-2xl bg-purple-950/90 border-2 border-amber-500/50 shadow-2xl">
+    <div id="branchLinksPanel" class="hidden mb-6 p-4 sm:p-5 rounded-2xl bg-[#052613]/95 border-2 border-[#ebd084]/65 shadow-2xl">
       <div class="flex items-center justify-between gap-2 mb-3">
         <div>
-          <h3 class="text-sm sm:text-base font-black text-amber-300 flex items-center gap-2">
+          <h3 class="text-sm sm:text-base font-black text-[#f5d076] flex items-center gap-2">
             <i class="fa-solid fa-network-wired"></i>
             <span>LINKS DIRECTOS PARA LAS 12 SUCURSALES EN SIMULTÁNEO</span>
           </h3>
-          <p class="text-xs text-purple-200 mt-0.5">Copiá y enviá a cada sucursal su link exclusivo de <b>TV 32"</b> y su link de <b>Caja</b>. Cada local opera en su propio canal sin mezclarse.</p>
+          <p class="text-xs text-[#d5e3d8] mt-0.5">Copiá y enviá a cada sucursal su link exclusivo de <b>TV 32"</b> y su link de <b>Caja</b>. Cada local opera en su propio canal sin mezclarse.</p>
         </div>
-        <button id="closeBranchLinksBtn" class="w-8 h-8 rounded-lg bg-purple-900 hover:bg-purple-800 text-white flex items-center justify-center text-sm border border-purple-600">
+        <button id="closeBranchLinksBtn" class="w-8 h-8 rounded-lg bg-[#0a4b25] hover:bg-[#0d6030] text-white flex items-center justify-center text-sm border border-[#ebd084]/55">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -819,84 +826,84 @@
 
     <!-- Tarjetas de Métricas KPI en Vivo -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-      <div class="bg-purple-950/80 border border-purple-700/60 rounded-2xl p-4 shadow-lg">
-        <div class="text-[11px] uppercase font-bold text-purple-300 flex items-center justify-between">
+      <div class="bg-[#052613]/90 border border-[#ebd084]/55 rounded-2xl p-4 shadow-lg">
+        <div class="text-[11px] uppercase font-bold text-[#f5d076] flex items-center justify-between">
           <span>Total Vouchers Emitidos</span>
-          <i class="fa-solid fa-ticket text-orange-400 text-base"></i>
+          <i class="fa-solid fa-ticket text-[#f5d076] text-base"></i>
         </div>
         <div id="kpiTotalIssued" class="text-3xl font-black text-white font-festive mt-1">0</div>
-        <div class="text-[10px] text-purple-300/80 mt-0.5">Peticiones registradas</div>
+        <div class="text-[10px] text-[#d5e3d8]/80 mt-0.5">Peticiones registradas</div>
       </div>
 
-      <div class="bg-emerald-950/60 border border-emerald-600/50 rounded-2xl p-4 shadow-lg">
+      <div class="bg-[#07361b]/90 border border-emerald-400/55 rounded-2xl p-4 shadow-lg">
         <div class="text-[11px] uppercase font-bold text-emerald-300 flex items-center justify-between">
           <span>Vouchers Canjeados</span>
           <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
         </div>
         <div id="kpiTotalRedeemed" class="text-3xl font-black text-emerald-300 font-festive mt-1">0</div>
-        <div class="text-[10px] text-emerald-200/80 mt-0.5">Descuentos aplicados en caja</div>
+        <div class="text-[10px] text-emerald-100/80 mt-0.5">Descuentos aplicados en caja</div>
       </div>
 
-      <div class="bg-amber-950/50 border border-amber-600/50 rounded-2xl p-4 shadow-lg">
-        <div class="text-[11px] uppercase font-bold text-amber-300 flex items-center justify-between">
+      <div class="bg-[#381014]/90 border border-[#ebd084]/55 rounded-2xl p-4 shadow-lg">
+        <div class="text-[11px] uppercase font-bold text-[#f5d076] flex items-center justify-between">
           <span>Pendientes de Canje</span>
-          <i class="fa-solid fa-clock text-amber-400 text-base"></i>
+          <i class="fa-solid fa-clock text-[#f5d076] text-base"></i>
         </div>
-        <div id="kpiTotalPending" class="text-3xl font-black text-amber-300 font-festive mt-1">0</div>
-        <div class="text-[10px] text-amber-200/80 mt-0.5">Activos para canjear</div>
+        <div id="kpiTotalPending" class="text-3xl font-black text-[#f7cf59] font-festive mt-1">0</div>
+        <div class="text-[10px] text-red-100/80 mt-0.5">Activos para canjear</div>
       </div>
 
-      <div class="bg-indigo-950/70 border border-indigo-500/50 rounded-2xl p-4 shadow-lg">
-        <div class="text-[11px] uppercase font-bold text-indigo-300 flex items-center justify-between">
+      <div class="bg-[#052613]/90 border border-[#ebd084]/55 rounded-2xl p-4 shadow-lg">
+        <div class="text-[11px] uppercase font-bold text-[#f5d076] flex items-center justify-between">
           <span>Efectividad de Canje</span>
-          <i class="fa-solid fa-chart-pie text-indigo-400 text-base"></i>
+          <i class="fa-solid fa-chart-pie text-emerald-300 text-base"></i>
         </div>
-        <div id="kpiConversionRate" class="text-3xl font-black text-indigo-200 font-festive mt-1">0%</div>
-        <div class="text-[10px] text-indigo-300/80 mt-0.5">Tasa de conversión</div>
+        <div id="kpiConversionRate" class="text-3xl font-black text-white font-festive mt-1">0%</div>
+        <div class="text-[10px] text-[#d5e3d8]/80 mt-0.5">Tasa de conversión</div>
       </div>
     </div>
 
     <!-- Barra de Filtros de Sucursal (Vista Admin vs Vista Sucursal) y Buscador de Cajero -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-6">
       <!-- Filtro por Sucursal y Estado -->
-      <div class="lg:col-span-7 bg-purple-950/70 border border-purple-700/60 rounded-2xl p-4 flex flex-wrap items-center gap-3">
+      <div class="lg:col-span-7 bg-[#052613]/90 border border-[#ebd084]/55 rounded-2xl p-4 flex flex-wrap items-center gap-3">
         <div class="flex-1 min-w-[200px]">
-          <label class="block text-[10px] font-bold uppercase text-amber-300 mb-1">
+          <label class="block text-[10px] font-bold uppercase text-[#f5d076] mb-1">
             <i class="fa-solid fa-store mr-1"></i> Filtrar por Sucursal (Vista Local / Admin):
           </label>
-          <select id="adminBranchFilter" class="w-full bg-black/60 border border-purple-600 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-400">
-            <option value="ALL" class="bg-slate-900">🌎 TODAS LAS SUCURSALES (ADMIN CENTRAL)</option>
+          <select id="adminBranchFilter" class="w-full bg-[#03170b]/90 border border-[#ebd084]/45 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-[#f5d076]">
+            <option value="ALL" class="bg-[#041f0f]">🌎 TODAS LAS SUCURSALES (ADMIN CENTRAL)</option>
           </select>
         </div>
 
         <div class="w-40">
-          <label class="block text-[10px] font-bold uppercase text-purple-300 mb-1">
+          <label class="block text-[10px] font-bold uppercase text-[#d5e3d8] mb-1">
             Estado del Voucher:
           </label>
-          <select id="adminStatusFilter" class="w-full bg-black/60 border border-purple-600 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none">
-            <option value="ALL" class="bg-slate-900">Todos los Estados</option>
-            <option value="PENDIENTE" class="bg-slate-900">🟡 Pendientes</option>
-            <option value="CANJEADO" class="bg-slate-900">🟢 Canjeados</option>
+          <select id="adminStatusFilter" class="w-full bg-[#03170b]/90 border border-[#ebd084]/45 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none">
+            <option value="ALL" class="bg-[#041f0f]">Todos los Estados</option>
+            <option value="PENDIENTE" class="bg-[#041f0f]">🟡 Pendientes</option>
+            <option value="CANJEADO" class="bg-[#041f0f]">🟢 Canjeados</option>
           </select>
         </div>
 
         <div class="flex-1 min-w-[180px]">
-          <label class="block text-[10px] font-bold uppercase text-purple-300 mb-1">
+          <label class="block text-[10px] font-bold uppercase text-[#d5e3d8] mb-1">
             Buscar Código o Premio:
           </label>
-          <input type="text" id="adminSearchInput" placeholder="Buscar HW-CENTRAL-..." class="w-full bg-black/60 border border-purple-600 rounded-xl px-3 py-2 text-xs text-white placeholder-purple-400/50 focus:outline-none focus:border-amber-400 uppercase font-mono" />
+          <input type="text" id="adminSearchInput" placeholder="Buscar HW-CENTRAL-..." class="w-full bg-[#03170b]/90 border border-[#ebd084]/45 rounded-xl px-3 py-2 text-xs text-white placeholder-[#9db8a3]/60 focus:outline-none focus:border-[#f5d076] uppercase font-mono" />
         </div>
       </div>
 
       <!-- Canje Directo Rápido para Cajero -->
-      <div class="lg:col-span-5 bg-gradient-to-r from-orange-950/70 to-purple-950/80 border border-amber-500/50 rounded-2xl p-4 flex flex-col justify-center">
-        <label class="block text-[10px] font-extrabold uppercase text-amber-300 mb-1">
+      <div class="lg:col-span-5 bg-gradient-to-r from-[#380b10]/90 to-[#052613]/95 border-2 border-[#ebd084]/65 rounded-2xl p-4 flex flex-col justify-center">
+        <label class="block text-[10px] font-extrabold uppercase text-[#f5d076] mb-1">
           <i class="fa-solid fa-stamp mr-1"></i> Validar y Canjear Código de Cliente en Caja:
         </label>
         <div class="flex gap-2">
-          <input type="text" id="quickRedeemInput" placeholder="Pegar código ej: HW-CENTRAL-12345" class="flex-1 bg-black/70 border border-amber-500/50 rounded-xl px-3 py-2 text-xs font-mono font-bold text-white uppercase placeholder-purple-400/50 focus:outline-none focus:border-amber-300" />
-          <button id="quickRedeemBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-black font-black text-xs uppercase tracking-wider shadow-lg transition flex items-center gap-1.5">
-            <i class="fa-solid fa-check-double"></i>
+          <input type="text" id="quickRedeemInput" placeholder="Pegar código ej: HW-CENTRAL-12345" class="flex-1 bg-[#03170b]/90 border border-[#ebd084]/55 rounded-xl px-3 py-2 text-xs font-mono font-bold text-white uppercase placeholder-[#9db8a3]/60 focus:outline-none focus:border-[#f5d076]" />
+          <button id="quickRedeemBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#0e7a3d] to-[#0a5c2c] hover:brightness-110 border border-[#ebd084]/60 text-white font-black text-xs uppercase tracking-wider shadow-lg transition flex items-center gap-1.5">
+            <i class="fa-solid fa-check-double text-[#f5d076]"></i>
             <span>Canjear</span>
           </button>
         </div>
@@ -904,19 +911,19 @@
     </div>
 
     <!-- Tabla de Vouchers y Peticiones en Tiempo Real -->
-    <div class="bg-purple-950/80 border border-purple-700/60 rounded-3xl overflow-hidden shadow-2xl flex-1 flex flex-col">
-      <div class="px-5 py-3.5 bg-black/40 border-b border-purple-800/60 flex items-center justify-between">
-        <h3 class="text-xs sm:text-sm font-extrabold text-amber-300 uppercase tracking-wider flex items-center gap-2">
+    <div class="bg-[#052613]/95 backdrop-blur-md border-2 border-[#ebd084]/60 rounded-3xl overflow-hidden shadow-2xl flex-1 flex flex-col">
+      <div class="px-5 py-3.5 bg-[#03170b]/90 border-b border-[#ebd084]/35 flex items-center justify-between">
+        <h3 class="text-xs sm:text-sm font-extrabold text-[#f5d076] uppercase tracking-wider flex items-center gap-2">
           <i class="fa-solid fa-list-check"></i>
           <span>Listado de Vouchers y Estado de Canje por Sucursal</span>
         </h3>
-        <span id="adminTableCount" class="text-xs text-purple-300 font-semibold">Mostrando 0 registros</span>
+        <span id="adminTableCount" class="text-xs text-[#d5e3d8] font-semibold">Mostrando 0 registros</span>
       </div>
 
-      <div class="overflow-x-auto flex-1">
+      <div class="overflow-x-auto flex-1 bg-[#041d0f]/95">
         <table class="w-full text-left border-collapse text-xs">
           <thead>
-            <tr class="bg-purple-900/60 text-purple-200 uppercase text-[10px] tracking-wider border-b border-purple-800">
+            <tr class="bg-[#08381d] text-[#f5d076] uppercase text-[10px] tracking-wider border-b border-[#ebd084]/35">
               <th class="py-3 px-4">Código Voucher</th>
               <th class="py-3 px-4">Estado</th>
               <th class="py-3 px-4">Premio / Descuento</th>
@@ -926,7 +933,7 @@
               <th class="py-3 px-4 text-right">Acción en Caja</th>
             </tr>
           </thead>
-          <tbody id="adminTicketsTableBody" class="divide-y divide-purple-800/40 text-purple-100">
+          <tbody id="adminTicketsTableBody" class="divide-y divide-[#ebd084]/20 text-[#e6f0e8] bg-[#041d0f]/95">
             <!-- Filas inyectadas dinámicamente -->
           </tbody>
         </table>
@@ -940,59 +947,59 @@
   <!-- MODAL 1: CÓDIGO QR GIGANTE PARA ESCANEO DE CLIENTES EN LA TIENDA -->
   <!-- ============================================================== -->
   <div id="giantQrModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop transition-opacity duration-300">
-    <div class="relative w-full max-w-lg bg-gradient-to-b from-[#1f073d] to-[#0e021f] rounded-3xl p-6 sm:p-8 border-2 border-amber-500/60 shadow-[0_0_80px_rgba(255,140,0,0.5)] text-center flex flex-col items-center">
+    <div class="relative w-full max-w-lg bg-gradient-to-b from-[#07341a] to-[#03170b] rounded-3xl p-6 sm:p-8 border-2 border-[#ebd084]/80 shadow-[0_0_80px_rgba(235,208,132,0.35)] text-center flex flex-col items-center">
       
-      <button id="closeGiantQrBtn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-purple-900/80 hover:bg-purple-800 text-white flex items-center justify-center text-lg border border-purple-500/40 transition">
+      <button id="closeGiantQrBtn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#0a4b25] hover:bg-[#0d6030] text-white flex items-center justify-center text-lg border border-[#ebd084]/55 transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
-      <div class="text-amber-400 text-3xl mb-1">🎃</div>
+      <div class="text-[#f5d076] text-3xl mb-1">🎄</div>
       <h3 class="text-xl sm:text-2xl font-black text-white font-festive">
         ESCANEA Y JUGÁ DESDE TU MÓVIL
       </h3>
       <div class="mt-1 text-center">
-        <p id="modalBranchName" class="text-sm sm:text-base text-amber-300 font-bold">
+        <p id="modalBranchName" class="text-sm sm:text-base text-[#f5d076] font-bold">
           Confort Central
         </p>
-        <p id="modalBranchDetails" class="text-xs text-purple-300/80 mt-0.5">
+        <p id="modalBranchDetails" class="text-xs text-[#d5e3d8]/85 mt-0.5">
           Salta 1278 • Tel: 11 7302-2222
         </p>
       </div>
 
-      <div class="my-6 p-4 bg-white rounded-2xl shadow-2xl flex items-center justify-center border-4 border-amber-400">
+      <div class="my-6 p-4 bg-white rounded-2xl shadow-2xl flex items-center justify-center border-4 border-[#ebd084]">
         <div id="giantQrContainer"></div>
       </div>
 
       <div class="grid grid-cols-3 gap-2 w-full text-center text-xs mb-4">
-        <div class="bg-purple-950/70 p-2.5 rounded-xl border border-purple-700/40">
-          <div class="text-amber-400 font-bold text-base mb-0.5">1</div>
-          <div class="text-[11px] text-purple-200">Abrí la cámara</div>
+        <div class="bg-[#03190c]/85 p-2.5 rounded-xl border border-[#ebd084]/40">
+          <div class="text-[#f5d076] font-bold text-base mb-0.5">1</div>
+          <div class="text-[11px] text-[#d5e3d8]">Abrí la cámara</div>
         </div>
-        <div class="bg-purple-950/70 p-2.5 rounded-xl border border-purple-700/40">
-          <div class="text-amber-400 font-bold text-base mb-0.5">2</div>
-          <div class="text-[11px] text-purple-200">Escaneá el QR</div>
+        <div class="bg-[#03190c]/85 p-2.5 rounded-xl border border-[#ebd084]/40">
+          <div class="text-[#f5d076] font-bold text-base mb-0.5">2</div>
+          <div class="text-[11px] text-[#d5e3d8]">Escaneá el QR</div>
         </div>
-        <div class="bg-purple-950/70 p-2.5 rounded-xl border border-purple-700/40">
-          <div class="text-amber-400 font-bold text-base mb-0.5">3</div>
-          <div class="text-[11px] text-purple-200">¡Girá y Ganá!</div>
+        <div class="bg-[#03190c]/85 p-2.5 rounded-xl border border-[#ebd084]/40">
+          <div class="text-[#f5d076] font-bold text-base mb-0.5">3</div>
+          <div class="text-[11px] text-[#d5e3d8]">¡Girá y Ganá!</div>
         </div>
       </div>
 
-      <div class="w-full flex items-center justify-between bg-black/50 px-3 py-2 rounded-xl border border-purple-800/60 text-xs text-purple-300 mb-3">
+      <div class="w-full flex items-center justify-between bg-[#03170b]/85 px-3 py-2 rounded-xl border border-[#ebd084]/40 text-xs text-[#d5e3d8] mb-3">
         <span id="remoteUrlDisplay" class="truncate max-w-[240px] font-mono text-[10px]">url...</span>
         <div class="flex items-center gap-1.5">
-          <button id="refreshQrTokenModalBtn" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-[10px] transition flex items-center gap-1">
-            <i class="fa-solid fa-rotate"></i>
+          <button id="refreshQrTokenModalBtn" class="px-2.5 py-1 bg-[#0a4b25] hover:bg-[#0d6030] border border-[#ebd084]/55 text-white font-bold rounded-lg text-[10px] transition flex items-center gap-1">
+            <i class="fa-solid fa-rotate text-[#f5d076]"></i>
             <span>Nuevo QR</span>
           </button>
-          <button id="copyRemoteUrlBtn" class="px-2.5 py-1 bg-amber-500 hover:bg-amber-400 text-black font-bold rounded-lg text-[10px] transition">
+          <button id="copyRemoteUrlBtn" class="px-2.5 py-1 bg-[#f5d076] hover:brightness-110 text-[#041f0f] font-bold rounded-lg text-[10px] transition">
             Copiar Link
           </button>
         </div>
       </div>
 
-      <button id="downloadBranchQrPosterBtn" class="w-full py-3 bg-gradient-to-r from-orange-600 via-amber-500 to-yellow-400 hover:from-orange-500 hover:to-yellow-300 text-black font-black uppercase tracking-wider rounded-xl text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
-        <i class="fa-solid fa-print"></i>
+      <button id="downloadBranchQrPosterBtn" class="w-full py-3 bg-gradient-to-b from-[#d91c24] to-[#9b080e] hover:from-[#ef232b] hover:to-[#b30a12] border border-[#ebd084]/75 text-white font-black uppercase tracking-wider rounded-xl text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-print text-[#f5d076]"></i>
         <span>Descargar Cartel QR para Imprimir (PNG)</span>
       </button>
 
@@ -1004,21 +1011,21 @@
   <!-- MODAL 2: GESTIÓN Y CANJE DE TICKETS EN CAJA (PERSONAL DEL LOCAL) -->
   <!-- ============================================================== -->
   <div id="redeemTicketModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop transition-opacity duration-300">
-    <div class="relative w-full max-w-lg bg-gradient-to-b from-[#20083e] to-[#0e021f] rounded-3xl p-6 sm:p-8 border-2 border-amber-500/60 shadow-[0_0_80px_rgba(255,140,0,0.5)] text-left flex flex-col">
+    <div class="relative w-full max-w-lg bg-gradient-to-b from-[#07341a] to-[#03170b] rounded-3xl p-6 sm:p-8 border-2 border-[#ebd084]/80 shadow-[0_0_80px_rgba(235,208,132,0.35)] text-left flex flex-col">
       
-      <button id="closeRedeemModalBtn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-purple-900/80 hover:bg-purple-800 text-white flex items-center justify-center text-lg border border-purple-500/40 transition">
+      <button id="closeRedeemModalBtn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#0a4b25] hover:bg-[#0d6030] text-white flex items-center justify-center text-lg border border-[#ebd084]/55 transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
       <div class="flex items-center gap-3 mb-4">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-2xl text-black shadow-lg">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#9b080e] via-[#c81018] to-[#f5d076] border border-[#ebd084]/70 flex items-center justify-center text-2xl text-white shadow-lg">
           <i class="fa-solid fa-ticket"></i>
         </div>
         <div>
           <h3 class="text-xl sm:text-2xl font-black text-white font-festive">
             CANJE DE VOUCHERS EN CAJA
           </h3>
-          <p class="text-xs text-purple-300">
+          <p class="text-xs text-[#d5e3d8]">
             Valida el código del cliente y registra el canje en tiempo real en Supabase
           </p>
         </div>
@@ -1026,23 +1033,23 @@
 
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-amber-300 uppercase tracking-wider mb-1">
+          <label class="block text-xs font-bold text-[#f5d076] uppercase tracking-wider mb-1">
             Código de Voucher del Cliente:
           </label>
           <div class="flex gap-2">
-            <input type="text" id="redeemCodeInput" placeholder="Ej: HW-CENTRAL-12345" class="flex-1 uppercase font-mono font-bold bg-black/60 border border-purple-700 focus:border-amber-400 rounded-xl px-4 py-2.5 text-white placeholder-purple-400/50 text-sm focus:outline-none" />
-            <button id="searchTicketBtn" class="px-5 py-2.5 bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-black font-extrabold rounded-xl text-xs sm:text-sm transition flex items-center gap-2">
-              <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="redeemCodeInput" placeholder="Ej: HW-CENTRAL-12345" class="flex-1 uppercase font-mono font-bold bg-[#03170b]/90 border border-[#ebd084]/45 focus:border-[#f5d076] rounded-xl px-4 py-2.5 text-white placeholder-[#9db8a3]/60 text-sm focus:outline-none" />
+            <button id="searchTicketBtn" class="px-5 py-2.5 bg-gradient-to-b from-[#d91c24] to-[#9b080e] hover:from-[#ef232b] hover:to-[#b30a12] border border-[#ebd084]/70 text-white font-extrabold rounded-xl text-xs sm:text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-magnifying-glass text-[#f5d076]"></i>
               <span>Consultar</span>
             </button>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-purple-300 uppercase tracking-wider mb-1">
+          <label class="block text-xs font-bold text-[#d5e3d8] uppercase tracking-wider mb-1">
             Sucursal donde se realiza el canje:
           </label>
-          <select id="redeemBranchSelect" class="w-full bg-purple-950/80 border border-purple-700/60 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none">
+          <select id="redeemBranchSelect" class="w-full bg-[#03170b]/90 border border-[#ebd084]/45 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none">
             <!-- Sincronizado dinámicamente -->
           </select>
         </div>
@@ -1052,12 +1059,12 @@
       <div id="redeemResultContainer" class="hidden mt-4 p-4 rounded-2xl border text-xs"></div>
 
       <!-- Pie del Modal -->
-      <div class="mt-6 pt-4 border-t border-purple-800/50 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <button id="goToAdminFromModalBtn" class="text-amber-400 hover:text-amber-300 flex items-center gap-1.5 underline font-bold">
+      <div class="mt-6 pt-4 border-t border-[#ebd084]/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <button id="goToAdminFromModalBtn" class="text-[#f5d076] hover:text-white flex items-center gap-1.5 underline font-bold">
           <i class="fa-solid fa-shield-halved"></i>
           <span>Abrir Panel Admin de Todas las Sucursales</span>
         </button>
-        <span class="text-purple-300/70 text-[11px]">Base de Datos Supabase</span>
+        <span class="text-[#d5e3d8]/75 text-[11px]">Base de Datos Supabase</span>
       </div>
 
     </div>
@@ -1068,21 +1075,21 @@
   <!-- MODAL 3: CONFIGURACIÓN DE BASE DE DATOS SUPABASE                -->
   <!-- ============================================================== -->
   <div id="sheetsConfigModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop transition-opacity duration-300">
-    <div class="relative w-full max-w-lg bg-gradient-to-b from-[#20083e] to-[#0e021f] rounded-3xl p-6 sm:p-8 border-2 border-emerald-500/60 shadow-[0_0_80px_rgba(16,185,129,0.3)] text-left flex flex-col">
+    <div class="relative w-full max-w-lg bg-gradient-to-b from-[#07341a] to-[#03170b] rounded-3xl p-6 sm:p-8 border-2 border-[#ebd084]/80 shadow-[0_0_80px_rgba(16,185,129,0.3)] text-left flex flex-col">
       
-      <button id="closeSheetsModalBtn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-purple-900/80 hover:bg-purple-800 text-white flex items-center justify-center text-lg border border-purple-500/40 transition">
+      <button id="closeSheetsModalBtn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#0a4b25] hover:bg-[#0d6030] text-white flex items-center justify-center text-lg border border-[#ebd084]/55 transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
       <div class="flex items-center gap-3 mb-4">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-600 flex items-center justify-center text-2xl text-white shadow-lg">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-[#0a4b25] border border-[#ebd084]/60 flex items-center justify-center text-2xl text-[#f5d076] shadow-lg">
           <i class="fa-solid fa-database"></i>
         </div>
         <div>
           <h3 class="text-xl sm:text-2xl font-black text-white font-festive">
             CONEXIÓN SUPABASE DB
           </h3>
-          <p class="text-xs text-purple-300">
+          <p class="text-xs text-[#d5e3d8]">
             Base de datos en tiempo real para las 12 sucursales y Admin
           </p>
         </div>
@@ -1090,38 +1097,38 @@
 
       <div class="space-y-3 mb-4">
         <div>
-          <label class="block text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1">
+          <label class="block text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1">
             Supabase Project URL:
           </label>
-          <input type="url" id="supabaseUrlInput" value="https://dquomvpwdnzraoviyfqh.supabase.co" class="w-full bg-black/60 border border-purple-700 focus:border-emerald-400 rounded-xl px-4 py-2 text-white text-xs font-mono focus:outline-none" />
+          <input type="url" id="supabaseUrlInput" value="https://dquomvpwdnzraoviyfqh.supabase.co" class="w-full bg-[#03170b]/90 border border-[#ebd084]/45 focus:border-emerald-400 rounded-xl px-4 py-2 text-white text-xs font-mono focus:outline-none" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-amber-300 uppercase tracking-wider mb-1">
+          <label class="block text-xs font-bold text-[#f5d076] uppercase tracking-wider mb-1">
             Supabase Anon Public Key:
           </label>
-          <input type="text" id="sheetsApiUrlInput" value="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRxdW9tdnB3ZG56cmFvdml5ZnFoIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5MzExNDQ0MCwiZXhwIjoyMTA4NjkwNDQwfQ.1vlRQy-oUrwRje_RewQZ04GfhzucRWCTFxgWgY-pxpY" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full bg-black/60 border border-purple-700 focus:border-emerald-400 rounded-xl px-4 py-2.5 text-white placeholder-purple-400/50 text-xs font-mono focus:outline-none" />
-          <p class="text-[10px] text-purple-300/80 mt-1">
+          <input type="text" id="sheetsApiUrlInput" value="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRxdW9tdnB3ZG56cmFvdml5ZnFoIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5MzExNDQ0MCwiZXhwIjoyMTA4NjkwNDQwfQ.1vlRQy-oUrwRje_RewQZ04GfhzucRWCTFxgWgY-pxpY" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full bg-[#03170b]/90 border border-[#ebd084]/45 focus:border-emerald-400 rounded-xl px-4 py-2.5 text-white placeholder-[#9db8a3]/60 text-xs font-mono focus:outline-none" />
+          <p class="text-[10px] text-[#d5e3d8]/80 mt-1">
             Encuéntrala en tu panel de Supabase: <b>Project Settings &gt; API &gt; Project API keys &gt; anon public</b>.
           </p>
         </div>
       </div>
 
       <div class="flex gap-2">
-        <button id="saveSheetsUrlBtn" class="flex-1 py-3 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg">
-          <i class="fa-solid fa-plug-circle-check"></i>
+        <button id="saveSheetsUrlBtn" class="flex-1 py-3 bg-gradient-to-r from-[#0e7a3d] to-[#0a5c2c] hover:brightness-110 border border-[#ebd084]/60 text-white font-extrabold rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg">
+          <i class="fa-solid fa-plug-circle-check text-[#f5d076]"></i>
           <span>Conectar y Guardar Supabase</span>
         </button>
-        <button id="copySqlSetupBtn" class="px-4 py-3 bg-purple-900 hover:bg-purple-800 border border-purple-600 text-amber-300 font-bold rounded-xl text-xs transition flex items-center gap-1.5" title="Copiar SQL para crear la tabla en Supabase">
+        <button id="copySqlSetupBtn" class="px-4 py-3 bg-[#0a4b25] hover:bg-[#0d6030] border border-[#ebd084]/55 text-[#f5d076] font-bold rounded-xl text-xs transition flex items-center gap-1.5" title="Copiar SQL para crear la tabla en Supabase">
           <i class="fa-solid fa-code"></i>
           <span>Copiar SQL</span>
         </button>
       </div>
 
-      <div id="sheetsConnStatus" class="mt-3 text-xs text-center font-medium text-purple-300"></div>
+      <div id="sheetsConnStatus" class="mt-3 text-xs text-center font-medium text-[#d5e3d8]"></div>
 
-      <div class="mt-4 pt-3 border-t border-purple-800/50 text-[11px] text-purple-300 space-y-1">
-        <div class="font-bold text-amber-300 mb-1">Pasos rápidos en Supabase (<code class="text-emerald-300">dquomvpwdnzraoviyfqh</code>):</div>
+      <div class="mt-4 pt-3 border-t border-[#ebd084]/25 text-[11px] text-[#d5e3d8] space-y-1">
+        <div class="font-bold text-[#f5d076] mb-1">Pasos rápidos en Supabase (<code class="text-emerald-300">dquomvpwdnzraoviyfqh</code>):</div>
         <div>1. Haz clic en <b>"Copiar SQL"</b> arriba y pégalo en <b>SQL Editor &gt; New Query &gt; Run</b> dentro de Supabase.</div>
         <div>2. Ve a <b>Project Settings &gt; API</b>, copia la clave <b>anon public</b> y pégala arriba.</div>
         <div>3. *(Incluso sin la clave, todos los vouchers se guardan y sincronizan localmente al instante)*.</div>
@@ -1287,80 +1294,80 @@
     // =====================================================================
     // PREMIOS: 4 premios × 2 sectores cada uno = 8 sectores totales
     // Probabilidad exacta: 25% por cada premio (2/8)
-    // Distribución visual: alternado naranja / violeta oscuro
+    // Distribución visual: alternado rojo navideño / verde pino
     // =====================================================================
     const WHEEL_SEGMENTS = [
       {
         id: 0,
         text: '$10.000',
-        bg: '#ff7b00',
-        textColor: '#150633',
+        bg: '#d60b12',
+        textColor: '#ffffff',
         prizeTitle: '$10.000',
         prizeSubtitle: 'En compras superiores a $100.000. Consultá cómo canjearlo.',
-        prizeDisclaimer: 'Premio de $10.000 válido en compras superiores a $100.000. Válido hasta el 30 de noviembre de 2026. Promoción no acumulable con otras promociones ni descuentos vigentes.'
+        prizeDisclaimer: 'Premio de $10.000 válido en compras superiores a $100.000. Son válidos del 14 de diciembre al 28 de febrero del 2027 únicamente abonando contado y financiera. Promoción no acumulable con otras promociones ni descuentos vigentes.'
       },
       {
         id: 1,
         text: '$50.000',
-        bg: '#16083b',
+        bg: '#0b662e',
         textColor: '#ffffff',
         prizeTitle: '$50.000',
         prizeSubtitle: 'En compras superiores a $500.000. ¡Grandes premios para grandes compras!',
-        prizeDisclaimer: 'Premio de $50.000 válido en compras superiores a $500.000. Válido hasta el 30 de noviembre de 2026. Promoción no acumulable con otras promociones ni descuentos vigentes.'
+        prizeDisclaimer: 'Premio de $50.000 válido en compras superiores a $500.000. Son válidos del 14 de diciembre al 28 de febrero del 2027 únicamente abonando contado y financiera. Promoción no acumulable con otras promociones ni descuentos vigentes.'
       },
       {
         id: 2,
         text: '5% DESC.',
-        bg: '#ff7b00',
-        textColor: '#150633',
+        bg: '#d60b12',
+        textColor: '#ffffff',
         prizeTitle: '5% DE DESCUENTO',
         prizeSubtitle: 'Válido en tu próxima compra de contado o transferencia.',
-        prizeDisclaimer: 'Descuento del 5% válido hasta el 30 de noviembre de 2026. Promoción no acumulable con otras promociones ni descuentos vigentes.'
+        prizeDisclaimer: 'Descuento del 5%. Son válidos del 14 de diciembre al 28 de febrero del 2027 únicamente abonando contado y financiera. Promoción no acumulable con otras promociones ni descuentos vigentes.'
       },
       {
         id: 3,
         text: '$100.000',
-        bg: '#16083b',
+        bg: '#0b662e',
         textColor: '#ffffff',
         prizeTitle: '$100.000',
-        prizeSubtitle: 'En compras superiores a $1.000.000. ¡Premio mayor de Halloween!',
-        prizeDisclaimer: 'Premio de $100.000 válido en compras superiores a $1.000.000. Válido hasta el 30 de noviembre de 2026. Promoción no acumulable con otras promociones ni descuentos vigentes.'
+        prizeSubtitle: 'En compras superiores a $1.000.000. ¡Premio mayor de Navidad!',
+        prizeDisclaimer: 'Premio de $100.000 válido en compras superiores a $1.000.000. Son válidos del 14 de diciembre al 28 de febrero del 2027 únicamente abonando contado y financiera. Promoción no acumulable con otras promociones ni descuentos vigentes.'
       },
       {
         id: 4,
         text: '$10.000',
-        bg: '#ff7b00',
-        textColor: '#150633',
+        bg: '#d60b12',
+        textColor: '#ffffff',
         prizeTitle: '$10.000',
         prizeSubtitle: 'En compras superiores a $100.000. Consultá cómo canjearlo.',
-        prizeDisclaimer: 'Premio de $10.000 válido en compras superiores a $100.000. Válido hasta el 30 de noviembre de 2026. Promoción no acumulable con otras promociones ni descuentos vigentes.'
+        prizeDisclaimer: 'Premio de $10.000 válido en compras superiores a $100.000. Son válidos del 14 de diciembre al 28 de febrero del 2027 únicamente abonando contado y financiera. Promoción no acumulable con otras promociones ni descuentos vigentes.'
       },
       {
         id: 5,
         text: '$50.000',
-        bg: '#16083b',
+        bg: '#0b662e',
         textColor: '#ffffff',
         prizeTitle: '$50.000',
         prizeSubtitle: 'En compras superiores a $500.000. ¡Grandes premios para grandes compras!',
-        prizeDisclaimer: 'Premio de $50.000 válido en compras superiores a $500.000. Válido hasta el 30 de noviembre de 2026. Promoción no acumulable con otras promociones ni descuentos vigentes.'
+        prizeDisclaimer: 'Premio de $50.000 válido en compras superiores a $500.000. Son válidos del 14 de diciembre al 28 de febrero del 2027 únicamente abonando contado y financiera. Promoción no acumulable con otras promociones ni descuentos vigentes.'
       },
       {
         id: 6,
         text: '5% DESC.',
-        bg: '#ff7b00',
-        textColor: '#150633',
+        bg: '#d60b12',
+        textColor: '#ffffff',
         prizeTitle: '5% DE DESCUENTO',
         prizeSubtitle: 'Válido en tu próxima compra de contado o transferencia.',
-        prizeDisclaimer: 'Descuento del 5% válido hasta el 30 de noviembre de 2026. Promoción no acumulable con otras promociones ni descuentos vigentes.'
+        prizeDisclaimer: 'Descuento del 5%. Son válidos del 14 de diciembre al 28 de febrero del 2027 únicamente abonando contado y financiera. Promoción no acumulable con otras promociones ni descuentos vigentes.'
       },
       {
         id: 7,
         text: '$100.000',
-        bg: '#16083b',
+        bg: '#0b662e',
         textColor: '#ffffff',
         prizeTitle: '$100.000',
-        prizeSubtitle: 'En compras superiores a $1.000.000. ¡Premio mayor de Halloween!',
-        prizeDisclaimer: 'Premio de $100.000 válido en compras superiores a $1.000.000. Válido hasta el 30 de noviembre de 2026. Promoción no acumulable con otras promociones ni descuentos vigentes.'
+        prizeSubtitle: 'En compras superiores a $1.000.000. ¡Premio mayor de Navidad!',
+        prizeDisclaimer: 'Premio de $100.000 válido en compras superiores a $1.000.000. Son válidos del 14 de diciembre al 28 de febrero del 2027 únicamente abonando contado y financiera. Promoción no acumulable con otras promociones ni descuentos vigentes.'
       }
     ];
 
@@ -1515,6 +1522,21 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
 
     class TicketSystem {
       constructor() {
+        // Reinicio único de caché local del navegador para la campaña Navidad 2026
+        const CAMPAIGN_DB_EPOCH = 'navidad_2026_reset_v1';
+        if (safeStorageGet('hw_campaign_db_epoch') !== CAMPAIGN_DB_EPOCH) {
+          try {
+            if (window.localStorage) {
+              Object.keys(window.localStorage).forEach(k => {
+                if (k === 'hw_local_tickets' || k === 'hw_client_single_spin_ticket' || k.startsWith('hw_qr_ticket_') || k.startsWith('hw_ticket_')) {
+                  window.localStorage.removeItem(k);
+                }
+              });
+            }
+          } catch (e) {}
+          safeStorageSet('hw_campaign_db_epoch', CAMPAIGN_DB_EPOCH);
+        }
+
         const storedUrl = safeStorageGet('hw_supabase_url');
         const storedKey = safeStorageGet('hw_supabase_key');
         this.supabaseUrl = (storedUrl && storedUrl.startsWith('https://')) ? storedUrl : DEFAULT_SUPABASE_URL;
@@ -1831,168 +1853,352 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
        3B. GENERADOR DE VOUCHER DESCARGABLE EN IMAGEN (PNG)
        ============================================================ */
     class VoucherGenerator {
-      static downloadPNG(ticket) {
+      static getBgImage() {
+        if (!this._bgPromise) {
+          this._bgPromise = new Promise((resolve) => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => resolve(img);
+            img.onerror = () => resolve(null);
+            img.src = 'voucher-navidad-bg.jpg?v=1';
+          });
+        }
+        return this._bgPromise;
+      }
+
+      static fitFontSize(ctx, text, weight, family, startSize, minSize, maxWidth) {
+        let size = Math.floor(startSize);
+        while (size > minSize) {
+          ctx.font = `${weight} ${size}px ${family}`;
+          if (ctx.measureText(text).width <= maxWidth) break;
+          size -= 1;
+        }
+        ctx.font = `${weight} ${size}px ${family}`;
+        return size;
+      }
+
+      static drawPinIcon(ctx, x, y) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = '#c81018';
+        ctx.beginPath();
+        ctx.arc(0, -6, 9, Math.PI, 0, false);
+        ctx.lineTo(0, 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#fdf0d5';
+        ctx.beginPath();
+        ctx.arc(0, -6, 3.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      static drawCalendarIcon(ctx, x, y) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.strokeStyle = '#ffffff';
+        ctx.fillStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(-10, -9, 20, 19, 3);
+        else ctx.rect(-10, -9, 20, 19);
+        ctx.stroke();
+        ctx.fillRect(-10, -5, 20, 3);
+        ctx.fillRect(-6, -12, 2.5, 5);
+        ctx.fillRect(3.5, -12, 2.5, 5);
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 3; c++) {
+            ctx.fillRect(-6.5 + c * 5, 0.5 + r * 4.5, 3, 2.5);
+          }
+        }
+        ctx.restore();
+      }
+
+      static drawWarnIcon(ctx, x, y) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = '#ffd43b';
+        ctx.beginPath();
+        ctx.moveTo(0, -9);
+        ctx.lineTo(10, 8);
+        ctx.lineTo(-10, 8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#7a0408';
+        ctx.fillRect(-1.2, -3.5, 2.4, 6);
+        ctx.fillRect(-1.2, 4, 2.4, 2.2);
+        ctx.restore();
+      }
+
+      static drawInstagramIcon(ctx, x, y) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = '#b80c14';
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(-10, -10, 20, 20, 5);
+        else ctx.rect(-10, -10, 20, 20);
+        ctx.fill();
+        ctx.strokeStyle = '#fdf0d5';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(0, 0, 4.4, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#fdf0d5';
+        ctx.beginPath();
+        ctx.arc(5.6, -5.6, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      static async downloadPNG(ticket) {
         if (!ticket || !ticket.codigo) return;
+
+        if (document.fonts && document.fonts.ready) {
+          try {
+            await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 400))]);
+          } catch (e) {}
+        }
+        const bgImg = await this.getBgImage();
 
         const canvas = document.createElement('canvas');
         canvas.width = 800;
         canvas.height = 1200;
         const ctx = canvas.getContext('2d');
 
-        // 1. Fondo Halloween Degradado Profundo
-        const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-        bgGrad.addColorStop(0, '#1b0433');
-        bgGrad.addColorStop(0.5, '#0a0118');
-        bgGrad.addColorStop(1, '#16032b');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        // 1. Fondo Pergamino Navideño con marco bastón de caramelo, sello de lacre y logos oficiales
+        if (bgImg) {
+          ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
+        } else {
+          const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+          bgGrad.addColorStop(0, '#fdf0d5');
+          bgGrad.addColorStop(1, '#f3d2a2');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.strokeStyle = '#c81018';
+          ctx.lineWidth = 18;
+          ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#083b18';
+          ctx.font = '800 22px Poppins, sans-serif';
+          ctx.fillText('CONFORT ACUARIO • NAVIDAD 2026', canvas.width / 2, 92);
+          ctx.fillStyle = '#c81018';
+          ctx.font = '900 42px Fredoka, Poppins, sans-serif';
+          ctx.fillText('🎄 VOUCHER OFICIAL DE PREMIO 🎄', canvas.width / 2, 148);
+        }
 
-        // 2. Doble Marco Dorado Ornamental
-        ctx.strokeStyle = '#f59e0b';
-        ctx.lineWidth = 7;
-        ctx.strokeRect(26, 26, canvas.width - 52, canvas.height - 52);
-
-        ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(38, 38, canvas.width - 76, canvas.height - 76);
-
-        // 3. Encabezado de Marca
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#ffb703';
-        ctx.font = 'bold 22px Poppins, sans-serif';
-        ctx.fillText('CONFORT ACUARIO • HALLOWEEN 2026', canvas.width / 2, 92);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 42px Fredoka, Poppins, sans-serif';
-        ctx.shadowColor = 'rgba(255, 122, 0, 0.85)';
-        ctx.shadowBlur = 16;
-        ctx.fillText('🎃 VOUCHER OFICIAL DE PREMIO 🎃', canvas.width / 2, 146);
-        ctx.shadowBlur = 0;
-
-        // 4. Caja de Sucursal Emisora
+        // 2. Caja de Sucursal Emisora (pergamino tostado suave)
         const branchObj = BRANCHES[ticket.branchId] || {
           name: ticket.branchName || 'Confort Central',
           address: 'Salta 1278',
           phone: '11 7302-2222'
         };
 
-        ctx.fillStyle = 'rgba(255, 122, 0, 0.14)';
-        ctx.strokeStyle = 'rgba(255, 165, 0, 0.55)';
+        ctx.save();
+        ctx.shadowColor = 'rgba(120, 72, 24, 0.18)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 3;
+        ctx.fillStyle = 'rgba(235, 192, 138, 0.42)';
+        ctx.strokeStyle = '#c59763';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(80, 185, canvas.width - 160, 92, 16);
-        else ctx.rect(80, 185, canvas.width - 160, 92);
+        if (ctx.roundRect) ctx.roundRect(78, 184, canvas.width - 156, 94, 18);
+        else ctx.rect(78, 184, canvas.width - 156, 94);
         ctx.fill();
         ctx.stroke();
+        ctx.restore();
 
-        ctx.fillStyle = '#ffd166';
-        ctx.font = 'bold 24px Poppins, sans-serif';
-        ctx.fillText(`📍 Sucursal: ${branchObj.name}`, canvas.width / 2, 224);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        const branchTitle = `Sucursal: ${branchObj.name}`;
+        this.fitFontSize(ctx, branchTitle, '800', 'Poppins, sans-serif', 25, 16, 540);
+        const branchTitleW = ctx.measureText(branchTitle).width;
+        this.drawPinIcon(ctx, canvas.width / 2 - branchTitleW / 2 - 14, 218);
+        ctx.fillStyle = '#083b18';
+        ctx.fillText(branchTitle, canvas.width / 2 + 10, 226);
 
-        ctx.fillStyle = '#e0c3fc';
-        ctx.font = '500 18px Poppins, sans-serif';
-        ctx.fillText(`${branchObj.address}  •  Tel: ${branchObj.phone}`, canvas.width / 2, 256);
+        ctx.fillStyle = '#1f1610';
+        const branchSub = `${branchObj.address}  •  Tel: ${branchObj.phone}`;
+        this.fitFontSize(ctx, branchSub, '700', 'Poppins, sans-serif', 19, 13, 570);
+        ctx.fillText(branchSub, canvas.width / 2, 260);
 
-        // 5. Premio Principal Destacado
-        ctx.fillStyle = '#ff9d00';
-        ctx.font = 'bold 23px Poppins, sans-serif';
-        ctx.fillText('¡FELICITACIONES! TU BENEFICIO ES:', canvas.width / 2, 320);
+        // 3. Encabezado del Premio
+        ctx.fillStyle = '#083b18';
+        this.fitFontSize(ctx, '¡FELICITACIONES! TU BENEFICIO ES:', '900', 'Poppins, sans-serif', 24, 18, 620);
+        ctx.fillText('¡FELICITACIONES! TU BENEFICIO ES:', canvas.width / 2, 322);
 
-        ctx.fillStyle = '#260a45';
-        ctx.strokeStyle = '#f59e0b';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(70, 340, canvas.width - 140, 195, 22);
-        else ctx.rect(70, 340, canvas.width - 140, 195);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#ffe066';
-        ctx.font = '900 74px Fredoka, Poppins, sans-serif';
-        ctx.shadowColor = 'rgba(255, 180, 0, 0.7)';
+        // 4. Tarjeta Roja Navideña del Premio con Borde Dorado
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.32)';
         ctx.shadowBlur = 16;
-        ctx.fillText(ticket.prize || '$10.000', canvas.width / 2, 432);
-        ctx.shadowBlur = 0;
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 21px Poppins, sans-serif';
-        const subText = ticket.prizeSubtitle || 'Presentá este voucher en caja para aplicar tu beneficio.';
-        ctx.fillText(subText.slice(0, 58), canvas.width / 2, 494);
-
-        // 6. Recuadro del Código Único para el Cajero
-        ctx.fillStyle = '#070111';
-        ctx.strokeStyle = '#ff7a00';
-        ctx.lineWidth = 3;
-        ctx.setLineDash([10, 6]);
+        ctx.shadowOffsetY = 6;
+        const prizeBoxGrad = ctx.createLinearGradient(0, 344, 0, 518);
+        prizeBoxGrad.addColorStop(0, '#dd0e15');
+        prizeBoxGrad.addColorStop(0.55, '#b6060c');
+        prizeBoxGrad.addColorStop(1, '#8c0207');
+        ctx.fillStyle = prizeBoxGrad;
+        ctx.strokeStyle = '#f2c138';
+        ctx.lineWidth = 6;
         ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(80, 555, canvas.width - 160, 185, 18);
-        else ctx.rect(80, 555, canvas.width - 160, 185);
+        if (ctx.roundRect) ctx.roundRect(56, 344, canvas.width - 112, 174, 28);
+        else ctx.rect(56, 344, canvas.width - 112, 174);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Premio principal en amarillo dorado luminoso (auto-ajustado al ancho interno)
+        const prizeText = ticket.prize || '$10.000';
+        ctx.save();
+        this.fitFontSize(ctx, prizeText, '900', 'Fredoka, Poppins, sans-serif', 86, 44, 590);
+        const prizeTextGrad = ctx.createLinearGradient(0, 370, 0, 460);
+        prizeTextGrad.addColorStop(0, '#fff48f');
+        prizeTextGrad.addColorStop(0.55, '#ffd400');
+        prizeTextGrad.addColorStop(1, '#f59e0b');
+        ctx.fillStyle = prizeTextGrad;
+        ctx.shadowColor = 'rgba(255, 195, 0, 0.55)';
+        ctx.shadowBlur = 16;
+        ctx.fillText(prizeText, canvas.width / 2, 444);
+        ctx.restore();
+
+        // Subtítulo blanco nítido dentro de la tarjeta roja (con margen seguro)
+        ctx.fillStyle = '#ffffff';
+        const subText = (ticket.prizeSubtitle || 'Presentá este voucher en caja para aplicar tu beneficio.').slice(0, 72);
+        this.fitFontSize(ctx, subText, '700', "'Poppins', sans-serif", 20, 12, 570);
+        ctx.fillText(subText, canvas.width / 2, 492, 570);
+
+        // 5. Recuadro del Código Oficial con borde punteado rojo
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 246, 228, 0.45)';
+        ctx.strokeStyle = '#b80c14';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([14, 9]);
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(68, 540, canvas.width - 136, 170, 22);
+        else ctx.rect(68, 540, canvas.width - 136, 170);
         ctx.fill();
         ctx.stroke();
         ctx.setLineDash([]);
+        ctx.restore();
 
-        ctx.fillStyle = '#ffb703';
-        ctx.font = 'bold 19px Poppins, sans-serif';
-        ctx.fillText('CÓDIGO OFICIAL PARA PRESENTAR AL CAJERO:', canvas.width / 2, 595);
+        ctx.fillStyle = '#083b18';
+        this.fitFontSize(ctx, 'CÓDIGO OFICIAL PARA PRESENTAR AL CAJERO:', '800', "'Poppins', sans-serif", 19, 13, 560);
+        ctx.fillText('CÓDIGO OFICIAL PARA PRESENTAR AL CAJERO:', canvas.width / 2, 578, 560);
 
-        ctx.fillStyle = '#00f5d4';
-        ctx.font = '900 48px monospace';
-        ctx.fillText(ticket.codigo, canvas.width / 2, 650);
+        ctx.fillStyle = '#b80c14';
+        this.fitFontSize(ctx, ticket.codigo, '900', "'Poppins', sans-serif", 46, 26, 560);
+        ctx.fillText(ticket.codigo, canvas.width / 2, 632, 560);
 
-        // Simulación de barras de validación
-        ctx.fillStyle = '#ffffff';
-        let barX = 180;
-        for (let i = 0; i < 48; i++) {
-          const w = (i % 3 === 0) ? 6 : (i % 2 === 0 ? 3 : 2);
-          ctx.fillRect(barX, 674, w, 32);
-          barX += w + ((i % 4 === 0) ? 7 : 4);
+        // Código de barras negro nítido
+        ctx.fillStyle = '#0a0a0a';
+        const barPattern = [4,2,6,2,2,3,6,2,2,4,2,6,3,2,4,2,6,2,2,3,6,2,4,2,2,6,3,2,4,2,6,2,2,4,2,6,2,3,4,2,6,2,2,4,6,2,3,4,2,6,2,4];
+        const totalBarsW = barPattern.reduce((acc, w, idx) => acc + w + (idx % 2 === 0 ? 4 : 3), 0);
+        let barX = Math.round((canvas.width - totalBarsW) / 2);
+        for (let i = 0; i < barPattern.length; i++) {
+          const bw = barPattern[i];
+          ctx.fillRect(barX, 650, bw, 44);
+          barX += bw + (i % 2 === 0 ? 4 : 3);
         }
 
-        // 7. CAJA DE VIGENCIA Y CONDICIONES (REDISEÑO PRINCIPAL)
-        ctx.fillStyle = '#22083d';
-        ctx.strokeStyle = '#f59e0b';
-        ctx.lineWidth = 2.5;
+        // 6. Píldora Roja con Borde Dorado: Vigencia y Condiciones (margen amplio garantizado)
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 4;
+        const valGrad = ctx.createLinearGradient(0, 728, 0, 822);
+        valGrad.addColorStop(0, '#c80a11');
+        valGrad.addColorStop(1, '#8c0409');
+        ctx.fillStyle = valGrad;
+        ctx.strokeStyle = '#f2c138';
+        ctx.lineWidth = 4.5;
         ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(70, 760, canvas.width - 140, 105, 18);
-        else ctx.rect(70, 760, canvas.width - 140, 105);
+        if (ctx.roundRect) ctx.roundRect(56, 728, canvas.width - 112, 94, 26);
+        else ctx.rect(56, 728, canvas.width - 112, 94);
         ctx.fill();
         ctx.stroke();
+        ctx.restore();
 
-        ctx.fillStyle = '#fde047';
-        ctx.font = 'bold 22px Poppins, sans-serif';
-        ctx.fillText('📅 Válido hasta el 30 de noviembre de 2026', canvas.width / 2, 802);
-
+        // Línea 1: Calendario + SON VÁLIDOS DEL 14 DE DICIEMBRE AL 28 DE FEBRERO DEL 2027
+        const valPart1 = 'SON VÁLIDOS DEL 14 DE DICIEMBRE AL 28 DE FEBRERO DEL ';
+        const valPart2 = '2027';
+        this.fitFontSize(ctx, valPart1 + valPart2, '800', "'Poppins', sans-serif", 18, 12, 545);
+        const w1 = ctx.measureText(valPart1).width;
+        const w2 = ctx.measureText(valPart2).width;
+        const totalValW = Math.min(w1 + w2, 545);
+        const valStartX = canvas.width / 2 - (totalValW + 28) / 2;
+        this.drawCalendarIcon(ctx, valStartX + 10, 761);
+        ctx.textAlign = 'left';
         ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 16px Poppins, sans-serif';
-        ctx.fillText('⚠️ Promoción no acumulable con otras promociones ni descuentos vigentes', canvas.width / 2, 840);
+        ctx.fillText(valPart1, valStartX + 28, 767, Math.max(100, 545 - w2));
+        ctx.fillStyle = '#ffe047';
+        ctx.fillText(valPart2, valStartX + 28 + Math.min(w1, 545 - w2), 767);
 
-        // 8. Requisito de Instagram Oficial
-        ctx.fillStyle = '#ff70a6';
-        ctx.font = 'bold 20px Poppins, sans-serif';
-        ctx.fillText('📸 Seguinos en Instagram: @confortacuario.ok (Requisito en caja)', canvas.width / 2, 905);
+        // Línea 2: ÚNICAMENTE ABONANDO CONTADO Y FINANCIERA.
+        const warnText = 'ÚNICAMENTE ABONANDO CONTADO Y FINANCIERA.';
+        this.fitFontSize(ctx, warnText, '700', "'Poppins', sans-serif", 16, 11, 545);
+        const warnW = Math.min(ctx.measureText(warnText).width, 545);
+        const warnStartX = canvas.width / 2 - (warnW + 26) / 2;
+        this.drawWarnIcon(ctx, warnStartX + 10, 798);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(warnText, warnStartX + 26, 804, 545);
 
-        // 9. Fecha de Emisión y Seguridad
-        ctx.fillStyle = '#d8b4fe';
-        ctx.font = '600 17px Poppins, sans-serif';
-        ctx.fillText(`Fecha de Emisión: ${ticket.fechaEmision || new Date().toLocaleString('es-AR')}`, canvas.width / 2, 946);
+        // 7. Requisito Instagram Oficial
+        const igText = 'Seguinos en Instagram: @confortacuario.ok (Requisito en caja)';
+        this.fitFontSize(ctx, igText, '800', "'Poppins', sans-serif", 18, 12, 580);
+        const igW = Math.min(ctx.measureText(igText).width, 580);
+        const igStartX = canvas.width / 2 - (igW + 28) / 2;
+        this.drawInstagramIcon(ctx, igStartX + 10, 849);
+        ctx.fillStyle = '#a80b12';
+        ctx.fillText(igText, igStartX + 28, 856, 580);
 
-        ctx.fillStyle = '#4ade80';
-        ctx.font = 'bold 19px Poppins, sans-serif';
-        ctx.fillText('✔ VOUCHER VÁLIDO POR ÚNICA VEZ • SUJETO A VERIFICACIÓN EN SISTEMA', canvas.width / 2, 988);
+        // 8. Fecha de Emisión
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#1f1610';
+        const fechaLine = `Fecha de Emisión: ${ticket.fechaEmision || new Date().toLocaleString('es-AR')}`;
+        this.fitFontSize(ctx, fechaLine, '700', "'Poppins', sans-serif", 17, 13, 600);
+        ctx.fillText(fechaLine, canvas.width / 2, 892, 600);
 
-        ctx.fillStyle = 'rgba(255,255,255,0.7)';
-        ctx.font = '400 15px Poppins, sans-serif';
-        ctx.fillText('Presentá este voucher en cualquiera de las 12 sucursales de Confort Acuario.', canvas.width / 2, 1026);
+        // 9. Píldora Verde Pino de Verificación Única (con margen lateral amplio)
+        ctx.fillStyle = '#08451b';
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(56, 912, canvas.width - 112, 36, 18);
+        else ctx.rect(56, 912, canvas.width - 112, 36);
+        ctx.fill();
 
-        // 10. Disparar descarga del PNG
+        const verText = 'VOUCHER VÁLIDO POR ÚNICA VEZ • SUJETO A VERIFICACIÓN EN SISTEMA';
+        this.fitFontSize(ctx, verText, '800', "'Poppins', sans-serif", 14, 10, 540);
+        const verW = Math.min(ctx.measureText(verText).width, 540);
+        const verStartX = canvas.width / 2 - (verW + 24) / 2;
+        ctx.strokeStyle = '#4ade80';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(verStartX + 2, 931);
+        ctx.lineTo(verStartX + 7, 936);
+        ctx.lineTo(verStartX + 16, 924);
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(verText, verStartX + 24, 936, 540);
+
+        // 10. Texto pie sobre las 12 sucursales
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#1f1610';
+        const footerLine = 'Presentá este voucher en cualquiera de las 12 sucursales de Confort Acuario.';
+        this.fitFontSize(ctx, footerLine, '600', "'Poppins', sans-serif", 15.5, 12, 600);
+        ctx.fillText(footerLine, canvas.width / 2, 976, 600);
+
+        // 11. Disparar descarga del PNG
         const link = document.createElement('a');
-        link.download = `Voucher-Confort-${ticket.codigo}.png`;
+        link.download = `Voucher-Confort-Navidad-${ticket.codigo}.png`;
         link.href = canvas.toDataURL('image/png');
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
       }
     }
+    // Precargar el pergamino navideño para descarga instantánea
+    VoucherGenerator.getBgImage();
 
     /* ============================================================
        4. GESTOR DE SINCRONIZACIÓN HÍBRIDA (PEERJS + BROADCAST + STORAGE)
@@ -2300,9 +2506,31 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         this.currentAngle = 0;
         this.isSpinning = false;
         this.lightsPhase = 0;
+        this.winLightsUntil = 0;
+        this.pointerFlashUntil = 0;
+
+        this.lightsCanvas = document.getElementById('rouletteLightsCanvas');
+        this.lightsCtx = this.lightsCanvas ? this.lightsCanvas.getContext('2d') : null;
+
+        // Coordenadas normalizadas (0..1) exactas de las bombillas y guirnaldas de boa-navidad.png
+        this.candyBulbs = [
+          [0.3138, 0.1766], [0.6748, 0.1672], [0.7815, 0.2599], [0.8579, 0.4233],
+          [0.8584, 0.5670], [0.7504, 0.7723], [0.6432, 0.8435], [0.3324, 0.8373],
+          [0.2348, 0.7592], [0.1394, 0.5579], [0.1412, 0.4214], [0.2142, 0.2620]
+        ];
+        this.pineFairyLights = [
+          [0.4524, 0.0831], [0.5633, 0.0861], [0.6883, 0.1280], [0.7421, 0.1763],
+          [0.8566, 0.3142], [0.8895, 0.3833], [0.9074, 0.4325], [0.8997, 0.5529],
+          [0.8926, 0.6298], [0.8092, 0.7640], [0.7691, 0.8042], [0.7034, 0.8545],
+          [0.6350, 0.8959], [0.3633, 0.8944], [0.2425, 0.8266], [0.2083, 0.7942],
+          [0.1511, 0.7297], [0.0964, 0.5709], [0.0889, 0.5145], [0.1288, 0.3530],
+          [0.1580, 0.2936], [0.1965, 0.2388], [0.3658, 0.1184]
+        ];
+        this.pointerBulb = [0.5056, 0.0719];
 
         this.initCanvasSize();
         this.draw();
+        this.startLightsLoop();
 
         // Asegurar redibujado preciso tras carga de fuentes y cálculo de dimensiones
         const rAF = (typeof window !== 'undefined' && window.requestAnimationFrame) ? window.requestAnimationFrame : setTimeout;
@@ -2331,12 +2559,193 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       initCanvasSize() {
         const rect = this.canvas.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const size = Math.max(Math.min(rect.width || 640, 920), 300);
+        const size = Math.max(Math.min(rect.width || 720, 1100), 300);
 
         this.canvas.width = Math.round(size * dpr);
         this.canvas.height = Math.round(size * dpr);
+        if (this.lightsCanvas) {
+          this.lightsCanvas.width = this.canvas.width;
+          this.lightsCanvas.height = this.canvas.height;
+        }
         this.size = size;
         this.dpr = dpr;
+      }
+
+      startLightsLoop() {
+        if (!this.lightsCtx) return;
+        const renderFrame = (now) => {
+          this.drawChristmasLightsOverlay(now);
+          requestAnimationFrame(renderFrame);
+        };
+        requestAnimationFrame(renderFrame);
+      }
+
+      drawStarFlare(ctx, x, y, r, color, alpha) {
+        if (alpha <= 0.02 || r <= 1) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.quadraticCurveTo(0, 0, r * 0.85, 0);
+        ctx.quadraticCurveTo(0, 0, 0, r);
+        ctx.quadraticCurveTo(0, 0, -r * 0.85, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -r);
+        ctx.closePath();
+        ctx.fill();
+        // Rayo diagonal sutil
+        ctx.rotate(Math.PI / 4);
+        const r2 = r * 0.52;
+        ctx.beginPath();
+        ctx.moveTo(0, -r2);
+        ctx.quadraticCurveTo(0, 0, r2, 0);
+        ctx.quadraticCurveTo(0, 0, 0, r2);
+        ctx.quadraticCurveTo(0, 0, -r2, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -r2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      drawChristmasLightsOverlay(now) {
+        const ctx = this.lightsCtx;
+        if (!ctx || !this.lightsCanvas) return;
+        const W = this.lightsCanvas.width;
+        const H = this.lightsCanvas.height;
+        if (!W || !H) return;
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+
+        const t = now * 0.001;
+        const isWin = now < this.winLightsUntil;
+        const isSpin = this.isSpinning;
+        const unit = W / 1024;
+
+        // 1. Bombillas grandes sobre el aro bastón de caramelo (12 puntos exactos)
+        const nCandy = this.candyBulbs.length;
+        for (let i = 0; i < nCandy; i++) {
+          const [nx, ny] = this.candyBulbs[i];
+          const x = nx * W;
+          const y = ny * H;
+          let intensity = 0.45;
+          let outerColor = 'rgba(255, 195, 45, 0.85)';
+          let midColor = 'rgba(255, 240, 175, 0.95)';
+
+          if (isWin) {
+            const step = Math.floor(t * 10 + i) % 3;
+            intensity = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(t * 16 + i * 1.1));
+            if (step === 0) {
+              outerColor = 'rgba(255, 210, 50, 0.95)';
+              midColor = 'rgba(255, 252, 220, 1)';
+            } else if (step === 1) {
+              outerColor = 'rgba(255, 55, 55, 0.9)';
+              midColor = 'rgba(255, 210, 190, 0.95)';
+            } else {
+              outerColor = 'rgba(34, 215, 110, 0.9)';
+              midColor = 'rgba(210, 255, 225, 0.95)';
+            }
+          } else if (isSpin) {
+            // Persecución rápida circular sincronizada con el giro
+            const chase = (t * 9.5) % nCandy;
+            let dist = Math.abs(i - chase);
+            dist = Math.min(dist, nCandy - dist);
+            const trail = Math.max(0, 1 - dist / 2.6);
+            intensity = 0.22 + 0.78 * trail;
+            outerColor = i % 2 === 0 ? 'rgba(255, 200, 40, 0.95)' : 'rgba(255, 145, 35, 0.9)';
+          } else {
+            // Modo reposo: alternancia suave par/impar + onda cálida navideña
+            const wave = 0.5 + 0.5 * Math.sin(t * 2.6 + (i % 2 === 0 ? 0 : Math.PI) + i * 0.25);
+            intensity = 0.25 + 0.72 * wave;
+          }
+
+          const radius = (28 + 18 * intensity) * unit;
+          const grad = ctx.createRadialGradient(x, y, 2 * unit, x, y, radius);
+          grad.addColorStop(0, `rgba(255, 255, 245, ${(0.9 * intensity).toFixed(3)})`);
+          grad.addColorStop(0.32, midColor.replace(/[\d.]+\)$/, `${(0.68 * intensity).toFixed(3)})`));
+          grad.addColorStop(0.65, outerColor.replace(/[\d.]+\)$/, `${(0.35 * intensity).toFixed(3)})`));
+          grad.addColorStop(1, 'rgba(255, 180, 0, 0)');
+
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          // Destello estelar cuando la bombilla está al pico de brillo
+          if (intensity > 0.68) {
+            const flareAlpha = (intensity - 0.68) / 0.32;
+            this.drawStarFlare(ctx, x, y, (20 + 10 * flareAlpha) * unit, '#fffbe0', flareAlpha * 0.85);
+          }
+        }
+
+        // 2. Lucecitas guirnalda de la boa de pino (23 puntos exactos con twinkle orgánico)
+        const nPine = this.pineFairyLights.length;
+        for (let i = 0; i < nPine; i++) {
+          const [nx, ny] = this.pineFairyLights[i];
+          const x = nx * W;
+          const y = ny * H;
+          let intensity = 0.4;
+          let glowRgb = '255, 200, 60';
+
+          if (isWin) {
+            const wave = 0.5 + 0.5 * Math.sin(t * 14 + i * 0.85);
+            intensity = 0.45 + 0.55 * wave;
+            const cIdx = (i + Math.floor(t * 8)) % 3;
+            glowRgb = cIdx === 0 ? '255, 215, 70' : (cIdx === 1 ? '255, 80, 80' : '60, 235, 130');
+          } else if (isSpin) {
+            const chase = (t * 16) % nPine;
+            let dist = Math.abs(i - chase);
+            dist = Math.min(dist, nPine - dist);
+            intensity = 0.25 + 0.75 * Math.max(0, 1 - dist / 3.5);
+            glowRgb = '255, 210, 75';
+          } else {
+            // Twinkle desfasado tipo guirnalda real de árbol de Navidad
+            const f1 = Math.sin(t * (2.1 + (i % 5) * 0.37) + i * 1.9);
+            const f2 = Math.sin(t * 1.15 + i * 0.7);
+            intensity = 0.18 + 0.82 * Math.max(0, 0.5 + 0.35 * f1 + 0.15 * f2);
+          }
+
+          const radius = (18 + 14 * intensity) * unit;
+          const grad = ctx.createRadialGradient(x, y, 1 * unit, x, y, radius);
+          grad.addColorStop(0, `rgba(255, 255, 235, ${(0.95 * intensity).toFixed(3)})`);
+          grad.addColorStop(0.4, `rgba(${glowRgb}, ${(0.55 * intensity).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${glowRgb}, 0)`);
+
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          if (intensity > 0.74) {
+            const flareA = (intensity - 0.74) / 0.26;
+            this.drawStarFlare(ctx, x, y, (14 + 8 * flareA) * unit, '#fff8cc', flareA * 0.82);
+          }
+        }
+
+        // 3. Foco del puntero superior (12 en punto)
+        const [px, py] = this.pointerBulb;
+        const ptrX = px * W;
+        const ptrY = py * H;
+        const ptrFlash = now < this.pointerFlashUntil ? 1.0 : 0;
+        const ptrIntensity = isWin
+          ? 0.75 + 0.25 * Math.sin(t * 20)
+          : Math.max(ptrFlash, 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(t * 3.5)));
+        const ptrR = (26 + 18 * ptrIntensity) * unit;
+        const ptrGrad = ctx.createRadialGradient(ptrX, ptrY, 2 * unit, ptrX, ptrY, ptrR);
+        ptrGrad.addColorStop(0, `rgba(255, 255, 245, ${(0.95 * ptrIntensity).toFixed(3)})`);
+        ptrGrad.addColorStop(0.4, `rgba(255, 215, 75, ${(0.6 * ptrIntensity).toFixed(3)})`);
+        ptrGrad.addColorStop(1, 'rgba(255, 160, 0, 0)');
+        ctx.beginPath();
+        ctx.arc(ptrX, ptrY, ptrR, 0, Math.PI * 2);
+        ctx.fillStyle = ptrGrad;
+        ctx.fill();
+        if (ptrIntensity > 0.72) {
+          this.drawStarFlare(ctx, ptrX, ptrY, 22 * unit, '#ffffff', (ptrIntensity - 0.72) / 0.28 * 0.9);
+        }
+
+        ctx.restore();
       }
 
       draw() {
@@ -2345,11 +2754,11 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           if (!ctx) return;
           const dpr = this.dpr || 1;
           const size = this.size || 620;
-          const scale = (size / 520) * dpr;
           const center = (size * dpr) / 2;
-          const outerRadius = center - 5 * scale;
-          const wheelRadius = outerRadius - 36 * scale;
-          const centerRadius = 58 * scale;
+          // Alineado 1:1 con el aro interior dorado de boa-navidad.png (349/512 ≈ 0.6816)
+          const wheelRadius = center * 0.690;
+          const centerRadius = center * 0.195;
+          const scale = wheelRadius / 225;
 
           ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
@@ -2357,41 +2766,40 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           ctx.translate(center, center);
           ctx.rotate(this.currentAngle);
 
-          // Gradientes radiales con volumen 3D para que las porciones brillen en pantalla grande
-          const orangeGrad = ctx.createRadialGradient(0, 0, centerRadius * 0.8, 0, 0, wheelRadius);
-          orangeGrad.addColorStop(0, '#ffa929');
-          orangeGrad.addColorStop(0.55, '#ff7b00');
-          orangeGrad.addColorStop(1, '#d95300');
+          // Gradientes radiales con volumen 3D rojo navideño y verde pino
+          const redGrad = ctx.createRadialGradient(0, 0, centerRadius * 0.75, 0, 0, wheelRadius);
+          redGrad.addColorStop(0, '#ef232a');
+          redGrad.addColorStop(0.58, '#c8080e');
+          redGrad.addColorStop(1, '#850307');
 
-          const indigoGrad = ctx.createRadialGradient(0, 0, centerRadius * 0.8, 0, 0, wheelRadius);
-          indigoGrad.addColorStop(0, '#2b1370');
-          indigoGrad.addColorStop(0.58, '#17083e');
-          indigoGrad.addColorStop(1, '#0b0322');
+          const greenGrad = ctx.createRadialGradient(0, 0, centerRadius * 0.75, 0, 0, wheelRadius);
+          greenGrad.addColorStop(0, '#14803b');
+          greenGrad.addColorStop(0.58, '#0b5c28');
+          greenGrad.addColorStop(1, '#043817');
 
-          // 1. Dibujar las 8 porciones alternadas con divisores dorados metálicos
+          // 1. Dibujar las 8 porciones alternadas rojo/verde con divisores dorados metálicos
           for (let i = 0; i < this.numSegments; i++) {
-            const seg = this.segments[i];
             const startAngle = i * this.segmentAngle;
             const endAngle = startAngle + this.segmentAngle;
-            const isOrange = seg.bg === '#ff7b00' || seg.bg === '#ff7a00';
+            const isRed = i % 2 === 0;
 
             ctx.beginPath();
             ctx.moveTo(0, 0);
             ctx.arc(0, 0, wheelRadius, startAngle, endAngle);
             ctx.closePath();
 
-            ctx.fillStyle = isOrange ? orangeGrad : indigoGrad;
+            ctx.fillStyle = isRed ? redGrad : greenGrad;
             ctx.fill();
 
-            ctx.strokeStyle = 'rgba(255, 212, 96, 0.55)';
-            ctx.lineWidth = 2.2 * scale;
+            ctx.strokeStyle = 'rgba(255, 224, 125, 0.85)';
+            ctx.lineWidth = 2.6 * scale;
             ctx.stroke();
           }
 
           // 2. Sombra interior perimetral + tachas doradas en cada unión de sector
           const innerRimShadow = ctx.createRadialGradient(0, 0, wheelRadius - 24 * scale, 0, 0, wheelRadius);
           innerRimShadow.addColorStop(0, 'rgba(0, 0, 0, 0)');
-          innerRimShadow.addColorStop(1, 'rgba(0, 0, 0, 0.42)');
+          innerRimShadow.addColorStop(1, 'rgba(0, 0, 0, 0.44)');
           ctx.beginPath();
           ctx.arc(0, 0, wheelRadius, 0, 2 * Math.PI);
           ctx.fillStyle = innerRimShadow;
@@ -2399,10 +2807,10 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
 
           for (let i = 0; i < this.numSegments; i++) {
             const pinAngle = i * this.segmentAngle;
-            const px = Math.cos(pinAngle) * (wheelRadius - 8 * scale);
-            const py = Math.sin(pinAngle) * (wheelRadius - 8 * scale);
+            const px = Math.cos(pinAngle) * (wheelRadius - 12 * scale);
+            const py = Math.sin(pinAngle) * (wheelRadius - 12 * scale);
             ctx.beginPath();
-            ctx.arc(px, py, 3.2 * scale, 0, 2 * Math.PI);
+            ctx.arc(px, py, 3.4 * scale, 0, 2 * Math.PI);
             ctx.fillStyle = '#ffe58f';
             ctx.fill();
             ctx.lineWidth = 1 * scale;
@@ -2419,44 +2827,219 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
 
           ctx.restore();
 
-          // 4. Aro metálico dorado, bombillas luminosas y núcleo central
-          this.drawOuterGoldenRing(ctx, center, outerRadius, wheelRadius, scale);
-          this.drawPerimeterBulbs(ctx, center, outerRadius, wheelRadius, scale);
+          // 4. Núcleo central bajo el medallón
           this.drawCenterHub(ctx, center, centerRadius, scale);
         } catch (err) {
           console.error("Error drawing roulette:", err);
         }
       }
 
-      drawOuterGoldenRing(ctx, center, outerRadius, innerRadius, scale) {
+      drawChristmasWreath(ctx, center, innerRadius, outerRadius, scale) {
+        const s = scale || 1;
         ctx.save();
-        const goldGrad = ctx.createRadialGradient(center, center, innerRadius, center, center, outerRadius);
-        goldGrad.addColorStop(0, '#4a2400');
-        goldGrad.addColorStop(0.14, '#d9820f');
-        goldGrad.addColorStop(0.48, '#ffe074');
-        goldGrad.addColorStop(0.78, '#d9820f');
-        goldGrad.addColorStop(1, '#3d1c00');
+        ctx.translate(center, center);
 
+        // Base de follaje de pino profunda
+        const thickness = outerRadius - innerRadius;
+        const baseRing = innerRadius + thickness * 0.42;
+        ctx.beginPath();
+        ctx.arc(0, 0, baseRing, 0, 2 * Math.PI);
+        ctx.strokeStyle = '#052610';
+        ctx.lineWidth = thickness * 0.88;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.82)';
+        ctx.shadowBlur = 16 * s;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // Capas densas de agujas de pino texturizadas alrededor de toda la corona
+        const numTufts = 140;
+        const colors = ['#073316', '#0d4a20', '#13632c', '#1a7a38', '#238f44'];
+        for (let i = 0; i < numTufts; i++) {
+          const angle = (i * 2 * Math.PI) / numTufts;
+          const rBase = innerRadius + 1 * s;
+          const len = thickness * (0.78 + ((i * 11) % 7) * 0.055);
+          const tilt = (i % 2 === 0 ? 1 : -1) * (0.38 + ((i * 5) % 4) * 0.08);
+
+          ctx.save();
+          ctx.rotate(angle);
+          ctx.beginPath();
+          ctx.moveTo(rBase, -2.2 * s);
+          ctx.quadraticCurveTo(rBase + len * 0.52, tilt * 13 * s, rBase + len, tilt * 11 * s);
+          ctx.quadraticCurveTo(rBase + len * 0.48, tilt * 3.5 * s, rBase, 2.2 * s);
+          ctx.closePath();
+          ctx.fillStyle = colors[i % colors.length];
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      drawWreathAccents(ctx, center, innerRadius, outerRadius, scale) {
+        const s = scale || 1;
+        const midR = (innerRadius + outerRadius) / 2;
+        ctx.save();
+        ctx.translate(center, center);
+
+        // Parches orgánicos de nieve suave sobre el pino superior (sin parecer bolitas uniformes)
+        const snowPatches = [
+          { a: -Math.PI * 0.66, span: 0.14, rOff: -1.5 },
+          { a: -Math.PI * 0.34, span: 0.14, rOff: -1.5 }
+        ];
+        for (const p of snowPatches) {
+          ctx.save();
+          ctx.beginPath();
+          for (let k = 0; k <= 12; k++) {
+            const t = k / 12;
+            const ang = p.a - p.span / 2 + p.span * t;
+            const puff = Math.sin(t * Math.PI) * (5.2 + ((k % 3) * 1.4)) * s;
+            const r = outerRadius + p.rOff * s - 3 * s + puff * 0.45;
+            const x = Math.cos(ang) * r;
+            const y = Math.sin(ang) * r;
+            if (k === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          for (let k = 12; k >= 0; k--) {
+            const t = k / 12;
+            const ang = p.a - p.span / 2 + p.span * t;
+            const r = outerRadius + p.rOff * s - 5.5 * s - Math.sin(t * Math.PI) * 2 * s;
+            ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r);
+          }
+          ctx.closePath();
+          const snowGrad = ctx.createRadialGradient(
+            Math.cos(p.a) * outerRadius, Math.sin(p.a) * outerRadius, 2 * s,
+            Math.cos(p.a) * outerRadius, Math.sin(p.a) * outerRadius, 36 * s
+          );
+          snowGrad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+          snowGrad.addColorStop(1, 'rgba(220, 232, 255, 0.85)');
+          ctx.fillStyle = snowGrad;
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+          ctx.shadowBlur = 4 * s;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Racimos de bayas rojas navideñas
+        const berryAngles = [-Math.PI * 0.88, -Math.PI * 0.12, Math.PI * 0.14, Math.PI * 0.39, Math.PI * 0.61, Math.PI * 0.86];
+        for (const a of berryAngles) {
+          const bx = Math.cos(a) * (midR + 1.5 * s);
+          const by = Math.sin(a) * (midR + 1.5 * s);
+          const offsets = [[-3.5, -2.2], [3.2, -1.8], [0, 3.2]];
+          for (const [ox, oy] of offsets) {
+            ctx.beginPath();
+            ctx.arc(bx + ox * s, by + oy * s, 3.4 * s, 0, 2 * Math.PI);
+            ctx.fillStyle = '#dc2626';
+            ctx.fill();
+            ctx.lineWidth = 0.8 * s;
+            ctx.strokeStyle = '#7f1d1d';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(bx + (ox - 1) * s, by + (oy - 1) * s, 1 * s, 0, 2 * Math.PI);
+            ctx.fillStyle = '#fecaca';
+            ctx.fill();
+          }
+        }
+
+        // Piñas nevadas abajo a la izquierda y derecha
+        const coneAngles = [Math.PI * 0.24, Math.PI * 0.76];
+        for (const a of coneAngles) {
+          const cx = Math.cos(a) * (midR + 2 * s);
+          const cy = Math.sin(a) * (midR + 2 * s);
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(a + Math.PI / 2);
+          ctx.beginPath();
+          if (ctx.ellipse) ctx.ellipse(0, 0, 6.5 * s, 9 * s, 0, 0, 2 * Math.PI);
+          else ctx.arc(0, 0, 7 * s, 0, 2 * Math.PI);
+          ctx.fillStyle = '#5c3317';
+          ctx.fill();
+          ctx.strokeStyle = '#2d1606';
+          ctx.lineWidth = 1.2 * s;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(-2 * s, -3 * s, 2.5 * s, 0, Math.PI, true);
+          ctx.arc(2 * s, -3 * s, 2.5 * s, 0, Math.PI, true);
+          ctx.fillStyle = '#f1f5f9';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Lucecitas cálidas tipo guirnalda sobre el pino
+        const fairyCount = 18;
+        for (let i = 0; i < fairyCount; i++) {
+          const a = ((i + 0.5) * 2 * Math.PI) / fairyCount - Math.PI / 2;
+          const fx = Math.cos(a) * (midR + 2.5 * s);
+          const fy = Math.sin(a) * (midR + 2.5 * s);
+          const lit = (i + this.lightsPhase) % 2 === 0;
+          const glow = ctx.createRadialGradient(fx, fy, 0.5 * s, fx, fy, (lit ? 10 : 6.5) * s);
+          glow.addColorStop(0, lit ? 'rgba(255, 250, 200, 0.98)' : 'rgba(255, 210, 100, 0.68)');
+          glow.addColorStop(0.5, lit ? 'rgba(255, 195, 40, 0.48)' : 'rgba(255, 180, 0, 0.18)');
+          glow.addColorStop(1, 'rgba(255, 180, 0, 0)');
+          ctx.beginPath();
+          ctx.arc(fx, fy, (lit ? 10 : 6.5) * s, 0, 2 * Math.PI);
+          ctx.fillStyle = glow;
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      drawCandyCaneRing(ctx, center, outerRadius, innerRadius, scale) {
+        const s = scale || 1;
+        ctx.save();
+
+        // Clip al anillo del aro bastón de caramelo
         ctx.beginPath();
         ctx.arc(center, center, outerRadius, 0, 2 * Math.PI);
         ctx.arc(center, center, innerRadius, 0, 2 * Math.PI, true);
-        ctx.fillStyle = goldGrad;
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.75)';
-        ctx.shadowBlur = 16 * (scale || 1);
-        ctx.fill();
+        ctx.clip();
 
-        // Bisel dorado interno brillante
+        // Fondo blanco cálido
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(center - outerRadius, center - outerRadius, outerRadius * 2, outerRadius * 2);
+
+        // Franjas rojas espiraladas tipo bastón de caramelo
+        const numStripes = 36;
+        for (let i = 0; i < numStripes; i++) {
+          const a1 = (i * 2 * Math.PI) / numStripes;
+          const a2 = ((i + 0.5) * 2 * Math.PI) / numStripes;
+          const skew = 0.16;
+
+          ctx.beginPath();
+          ctx.moveTo(center + Math.cos(a1) * innerRadius, center + Math.sin(a1) * innerRadius);
+          ctx.lineTo(center + Math.cos(a1 + skew) * outerRadius, center + Math.sin(a1 + skew) * outerRadius);
+          ctx.lineTo(center + Math.cos(a2 + skew) * outerRadius, center + Math.sin(a2 + skew) * outerRadius);
+          ctx.lineTo(center + Math.cos(a2) * innerRadius, center + Math.sin(a2) * innerRadius);
+          ctx.closePath();
+          ctx.fillStyle = '#d90416';
+          ctx.fill();
+        }
+
+        // Sombreado cilíndrico 3D sobre el tubo del bastón
+        const tubeGrad = ctx.createRadialGradient(center, center, innerRadius, center, center, outerRadius);
+        tubeGrad.addColorStop(0, 'rgba(0, 0, 0, 0.45)');
+        tubeGrad.addColorStop(0.25, 'rgba(255, 255, 255, 0.18)');
+        tubeGrad.addColorStop(0.52, 'rgba(255, 255, 255, 0.25)');
+        tubeGrad.addColorStop(0.85, 'rgba(0, 0, 0, 0.22)');
+        tubeGrad.addColorStop(1, 'rgba(0, 0, 0, 0.52)');
+        ctx.fillStyle = tubeGrad;
+        ctx.fillRect(center - outerRadius, center - outerRadius, outerRadius * 2, outerRadius * 2);
+
+        ctx.restore();
+
+        // Biseles dorados metálicos interno y externo
+        ctx.save();
         ctx.beginPath();
-        ctx.arc(center, center, innerRadius + 1.8 * (scale || 1), 0, 2 * Math.PI);
-        ctx.strokeStyle = 'rgba(255, 243, 176, 0.85)';
-        ctx.lineWidth = 2 * (scale || 1);
+        ctx.arc(center, center, innerRadius + 1.5 * s, 0, 2 * Math.PI);
+        ctx.strokeStyle = '#ffe074';
+        ctx.lineWidth = 3.2 * s;
         ctx.stroke();
 
-        // Bisel exterior especular
         ctx.beginPath();
-        ctx.arc(center, center, outerRadius - 1 * (scale || 1), 0, 2 * Math.PI);
-        ctx.strokeStyle = 'rgba(255, 224, 116, 0.45)';
-        ctx.lineWidth = 1.5 * (scale || 1);
+        ctx.arc(center, center, outerRadius - 0.5 * s, 0, 2 * Math.PI);
+        ctx.strokeStyle = '#d99a1e';
+        ctx.lineWidth = 2.2 * s;
         ctx.stroke();
         ctx.restore();
       }
@@ -2476,10 +3059,10 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
 
           ctx.save();
           // Halo cálido alrededor de cada foco
-          const haloRadius = (isLit ? 15 : 10.5) * s;
+          const haloRadius = (isLit ? 14 : 10) * s;
           const halo = ctx.createRadialGradient(x, y, 1 * s, x, y, haloRadius);
-          halo.addColorStop(0, isLit ? 'rgba(255, 252, 220, 1)' : 'rgba(255, 215, 110, 0.78)');
-          halo.addColorStop(0.45, isLit ? 'rgba(255, 185, 20, 0.62)' : 'rgba(245, 158, 11, 0.32)');
+          halo.addColorStop(0, isLit ? 'rgba(255, 252, 220, 1)' : 'rgba(255, 215, 110, 0.82)');
+          halo.addColorStop(0.45, isLit ? 'rgba(255, 195, 40, 0.65)' : 'rgba(245, 158, 11, 0.35)');
           halo.addColorStop(1, 'rgba(255, 140, 0, 0)');
           ctx.beginPath();
           ctx.arc(x, y, haloRadius, 0, 2 * Math.PI);
@@ -2488,12 +3071,12 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
 
           // Núcleo de la bombilla
           ctx.beginPath();
-          ctx.arc(x, y, 5.6 * s, 0, 2 * Math.PI);
+          ctx.arc(x, y, 5.2 * s, 0, 2 * Math.PI);
           ctx.fillStyle = isLit ? '#ffffff' : '#ffe082';
           ctx.fill();
 
           ctx.lineWidth = 1.1 * s;
-          ctx.strokeStyle = 'rgba(120, 55, 0, 0.7)';
+          ctx.strokeStyle = 'rgba(140, 60, 0, 0.75)';
           ctx.stroke();
           ctx.restore();
         }
@@ -2513,30 +3096,31 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        const isOrange = seg.bg === '#ff7b00' || seg.bg === '#ff7a00';
-        const mainColor = isOrange ? '#160536' : '#ffffff';
+        const mainColor = '#ffffff';
 
         if (seg.text === '$10.000') {
           this.drawPercentBadgeIcon(ctx, 0, -19 * s, s * 1.06, mainColor);
           ctx.font = `900 ${17.5 * s}px 'Fredoka', 'Poppins', sans-serif`;
           ctx.fillStyle = mainColor;
-          ctx.shadowColor = 'rgba(255, 225, 150, 0.35)';
-          ctx.shadowBlur = 2 * s;
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+          ctx.shadowBlur = 4 * s;
           ctx.fillText('$10.000', 0, 3 * s);
           ctx.shadowBlur = 0;
           ctx.font = `800 ${10 * s}px 'Poppins', sans-serif`;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
           ctx.fillText('+ $100K', 0, 17.5 * s);
+          this.drawSparkle(ctx, 32 * s, 17 * s, 4.6 * s);
 
         } else if (seg.text === '$50.000') {
-          this.drawGiftIcon(ctx, 0, -19 * s, s * 1.06, '#ffffff');
+          this.drawGiftIcon(ctx, 0, -19 * s, s * 1.06, mainColor);
           ctx.font = `900 ${17.5 * s}px 'Fredoka', 'Poppins', sans-serif`;
-          ctx.fillStyle = '#ffffff';
-          ctx.shadowColor = 'rgba(0, 0, 0, 0.75)';
+          ctx.fillStyle = mainColor;
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
           ctx.shadowBlur = 4 * s;
           ctx.fillText('$50.000', 0, 3 * s);
           ctx.shadowBlur = 0;
           ctx.font = `700 ${10 * s}px 'Poppins', sans-serif`;
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
           ctx.fillText('+ $500K', 0, 17.5 * s);
           this.drawSparkle(ctx, 41 * s, 2 * s, 5.2 * s);
 
@@ -2544,22 +3128,22 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           this.drawPercentBadgeIcon(ctx, 0, -20 * s, s * 1.06, mainColor);
           ctx.font = `900 ${15.5 * s}px 'Fredoka', 'Poppins', sans-serif`;
           ctx.fillStyle = mainColor;
-          ctx.shadowColor = 'rgba(255, 225, 150, 0.35)';
-          ctx.shadowBlur = 2 * s;
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+          ctx.shadowBlur = 4 * s;
           ctx.fillText('5% DE', 0, 1.5 * s);
           ctx.fillText('DESC.', 0, 16.5 * s);
           ctx.shadowBlur = 0;
 
         } else if (seg.text === '$100.000') {
-          this.drawGiftIcon(ctx, 0, -19 * s, s * 1.06, '#ffe066');
+          this.drawGiftIcon(ctx, 0, -19 * s, s * 1.06, mainColor);
           ctx.font = `900 ${17 * s}px 'Fredoka', 'Poppins', sans-serif`;
-          ctx.fillStyle = '#ffe066';
-          ctx.shadowColor = 'rgba(255, 145, 0, 0.75)';
-          ctx.shadowBlur = 6 * s;
+          ctx.fillStyle = mainColor;
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+          ctx.shadowBlur = 4 * s;
           ctx.fillText('$100.000', 0, 3 * s);
           ctx.shadowBlur = 0;
           ctx.font = `700 ${10 * s}px 'Poppins', sans-serif`;
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
           ctx.fillText('+ $1M', 0, 17.5 * s);
           this.drawSparkle(ctx, 29 * s, 17.5 * s, 5.2 * s);
         }
@@ -2675,7 +3259,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
 
         ctx.beginPath();
         ctx.arc(center, center, centerRadius - 2 * s, 0, 2 * Math.PI);
-        ctx.fillStyle = '#17073b';
+        ctx.fillStyle = '#0c0608';
         ctx.fill();
         ctx.restore();
       }
@@ -2722,6 +3306,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
 
           if (currentSegmentAtPointer !== lastTickSegment) {
             sound.playTick();
+            this.pointerFlashUntil = performance.now() + 90;
             lastTickSegment = currentSegmentAtPointer;
           }
 
@@ -2731,6 +3316,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
             requestAnimationFrame(animate);
           } else {
             this.isSpinning = false;
+            this.winLightsUntil = performance.now() + 3800;
             sound.playWin();
 
             this.triggerConfetti();
@@ -2750,20 +3336,22 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
             particleCount: 80,
             spread: 90,
             origin: { y: 0.6 },
-            colors: ['#ff7a00', '#ffd700', '#9d4edd', '#ffffff', '#e63946']
+            colors: ['#d90416', '#0b662e', '#ffd700', '#ffffff', '#ff9d00']
           });
           setTimeout(() => {
             confetti({
               particleCount: 50,
               angle: 60,
               spread: 60,
-              origin: { x: 0.1, y: 0.7 }
+              origin: { x: 0.1, y: 0.7 },
+              colors: ['#d90416', '#0b662e', '#ffd700', '#ffffff', '#ff9d00']
             });
             confetti({
               particleCount: 50,
               angle: 120,
               spread: 60,
-              origin: { x: 0.9, y: 0.7 }
+              origin: { x: 0.9, y: 0.7 },
+              colors: ['#d90416', '#0b662e', '#ffd700', '#ffffff', '#ff9d00']
             });
           }, 250);
         }
@@ -2997,10 +3585,10 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           if (mobileTicketCode) mobileTicketCode.innerText = savedTicket.codigo || 'HW-CENTRAL-00000';
           if (mobileResultCard) mobileResultCard.classList.remove('hidden');
           if (mobileStatusBox) {
-            mobileStatusBox.className = "w-full mt-4 p-4 rounded-2xl bg-purple-950/80 border border-purple-600/70 text-center";
+            mobileStatusBox.className = "w-full mt-4 p-4 rounded-2xl bg-[#052613]/95 border border-[#ebd084]/65 text-center";
             const isTurnUsedByAnother = (clientQrToken && savedTicket.qrToken === clientQrToken && savedTicket.deviceId && savedTicket.deviceId !== myDeviceId);
             if (isTurnUsedByAnother) {
-              mobileStatusIcon.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400 text-3xl"></i>`;
+              mobileStatusIcon.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-[#f5d076] text-3xl"></i>`;
               mobileStatusText.innerText = "⚠️ Este turno ya fue utilizado";
               mobileStatusSub.innerText = "Por favor escaneá el nuevo código QR que aparece en la pantalla del local.";
             } else {
@@ -3012,8 +3600,8 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         }
         if (spinBtnTv) {
           spinBtnTv.disabled = true;
-          spinBtnTv.className = "w-full py-3.5 px-4 rounded-2xl font-black text-amber-200 bg-purple-950/90 border-2 border-amber-500/50 text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 opacity-90 cursor-not-allowed shadow-lg";
-          spinBtnTv.innerHTML = `<i class="fa-solid fa-lock text-amber-400"></i><span>YA UTILIZASTE TU GIRO (LÍMITE 1 VEZ)</span>`;
+          spinBtnTv.className = "w-full py-3.5 px-4 rounded-2xl font-black text-[#f5d076] bg-[#052613]/95 border-2 border-[#ebd084]/60 text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 opacity-90 cursor-not-allowed shadow-lg";
+          spinBtnTv.innerHTML = `<i class="fa-solid fa-lock text-[#f5d076]"></i><span>YA UTILIZASTE TU GIRO (LÍMITE 1 VEZ)</span>`;
         }
         if (centerLogoBtn) {
           centerLogoBtn.classList.add('pointer-events-none', 'opacity-60');
@@ -3227,19 +3815,19 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
               clientSpinLocked = false;
               if (spinBtnMobile) {
                 spinBtnMobile.disabled = false;
-                spinBtnMobile.className = "btn-halloween-3d relative z-10 w-64 h-64 sm:w-72 sm:h-72 rounded-full font-black text-white uppercase tracking-wider flex flex-col items-center justify-center gap-2 active:scale-95 shadow-[0_0_60px_rgba(255,140,0,0.65),0_12px_28px_rgba(0,0,0,0.9)] border-4 border-amber-300/80 cursor-pointer transition-transform";
+                spinBtnMobile.className = "btn-halloween-3d relative z-10 w-64 h-64 sm:w-72 sm:h-72 rounded-full font-black text-white uppercase tracking-wider flex flex-col items-center justify-center gap-2 active:scale-95 shadow-[0_0_60px_rgba(220,38,38,0.6),0_12px_28px_rgba(0,0,0,0.9)] border-4 border-[#ebd084]/90 cursor-pointer transition-transform";
                 spinBtnMobile.innerHTML = `
-                  <span class="text-5xl filter drop-shadow">🎃</span>
+                  <span class="text-5xl filter drop-shadow">🎁</span>
                   <span class="text-xl sm:text-2xl font-black text-white drop-shadow-md">¡PULSÁ PARA GIRAR!</span>
-                  <span class="text-[11px] font-bold text-amber-200 tracking-normal px-4 py-1 rounded-full bg-black/50 border border-amber-400/40">Mirá la TV del local</span>
+                  <span class="text-[11px] font-bold text-[#fef3c7] tracking-normal px-4 py-1 rounded-full bg-[#041d0f]/75 border border-[#ebd084]/55">Mirá la TV del local</span>
                 `;
               }
               const spinBtnMobileContainer = document.getElementById('spinBtnMobileContainer');
               if (spinBtnMobileContainer) spinBtnMobileContainer.classList.remove('hidden');
               if (mobileResultCard) mobileResultCard.classList.add('hidden');
               if (mobileStatusBox) {
-                mobileStatusBox.className = "w-full mt-4 p-4 rounded-2xl bg-purple-950/75 border border-purple-700/60 text-center transition-all shadow-lg";
-                mobileStatusIcon.innerHTML = `<i class="fa-solid fa-gamepad text-amber-400 text-2xl"></i>`;
+                mobileStatusBox.className = "w-full mt-4 p-4 rounded-2xl bg-[#052613]/90 border border-[#ebd084]/55 text-center transition-all shadow-lg";
+                mobileStatusIcon.innerHTML = `<i class="fa-solid fa-gamepad text-[#f5d076] text-2xl"></i>`;
                 mobileStatusText.innerText = "Listo para jugar. Presioná el pulsador.";
                 mobileStatusSub.innerText = "Tu toque activará la ruleta gigante en la TV de la sucursal.";
               }
@@ -3279,7 +3867,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         sound.init();
         if (roulette.isSpinning) return;
         if (isClientQrMode && clientSpinLocked) {
-          alert('🔒 Ya utilizaste tu giro de Halloween (límite 1 vez). Presentá el voucher de tu celular en caja.');
+          alert('🔒 Ya utilizaste tu giro de Navidad (límite 1 vez). Presentá el voucher de tu celular en caja.');
           return;
         }
         spinBtnTv.disabled = true;
@@ -3327,7 +3915,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       spinBtnMobile.addEventListener('click', () => {
         sound.init();
         if (clientSpinLocked) {
-          alert('🔒 Ya utilizaste tu giro de Halloween (límite 1 por cliente). Presentá tu voucher en caja.');
+          alert('🔒 Ya utilizaste tu giro de Navidad (límite 1 por cliente). Presentá tu voucher en caja.');
           return;
         }
         if (spinBtnMobile.disabled) return;
@@ -3377,7 +3965,14 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           updateMobileResultUI(winningSegment, clientTicket);
           lockClientSpinUI(clientTicket);
           if (typeof confetti === 'function') {
-            try { confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } }); } catch (e) {}
+            try {
+              confetti({
+                particleCount: 70,
+                spread: 60,
+                origin: { y: 0.6 },
+                colors: ['#d90416', '#0b662e', '#ffd700', '#ffffff', '#ff9d00']
+              });
+            } catch (e) {}
           }
         }, 4200);
       });
@@ -3437,17 +4032,17 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           const tvLink = `${baseUrl}?branch=${bKey}`;
           const cajaLink = `${baseUrl}?mode=ADMIN&branch=${bKey}`;
           return `
-            <div class="p-3 rounded-xl bg-black/50 border border-purple-700/60 flex flex-col justify-between gap-2">
+            <div class="p-3 rounded-xl bg-[#03170b]/85 border border-[#ebd084]/45 flex flex-col justify-between gap-2">
               <div>
-                <div class="text-xs font-black text-amber-300">${b.name}</div>
-                <div class="text-[10px] text-purple-300 truncate">${b.address}</div>
+                <div class="text-xs font-black text-[#f5d076]">${b.name}</div>
+                <div class="text-[10px] text-[#d5e3d8] truncate">${b.address}</div>
               </div>
               <div class="flex items-center gap-1.5">
-                <button data-copy-link="${tvLink}" class="btn-copy-branch-link flex-1 py-1.5 px-2 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-bold text-[10px] flex items-center justify-center gap-1 transition">
+                <button data-copy-link="${tvLink}" class="btn-copy-branch-link flex-1 py-1.5 px-2 rounded-lg bg-gradient-to-b from-[#d91c24] to-[#9b080e] hover:brightness-110 border border-[#ebd084]/60 text-white font-bold text-[10px] flex items-center justify-center gap-1 transition">
                   <i class="fa-solid fa-tv"></i>
                   <span>Copiar Link TV 32"</span>
                 </button>
-                <button data-copy-link="${cajaLink}" class="btn-copy-branch-link flex-1 py-1.5 px-2 rounded-lg bg-purple-800 hover:bg-purple-700 text-amber-300 border border-amber-500/30 font-bold text-[10px] flex items-center justify-center gap-1 transition">
+                <button data-copy-link="${cajaLink}" class="btn-copy-branch-link flex-1 py-1.5 px-2 rounded-lg bg-[#0a4b25] hover:bg-[#0d6030] text-[#f5d076] border border-[#ebd084]/50 font-bold text-[10px] flex items-center justify-center gap-1 transition">
                   <i class="fa-solid fa-cash-register"></i>
                   <span>Link Caja</span>
                 </button>
@@ -3570,7 +4165,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         const encodedUri = encodeURI(csvContent);
         const link = document.createElement('a');
         link.setAttribute('href', encodedUri);
-        link.setAttribute('download', `Vouchers_Confort_Halloween_${new Date().toISOString().slice(0,10)}.csv`);
+        link.setAttribute('download', `Vouchers_Confort_Navidad_${new Date().toISOString().slice(0,10)}.csv`);
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -3609,11 +4204,11 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           poster.height = 1260;
           const ctx = poster.getContext('2d');
 
-          // 1. Fondo atmosférico Halloween
+          // 1. Fondo atmosférico Navidad Verde Pino
           const bgGrad = ctx.createLinearGradient(0, 0, 0, poster.height);
-          bgGrad.addColorStop(0, '#1c0533');
-          bgGrad.addColorStop(0.5, '#0c0217');
-          bgGrad.addColorStop(1, '#23073e');
+          bgGrad.addColorStop(0, '#062e17');
+          bgGrad.addColorStop(0.5, '#031a0c');
+          bgGrad.addColorStop(1, '#07341a');
           ctx.fillStyle = bgGrad;
           ctx.fillRect(0, 0, poster.width, poster.height);
 
@@ -3630,20 +4225,20 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
             ctx.fill();
             ctx.restore();
           };
-          drawStar(80, 80, 14, '#ffd166');
-          drawStar(820, 80, 14, '#ffd166');
-          drawStar(80, 1180, 12, '#f59e0b');
-          drawStar(820, 1180, 12, '#f59e0b');
+          drawStar(80, 80, 14, '#f5d076');
+          drawStar(820, 80, 14, '#f5d076');
+          drawStar(80, 1180, 12, '#ebd084');
+          drawStar(820, 1180, 12, '#ebd084');
 
-          // 3. Doble marco exterior dorado/naranja de lujo
-          ctx.strokeStyle = '#f59e0b';
+          // 3. Doble marco exterior dorado de lujo
+          ctx.strokeStyle = '#ebd084';
           ctx.lineWidth = 6;
           ctx.beginPath();
           if (ctx.roundRect) ctx.roundRect(24, 24, poster.width - 48, poster.height - 48, 28);
           else ctx.rect(24, 24, poster.width - 48, poster.height - 48);
           ctx.stroke();
 
-          ctx.strokeStyle = '#ffd166';
+          ctx.strokeStyle = '#f5d076';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
           if (ctx.roundRect) ctx.roundRect(36, 36, poster.width - 72, poster.height - 72, 20);
@@ -3651,8 +4246,8 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           ctx.stroke();
 
           // 4. Pastilla de marca superior
-          ctx.fillStyle = 'rgba(32, 9, 58, 0.95)';
-          ctx.strokeStyle = '#f59e0b';
+          ctx.fillStyle = 'rgba(155, 8, 14, 0.92)';
+          ctx.strokeStyle = '#ebd084';
           ctx.lineWidth = 2;
           ctx.beginPath();
           if (ctx.roundRect) ctx.roundRect(190, 56, 520, 46, 23);
@@ -3661,20 +4256,20 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           ctx.stroke();
 
           ctx.textAlign = 'center';
-          ctx.fillStyle = '#ffd166';
+          ctx.fillStyle = '#fef3c7';
           ctx.font = "900 18px 'Montserrat', sans-serif";
-          ctx.fillText('🎃 CONFORT ACUARIO • ESPECIAL HALLOWEEN 🎃', poster.width / 2, 86);
+          ctx.fillText('🎄 CONFORT ACUARIO • ESPECIAL NAVIDAD 🎄', poster.width / 2, 86);
 
           // 5. Título Principal
           ctx.fillStyle = '#ffffff';
           ctx.font = "900 46px 'Montserrat', sans-serif";
-          ctx.shadowColor = 'rgba(249, 115, 22, 0.75)';
+          ctx.shadowColor = 'rgba(200, 16, 24, 0.75)';
           ctx.shadowBlur = 14;
           ctx.fillText('¡ESCANEÁ, GIRÁ Y GANÁ!', poster.width / 2, 152);
           ctx.shadowBlur = 0;
 
           // 6. Subtítulo con gancho de premios
-          ctx.fillStyle = '#ffd700';
+          ctx.fillStyle = '#f7cf59';
           ctx.font = "700 20px 'Montserrat', sans-serif";
           ctx.fillText('Premios de hasta $100.000 y descuentos al instante', poster.width / 2, 192);
 
@@ -3690,7 +4285,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           else ctx.rect(qrBoxX, qrBoxY, qrBoxSize, qrBoxH);
           ctx.fill();
           ctx.lineWidth = 6;
-          ctx.strokeStyle = '#f59e0b';
+          ctx.strokeStyle = '#ebd084';
           ctx.stroke();
 
           const drawFinalPoster = (sourceEl) => {
@@ -3699,7 +4294,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
             }
 
             // Etiqueta guía debajo del QR dentro de la tarjeta
-            ctx.fillStyle = '#7c3aed';
+            ctx.fillStyle = '#b80c14';
             ctx.beginPath();
             if (ctx.roundRect) ctx.roundRect(280, 626, 340, 28, 14);
             else ctx.rect(280, 626, 340, 28);
@@ -3709,36 +4304,36 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
             ctx.fillText('📲 APUNTÁ TU CÁMARA AQUÍ', poster.width / 2, 645);
 
             // 8. Datos de la Sucursal
-            ctx.fillStyle = '#ffd700';
+            ctx.fillStyle = '#f7cf59';
             ctx.font = "900 35px 'Montserrat', sans-serif";
             ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
             ctx.shadowBlur = 6;
             ctx.fillText(branch.name.toUpperCase(), poster.width / 2, 715);
             ctx.shadowBlur = 0;
 
-            ctx.fillStyle = '#f3e8ff';
+            ctx.fillStyle = '#d5e3d8';
             ctx.font = "700 20px 'Montserrat', sans-serif";
             ctx.fillText(`${branch.address}  •  Tel: ${branch.phone}`, poster.width / 2, 752);
 
             // 9. Caja de Instrucciones en 3 Pasos
-            ctx.fillStyle = 'rgba(26, 7, 50, 0.85)';
+            ctx.fillStyle = 'rgba(10, 70, 35, 0.72)';
             ctx.beginPath();
             if (ctx.roundRect) ctx.roundRect(65, 786, 770, 215, 22);
             else ctx.rect(65, 786, 770, 215);
             ctx.fill();
             ctx.lineWidth = 2;
-            ctx.strokeStyle = 'rgba(245, 158, 11, 0.5)';
+            ctx.strokeStyle = 'rgba(235, 208, 132, 0.65)';
             ctx.stroke();
 
             // Filas de pasos con viñeta numerada
             const drawStep = (y, num, text) => {
               // Círculo número
-              ctx.fillStyle = '#f59e0b';
+              ctx.fillStyle = '#f5d076';
               ctx.beginPath();
               ctx.arc(110, y - 5, 16, 0, Math.PI * 2);
               ctx.fill();
 
-              ctx.fillStyle = '#000000';
+              ctx.fillStyle = '#041f0f';
               ctx.font = "900 16px 'Montserrat', sans-serif";
               ctx.textAlign = 'center';
               ctx.fillText(String(num), 110, y + 1);
@@ -3770,7 +4365,7 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
             ctx.fillText('✔ 1 GIRO POR CLIENTE • VÁLIDO EN TODAS LAS SUCURSALES', poster.width / 2, 1053);
 
             // 11. Pie con Identificador de Sucursal sin desbordes
-            ctx.fillStyle = '#c084fc';
+            ctx.fillStyle = '#ebd084';
             ctx.font = "600 13px monospace";
             ctx.fillText(`ID Local: ${branch.code} • ${branch.name}`, poster.width / 2, 1100);
 
@@ -3848,17 +4443,17 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         searchTicketBtn.disabled = true;
         searchTicketBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
         redeemResultContainer.classList.remove('hidden');
-        redeemResultContainer.innerHTML = `<div class="text-center py-4 text-purple-200"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Consultando en Base de Datos...</div>`;
+        redeemResultContainer.innerHTML = `<div class="text-center py-4 text-[#d5e3d8]"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Consultando en Base de Datos...</div>`;
 
         const res = await ticketSystem.queryTicket(code);
         searchTicketBtn.disabled = false;
-        searchTicketBtn.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i><span>Consultar</span>`;
+        searchTicketBtn.innerHTML = `<i class="fa-solid fa-magnifying-glass text-[#f5d076]"></i><span>Consultar</span>`;
 
         if (!res.found) {
-          redeemResultContainer.className = "mt-4 p-4 rounded-2xl border border-red-500/50 bg-red-950/40 text-center text-xs animate-fade-in";
+          redeemResultContainer.className = "mt-4 p-4 rounded-2xl border border-red-500/50 bg-red-950/50 text-center text-xs animate-fade-in";
           redeemResultContainer.innerHTML = `
             <div class="text-red-400 font-bold text-sm mb-1"><i class="fa-solid fa-circle-xmark mr-1"></i> VOUCHER NO ENCONTRADO</div>
-            <p class="text-purple-200">El código <code class="text-amber-300 font-mono font-bold">${code}</code> no existe en la base de datos.</p>
+            <p class="text-[#d5e3d8]">El código <code class="text-[#f5d076] font-mono font-bold">${code}</code> no existe en la base de datos.</p>
           `;
           return;
         }
@@ -3867,37 +4462,37 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         const isRedeemed = (ticket.estado === 'CANJEADO');
 
         if (isRedeemed) {
-          redeemResultContainer.className = "mt-4 p-4 rounded-2xl border border-red-500 bg-red-950/70 text-left text-xs animate-fade-in shadow-xl";
+          redeemResultContainer.className = "mt-4 p-4 rounded-2xl border border-red-500 bg-red-950/75 text-left text-xs animate-fade-in shadow-xl";
           redeemResultContainer.innerHTML = `
             <div class="flex items-center gap-2 text-red-400 font-black text-sm mb-2">
               <i class="fa-solid fa-triangle-exclamation text-lg"></i>
               <span>¡ALERTA! ESTE VOUCHER YA FUE CANJEADO</span>
             </div>
-            <div class="space-y-1 text-purple-200 border-t border-red-800/60 pt-2">
-              <div><b>Premio:</b> <span class="text-amber-300 font-bold">${ticket.premio}</span></div>
+            <div class="space-y-1 text-[#d5e3d8] border-t border-red-800/60 pt-2">
+              <div><b>Premio:</b> <span class="text-[#f5d076] font-bold">${ticket.premio}</span></div>
               <div><b>Fecha Canje:</b> ${ticket.fechaCanje || 'Registrado'}</div>
               <div><b>Sucursal de Canje:</b> ${ticket.sucursalCanje || 'Local'}</div>
               <div><b>Emitido en:</b> ${ticket.sucursalEmision || ''}</div>
             </div>
           `;
         } else {
-          redeemResultContainer.className = "mt-4 p-4 rounded-2xl border border-emerald-500/60 bg-emerald-950/50 text-left text-xs animate-fade-in shadow-xl";
+          redeemResultContainer.className = "mt-4 p-4 rounded-2xl border border-emerald-500/60 bg-[#07341a]/90 text-left text-xs animate-fade-in shadow-xl";
           redeemResultContainer.innerHTML = `
             <div class="flex items-center justify-between mb-2">
               <span class="text-emerald-400 font-black text-sm flex items-center gap-1.5">
                 <i class="fa-solid fa-circle-check"></i>
                 <span>VOUCHER VÁLIDO PENDIENTE DE CANJE</span>
               </span>
-              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold text-[10px] border border-amber-500/30">PENDIENTE</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-[#f5d076] font-bold text-[10px] border border-[#ebd084]/40">PENDIENTE</span>
             </div>
-            <div class="space-y-1 text-purple-200 border-t border-emerald-800/50 pt-2 mb-3">
-              <div><b>Código:</b> <span class="text-amber-300 font-mono font-black">${ticket.codigo}</span></div>
-              <div><b>Premio:</b> <span class="text-amber-300 font-extrabold text-sm">${ticket.premio}</span></div>
+            <div class="space-y-1 text-[#d5e3d8] border-t border-emerald-800/50 pt-2 mb-3">
+              <div><b>Código:</b> <span class="text-[#f5d076] font-mono font-black">${ticket.codigo}</span></div>
+              <div><b>Premio:</b> <span class="text-[#f5d076] font-extrabold text-sm">${ticket.premio}</span></div>
               <div><b>Emitido en:</b> ${ticket.sucursalEmision} (${ticket.fechaEmision})</div>
             </div>
             <div class="mb-3">
-              <label class="block text-[11px] font-bold text-purple-200 mb-1">Notas / N° Factura (Opcional):</label>
-              <input type="text" id="redeemNotesInput" placeholder="Ej: Factura B-00129 / Vendedor Juan" class="w-full bg-black/60 border border-purple-700 rounded-xl px-3 py-1.5 text-white text-xs focus:outline-none" />
+              <label class="block text-[11px] font-bold text-[#d5e3d8] mb-1">Notas / N° Factura (Opcional):</label>
+              <input type="text" id="redeemNotesInput" placeholder="Ej: Factura B-00129 / Vendedor Juan" class="w-full bg-[#03170b]/90 border border-[#ebd084]/45 rounded-xl px-3 py-1.5 text-white text-xs focus:outline-none" />
             </div>
             <button id="confirmRedeemBtn" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-black font-black uppercase tracking-wider rounded-xl text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-stamp"></i>
@@ -3968,8 +4563,8 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
         if (filtered.length === 0) {
           adminTicketsTableBody.innerHTML = `
             <tr>
-              <td colspan="7" class="py-10 text-center text-purple-300/70">
-                <i class="fa-solid fa-ticket text-3xl mb-2 block text-purple-500/50"></i>
+              <td colspan="7" class="py-10 text-center text-[#d5e3d8]/75">
+                <i class="fa-solid fa-ticket text-3xl mb-2 block text-[#ebd084]/50"></i>
                 No hay vouchers registrados con los filtros seleccionados. ¡Gira la ruleta para generar el primero!
               </td>
             </tr>
@@ -3981,31 +4576,31 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
           const isRedeemed = t.estado === 'CANJEADO';
           const statusBadge = isRedeemed
             ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-extrabold text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> CANJEADO</span>`
-            : `<span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-extrabold text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-clock"></i> PENDIENTE</span>`;
+            : `<span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-[#f5d076] border border-[#ebd084]/45 font-extrabold text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-clock"></i> PENDIENTE</span>`;
 
           const redeemDetails = isRedeemed
-            ? `<div class="text-emerald-300 font-semibold">${t.sucursalCanje || t.branchName}</div><div class="text-[10px] text-purple-300">${t.fechaCanje || ''} ${t.cajeroNotas ? '• ' + t.cajeroNotas : ''}</div>`
-            : `<span class="text-purple-400/60 italic">Sin canjear aún</span>`;
+            ? `<div class="text-emerald-300 font-semibold">${t.sucursalCanje || t.branchName}</div><div class="text-[10px] text-[#d5e3d8]">${t.fechaCanje || ''} ${t.cajeroNotas ? '• ' + t.cajeroNotas : ''}</div>`
+            : `<span class="text-[#9db8a3]/70 italic">Sin canjear aún</span>`;
 
           return `
-            <tr class="hover:bg-purple-900/30 transition">
-              <td class="py-3 px-4 font-mono font-black text-amber-300 text-xs sm:text-sm">${t.codigo}</td>
+            <tr class="odd:bg-[#041d0f]/95 even:bg-[#072a16]/95 hover:bg-[#0c4223] transition">
+              <td class="py-3 px-4 font-mono font-black text-[#f7cf59] text-xs sm:text-sm">${t.codigo}</td>
               <td class="py-3 px-4">${statusBadge}</td>
               <td class="py-3 px-4">
                 <div class="font-extrabold text-white text-xs sm:text-sm">${t.prize}</div>
-                <div class="text-[10px] text-purple-300 truncate max-w-[200px]">${t.prizeSubtitle || ''}</div>
+                <div class="text-[10px] text-[#d5e3d8]/85 truncate max-w-[200px]">${t.prizeSubtitle || ''}</div>
               </td>
-              <td class="py-3 px-4 font-semibold text-purple-200">${t.branchName}</td>
-              <td class="py-3 px-4 text-purple-300 text-[11px]">${t.fechaEmision || ''}</td>
+              <td class="py-3 px-4 font-semibold text-[#e6f0e8]">${t.branchName}</td>
+              <td class="py-3 px-4 text-[#c7d9cb] text-[11px]">${t.fechaEmision || ''}</td>
               <td class="py-3 px-4 text-[11px]">${redeemDetails}</td>
               <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
                 ${!isRedeemed ? `
-                  <button data-redeem-code="${t.codigo}" class="btn-row-redeem px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] shadow transition inline-flex items-center gap-1">
+                  <button data-redeem-code="${t.codigo}" class="btn-row-redeem px-3 py-1.5 rounded-lg bg-[#0e7a3d] hover:bg-[#119249] text-white font-extrabold text-[11px] shadow transition inline-flex items-center gap-1">
                     <i class="fa-solid fa-check"></i>
                     <span>Canjear</span>
                   </button>
                 ` : ''}
-                <button data-voucher-code="${t.codigo}" class="btn-row-voucher px-2.5 py-1.5 rounded-lg bg-purple-800 hover:bg-purple-700 text-amber-300 border border-amber-500/30 font-bold text-[11px] transition inline-flex items-center gap-1" title="Descargar Voucher PNG">
+                <button data-voucher-code="${t.codigo}" class="btn-row-voucher px-2.5 py-1.5 rounded-lg bg-[#0a4b25] hover:bg-[#0d6030] text-[#f5d076] border border-[#ebd084]/45 font-bold text-[11px] transition inline-flex items-center gap-1" title="Descargar Voucher PNG">
                   <i class="fa-solid fa-download"></i>
                   <span>Voucher</span>
                 </button>
@@ -4067,8 +4662,8 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       }
 
       function switchView(mode) {
-        const inactiveClass = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 text-purple-300 hover:text-white";
-        const activeClass = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 bg-orange-600 text-white shadow-md";
+        const inactiveClass = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 text-[#d5e3d8] hover:text-white";
+        const activeClass = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 bg-gradient-to-r from-[#c81018] to-[#9b080e] border border-[#ebd084]/55 text-white shadow-md";
 
         tvView.classList.add('hidden');
         mobileView.classList.add('hidden');
@@ -4105,16 +4700,16 @@ CREATE POLICY "Acceso total tickets" ON tickets FOR ALL USING (true) WITH CHECK 
       function updateMobileSpinningUI() {
         if (spinBtnMobile) {
           spinBtnMobile.disabled = true;
-          spinBtnMobile.className = "btn-halloween-3d relative z-10 w-64 h-64 sm:w-72 sm:h-72 rounded-full font-black text-amber-200 uppercase tracking-wider flex flex-col items-center justify-center gap-2 shadow-[0_0_50px_rgba(255,140,0,0.4)] border-4 border-amber-400/50 cursor-wait opacity-90 animate-pulse";
+          spinBtnMobile.className = "btn-halloween-3d relative z-10 w-64 h-64 sm:w-72 sm:h-72 rounded-full font-black text-[#fef3c7] uppercase tracking-wider flex flex-col items-center justify-center gap-2 shadow-[0_0_50px_rgba(220,38,38,0.45)] border-4 border-[#ebd084]/65 cursor-wait opacity-90 animate-pulse";
           spinBtnMobile.innerHTML = `
-            <i class="fa-solid fa-spinner fa-spin text-5xl text-amber-400"></i>
+            <i class="fa-solid fa-spinner fa-spin text-5xl text-[#f5d076]"></i>
             <span class="text-xl sm:text-2xl font-black text-white">¡GIRANDO EN LA TV!</span>
-            <span class="text-[11px] font-bold text-amber-300 px-4 py-1 rounded-full bg-black/60 border border-amber-400/50">Mirá la pantalla gigante</span>
+            <span class="text-[11px] font-bold text-[#fef3c7] px-4 py-1 rounded-full bg-[#041d0f]/75 border border-[#ebd084]/50">Mirá la pantalla gigante</span>
           `;
         }
         if (mobileStatusBox) {
-          mobileStatusBox.className = "w-full mt-4 p-4 rounded-2xl bg-orange-950/80 border-2 border-orange-500/80 text-center transition-all animate-pulse shadow-lg";
-          mobileStatusIcon.innerHTML = `<i class="fa-solid fa-tv text-amber-400 text-3xl"></i>`;
+          mobileStatusBox.className = "w-full mt-4 p-4 rounded-2xl bg-[#380b10]/90 border-2 border-[#ebd084]/80 text-center transition-all animate-pulse shadow-lg";
+          mobileStatusIcon.innerHTML = `<i class="fa-solid fa-tv text-[#f5d076] text-3xl"></i>`;
           mobileStatusText.innerText = "🌀 ¡La ruleta está girando en la TV!";
           mobileStatusSub.innerText = "¡Mirá la pantalla de la sucursal para descubrir tu premio!";
         }

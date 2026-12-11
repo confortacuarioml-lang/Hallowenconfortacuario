@@ -1,6 +1,7 @@
 node_modules/
 .vercel/
 tickets-db.json
+backup-*.json
 *.log
 
 .vercel

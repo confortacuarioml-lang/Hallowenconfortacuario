@@ -295,10 +295,11 @@ const handleRequest = async (req, res) => {
 
 const server = http.createServer(handleRequest);
 
-server.listen(PORT, '0.0.0.0', () => {
+server.listen(PORT, () => {
   console.log(`\n======================================================`);
-  console.log(`🎃 Servidor Ruleta Halloween + API Real-Time Activo`);
+  console.log(`🎄 Servidor Ruleta Navidad + API Real-Time Activo`);
   console.log(`------------------------------------------------------`);
+  console.log(`💻 Local: http://localhost:${PORT}`);
   console.log(`📱 Red Local (Puerto 3000): http://${LOCAL_IP}:${PORT}`);
   console.log(`======================================================\n`);
   startPublicTunnel();
@@ -306,6 +307,6 @@ server.listen(PORT, '0.0.0.0', () => {
 
 const server80 = http.createServer(handleRequest);
 server80.on('error', () => {});
-server80.listen(80, '0.0.0.0', () => {
-  console.log(`✅ Puerto 80 también activo: http://${LOCAL_IP}/`);
+server80.listen(80, () => {
+  console.log(`✅ Puerto 80 también activo: http://localhost/ y http://${LOCAL_IP}/`);
 });
